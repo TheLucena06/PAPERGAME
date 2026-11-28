@@ -20,6 +20,9 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.4.4 – Noble Armor
+- Prince Armor is now NOBLE ARMOR, and its defense matches the Blacksmith Armor: 35% → 28%. Still +50% coins, ★★, 110 coins.
+
 ## v3.4.3 – Mimic hop fix, arena gold
 - Mimic hops: the time in the air now follows the distance (760 px/s, between 0.2 s and 0.52 s, ×0.7 under half HP).
   It used to take 0.52 s for every hop, so short hops floated in slow motion.
