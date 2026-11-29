@@ -395,12 +395,12 @@ const TownGen = {
   /* Prison rooms: one of five layouts. A cell = { c0, c1, r0, r1, dc, dr, dir } (interior coords; dc/dr = its open
      door tile; dir = the way out of the door). */
   PRISON_LAYOUTS: ['cellsTB', 'cellsLR', 'hall', 'pens', 'block'],
-  prison(room, cols, rows, big) {
+  prison(room, cols, rows, big, forceKind) {
     const iw = cols - 2, ih = rows - 2, L = this.lanes(cols, rows), g = this.blank(iw, ih), tiles = {}, cells = [];
     const ok = (c, r) => c >= 0 && r >= 0 && c < iw && r < ih && !this.corridor(L, c, r);
     const set = (c, r, k) => { if (!ok(c, r)) return false; g[r][c] = '#'; tiles[c + ',' + r] = k; return true; };
     const open = (c, r) => { g[r][c] = '.'; delete tiles[c + ',' + r]; };
-    const kind = this.PRISON_LAYOUTS[Math.floor(Math.random() * this.PRISON_LAYOUTS.length)];
+    const kind = forceKind || this.PRISON_LAYOUTS[Math.floor(Math.random() * this.PRISON_LAYOUTS.length)];   // forceKind: Test Dungeon
     room.prisonLayout = kind;
 
     // a row of cells along a wall. side: 'top' | 'bottom' | 'left' | 'right'; [a, b] = the span along that wall

@@ -516,7 +516,8 @@ class GameScene extends Phaser.Scene {
     this.setupMiner();                           // Mine Train, coal smudges (miner.js)
     this.setupGrave();                           // sections: the Necrotery graveyard (graveyard.js)
     this.setupTown();
-    this.setupKnight();                          // Buckler guard, Brigade restrain, gargoyle tells (knightgear.js)                            // Castle path: market town carts, prison guards (castletown.js)
+    this.setupKnight();
+    this.setupCatacomb();                        // Bone Throwers, Rat, Wind Monk, catacomb rooms (catacombs.js)                          // Buckler guard, Brigade restrain, gargoyle tells (knightgear.js)                            // Castle path: market town carts, prison guards (castletown.js)
     this.setupHunter();                          // traps, hawks, marks (hunter.js)                         // potions on the floor (pickups.js)                            // darkness, torches, burning floors, the Dead Titan (lighting.js, necrotery.js, titan.js)
     this.zones = new ZoneManager(this);          // lasting spell areas (Hurricane, Fire Pillar, storms...)
     // Save data: bestiary pages + kit unlocks (not in the Test Dungeon)
@@ -666,6 +667,8 @@ class GameScene extends Phaser.Scene {
       }
     } else if (look.style === 'necro') {
       this.drawNecroFloor(g, W, H, look);
+    } else if (look.style === 'catacomb') {
+      this.drawCatacombFloor(g, W, H, look);
     } else if (look.style === 'graveyard') {
       this.drawGraveFloor(g, W, H, look);
     } else if (look.style === 'town') {
@@ -727,7 +730,9 @@ class GameScene extends Phaser.Scene {
     this.drawFloor(W, H);
     this.coins.setArea(T, T, W - T, H - T);
     this.playerBullets.setArea(W, H); this.enemyBullets.setArea(W, H);   // shots live in the whole room, not just the screen
-    this.cameras.main.setBounds(0, 0, W, H);
+    // a room smaller than the screen (small catacomb rooms) sits in the middle of it
+    const vw = GAME_CONFIG.width, vh = GAME_CONFIG.height, ox = W < vw ? -(vw - W) / 2 : 0, oy = H < vh ? -(vh - H) / 2 : 0;
+    this.cameras.main.setBounds(ox, oy, Math.max(W, vw), Math.max(H, vh));
     this.camSnap = true;
   }
 
@@ -737,7 +742,7 @@ class GameScene extends Phaser.Scene {
   updateCamera(dt) {
     const cam = this.cameras.main, W = this.rooms.W, H = this.rooms.H;
     const vw = GAME_CONFIG.width, vh = GAME_CONFIG.height;
-    if (W <= vw && H <= vh) { cam.setScroll(0, 0); return; }
+    if (W <= vw && H <= vh) { cam.setScroll(W < vw ? -(vw - W) / 2 : 0, H < vh ? -(vh - H) / 2 : 0); return; }
     let x = 0, y = 0, n = 0;
     for (let i = 0; i < this.players.length; i++) {
       const p = this.players[i];
@@ -914,8 +919,10 @@ class GameScene extends Phaser.Scene {
       room.section = 'graveyard'; Graveyard.layout(room, SECTION_TYPES.graveyard);
       if (this.testGrave === 'statue') room.gargoyle = 'statue';
     }
+    this.testShapeRoom(room);                              // panel: room shapes / ending rooms from other levels (debugrooms.js)
     this.map = { level: this.level, rooms: [room], byKey: { '0,0': room }, start: room, exit: room, gridSize: 1 };
     this.enterRoom(room, null);
+    if (room.testFight) this.startRoomFight(room);         // ending rooms and brawls start right away
   }
 
   /* ----- Levels and rooms ----- */
@@ -935,6 +942,7 @@ class GameScene extends Phaser.Scene {
     if (st.look && st.look.dark) NecroRooms.shape(this.map);        // halls, galleries, crypts
     if (this.run) this.assignSections(this.map, st);                // graveyard rooms etc. (graveyard.js)
     if (this.run) this.townAssign(this.map, st);                    // town / prison rooms + the brawl room (castletown.js)
+    if (this.run) this.catacombAssign(this.map, st);                // small catacomb rooms + the Bone Catacomb (catacombs.js)
     if (this.merchantHere === 'deliver') {               // he waits for you: his room is on the map from the start
       const mr = this.map.rooms.find((r) => r.type === 'merchant');
       if (mr) mr.revealed = true;
@@ -995,6 +1003,7 @@ class GameScene extends Phaser.Scene {
     this.necroRoom(room);
     this.graveRoom(room);
     this.townRoom(room);
+    this.catacombRoom(room);
     this.hunterRoom();
     this.transitionLockMs = 250;
     this.hud.drawMinimap(this.map, room);
@@ -1012,6 +1021,7 @@ class GameScene extends Phaser.Scene {
     let maxCount = lv.maxEnemiesPerRoom;
     const sdf = this.stage().difficulty;                              // e.g. the Necrotery: +20% enemies
     if (sdf && sdf.count) { budget *= sdf.count; maxCount = Math.round(maxCount * sdf.count); }
+    if (room.budgetMul) { budget *= room.budgetMul; maxCount = Math.max(2, Math.round(maxCount * room.budgetMul)); }   // small catacomb rooms
     if (room.type === 'exit') budget *= lv.exitBudgetMul;
     if (this.players.length > 1) { budget *= cfg.coop.budgetMul; maxCount = Math.round(maxCount * cfg.coop.maxEnemiesMul); }
     const wave = this.enemies.buildWave(this.level, budget, maxCount);
@@ -1171,7 +1181,7 @@ class GameScene extends Phaser.Scene {
   }
 
   checkRoomState() {
-    if (this.room.type === 'boss' || this.room.type === 'test') return;   // the boss decides when the arena is cleared
+    if (this.room.type === 'boss' || (this.room.type === 'test' && !this.room.testFight)) return;   // the boss decides; Test Dungeon rooms never clear (unless it's an ending room / brawl test)
     if (this.arena && this.arena.kind === 'survival') return;   // the timer decides (survival arena, brawls)
     if (!this.room.cleared && this.room.fightStarted && this.enemies.isEmpty() && this.minorWorms.worms.length === 0) {
       if (this.room.waves && this.room.waves.length) { this.spawnThemedWave(this.room); return; }
@@ -1296,6 +1306,7 @@ class GameScene extends Phaser.Scene {
     this.updateGrave(dt);
     this.updateTown(dt);
     this.updateKnight(dt);
+    this.updateCatacomb(dt);
     this.lighting.update(dt);
     this.hud.drawBoss(dt);
     this.hud.updatePanel(this.players, this.team, this.level, this.elapsedMs);
@@ -1406,6 +1417,7 @@ class GameScene extends Phaser.Scene {
     if (owner) owner.kills++;
     this.roomKills = (this.roomKills || 0) + 1;          // Army of the Dead raises this many
     this.afterEnemyKilled(e);
+    this.catacombOnKill(e);                              // the Rat splits into two Rat Pups
     // Necromancer: the dead may rise and fight for you
     if (owner && owner.stats && owner.stats.raiseChance > 0 && !GearFx.isBoss(e) && Math.random() < owner.stats.raiseChance) {
       if (this.allies.spawn('skeleton', e.x, e.y, owner)) this.hud.addFx(e.x, e.y, 20, 0xeceff1, 260);
@@ -1679,7 +1691,7 @@ class GameScene extends Phaser.Scene {
 
 /* ---------- Game Over ---------- */
 // merchant / treasure / shrine / themed rooms / arena / enemy bosses (specials.js)
-Object.assign(GameScene.prototype, RunRoomsMixin, NecroMixin, TitanMixin, PickupMixin, HunterMixin, BoulderMixin, BerserkerMixin, CupidMixin, MinerMixin, RussiMixin, GraveMixin, TownMixin, KnightMixin);
+Object.assign(GameScene.prototype, RunRoomsMixin, NecroMixin, TitanMixin, PickupMixin, HunterMixin, BoulderMixin, BerserkerMixin, CupidMixin, MinerMixin, RussiMixin, GraveMixin, TownMixin, KnightMixin, CatacombMixin, DebugRoomsMixin);
 
 class GameOverScene extends Phaser.Scene {
   constructor() { super('GameOverScene'); }
