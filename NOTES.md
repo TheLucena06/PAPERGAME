@@ -181,6 +181,12 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## v3.5 tech (js/catacombs.js)
+- Rat / Rat Pup run Isaac's Squirt / Dip controllers tick by tick (ratTicks, 30 ticks/s, momentum in Isaac px/tick,
+  x1.6 x30 to our px/s). Sources for every number are in the RAT_RULES comment.
+- SECTION_TYPES.catacomb has stageStyle null (Graveyard.assign never picks it); CatacombGen.assign marks rooms.
+  room.budgetMul scales a fight's budget (startRoomFight). applyRoomSize/updateCamera centre rooms smaller than the screen.
+
 ## v3.4.2 tech
 - STAGE_TYPES.x.difficulty = {hp, dmg, count}: EnemyManager.setLevel reads it from scene.stage() (stageHp/stageDmg,
   applied in spawn except bosses / boss parts); startRoomFight multiplies budget + maxCount by count.

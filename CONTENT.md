@@ -20,6 +20,21 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.5 – Bone Throwers, catacombs, Rat, Wind Monk – js/catacombs.js
+- BONE THROWER (Necrotery skeleton, not in the normal room pools): 90 HP (tougher than normal enemies, Isaac-style),
+  speed 110. Comes in to ~6 player bodies (130–175 px) and throws a spinning bone: 12 dmg, 360 px/s, 0.45 s windup
+  (aim line, locks 0.15 s before), every ~1.5 s. DARK BONE THROWER: the same + falls into bones and gets back up (1–2x).
+- SMALL CATACOMB ROOMS (rare, Necrotery): 15% of normal rooms outside the graveyard are 11×8 tiles (~75% of 15×10),
+  dark, skull pillars and skull niches, 75% of the enemies. Rooms smaller than the screen now sit in its middle.
+- BONE CATACOMB (new Necrotery ending room, one of its exit themes): wave 1: 3 Bone Throwers; wave 2: 3 Bone Throwers;
+  wave 3: 3 Bone Throwers + 2 Dark Bone Throwers.
+- WIND MONK (Test Dungeon only): 220 HP, speed 48, contact 24. Every 6–8 s, with no warning, a gust shoves every player
+  within 380 px away (950 px/s for 0.32 s). No damage, players only.
+- RAT (= Isaac's Squirt, not in the normal room pools): 80 HP, contact 8. Uses the Squirt's own numbers at Isaac's
+  30 ticks/s: idles, every 5th tick a 1-in-5 roll starts the attack; swells for 36 ticks (1.2 s), then launches
+  straight at you at 960 px/s, keeps pushing for 10 ticks, then slides to a stop (x0.95 per tick, harder below 3,
+  harder when scraping a wall). Dies -> two RAT PUPS (= Dips: 16 HP, random darts of 5–10 native px/tick).
+
 ## v3.4.4 – Noble Armor
 - Prince Armor is now NOBLE ARMOR, and its defense matches the Blacksmith Armor: 35% → 28%. Still +50% coins, ★★, 110 coins.
 
