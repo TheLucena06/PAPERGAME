@@ -5,8 +5,9 @@
    - The "Bone Catacomb": a Necrotery ending room (exit theme) full of Bone Throwers.
    - Wind Monk (Test Dungeon only): heavy and slow, hits hard on contact; every few seconds, with NO warning, a gust
      shoves every player in a huge area far away (no damage).
-   - Rat: a port of the Squirt from The Binding of Isaac, using the game's own numbers (see RAT_RULES). It splits into
-     two Rat Pups (Isaac's Dips) when it dies. Not in the normal room pools.
+   - Dead Rat (id 'rat'): a port of the Squirt from The Binding of Isaac, using the game's own numbers (see RAT_RULES),
+     drawn as a dead, rotting rat. Unlike Isaac it does NOT split when it dies (owner). Rat Pups (Isaac's Dips) are their
+     own enemy. Neither is in the normal room pools.
    Hooks (main.js): setupCatacomb, catacombAssign (startLevel), catacombRoom (enterRoom), updateCatacomb,
    catacombOnKill (onEnemyKilled), drawCatacombFloor (drawFloor), room.budgetMul (startRoomFight). */
 
@@ -26,8 +27,7 @@ const RAT_RULES = {
     impulse: 20,                                      // launch: +20 native px/tick straight at the player (960 px/s here)
     sustainForce: 0.5, sustainFrames: 10,             // the first 10 slide ticks keep pushing +0.5 along the slide
     stopSpeed: 1, slowSpeed: 3, slowRetention: 0.8,   // below 3: brakes harder (x0.8); below 1: stops -> idle
-    collisionFrames: 4, collisionRetention: 0.85,     // after 4 ticks scraping a wall: x0.85 more per tick
-    childOffset: 10                                   // dies -> two Rat Pups, 10 native px left and right
+    collisionFrames: 4, collisionRetention: 0.85      // after 4 ticks scraping a wall: x0.85 more per tick
   },
   pup: {
     idleRetention: 0.8, moveRetention: 0.95, chance: 10,   // idle: 1-in-10 per tick -> a hop in a RANDOM direction
@@ -40,8 +40,7 @@ const RAT_RULES = {
 
 const CATA_RULES = {
   smallChance: 0.15,                                  // rare: each normal Necrotery room (not in a graveyard)
-  smallCols: 11, smallRows: 8, smallBudget: 0.75,     // ~75% of a 15x10 room; 75% of the enemies
-  dark: 2                                              // Bone Catacomb: Dark Bone Throwers in the last wave
+  smallCols: 11, smallRows: 8, smallBudget: 0.75      // ~75% of a 15x10 room; 75% of the enemies
 };
 
 /* ---------------- sections, themes ---------------- */
@@ -51,7 +50,7 @@ SECTION_TYPES.catacomb = {
 };
 THEMED_ROOMS.boneCatacomb = {
   name: 'Bone Catacomb', layout: 0,
-  waves: [[['boneThrower', 3]], [['boneThrower', 3]], [['boneThrower', 3], ['darkBoneThrower', CATA_RULES.dark]]]
+  waves: [[['boneThrower', 3]], [['boneThrower', 4], ['darkBoneThrower', 2]]]   // owner: 3, then 4 + 2 dark
 };
 STAGE_TYPES.necrotery.themes.push('boneCatacomb');
 
@@ -76,10 +75,10 @@ Object.assign(ENEMY_TYPES, {
   },
 
   rat: {
-    name: 'Rat', ai: 'rat', cost: 3, minLevel: 1, weight: 0, coins: [2, 3],
-    maxHp: 80, speed: 1, speedVariance: 0, size: 34, color: 0x8d7b6a, mass: 3,   // speed unused: it slides (RAT_RULES)
-    contactDamage: 8, hitKnockback: 60, hitKnockbackMs: 40, contactPushback: 180, contactPushbackMs: 150,
-    splitInto: 'ratPup'
+    name: 'Dead Rat', ai: 'rat', cost: 3, minLevel: 1, weight: 0, coins: [2, 3],
+    maxHp: 80, speed: 1, speedVariance: 0, size: 34, color: 0x6f7560, mass: 3,   // speed unused: it slides (RAT_RULES)
+    contactDamage: 8, hitKnockback: 60, hitKnockbackMs: 40, contactPushback: 180, contactPushbackMs: 150
+    // owner: no Rat Pups when it dies (Isaac's Squirt splits into Dips); Rat Pups only spawn on their own
   },
   ratPup: {
     name: 'Rat Pup', ai: 'ratPup', cost: 1, minLevel: 1, weight: 0, coins: [0, 1],
@@ -226,7 +225,28 @@ function ratTicks(m, e, dt, ctx, pup, t) {
       g.lineStyle(2, 0x3e2723, 1); g.strokeCircle(23, 25, 20);
       g.lineStyle(2, 0xb0bec5, 0.9); g.beginPath(); g.arc(23, 27, 13, 0.3, 2.8); g.strokePath();   // a wind swirl
     });
-    if (id === 'rat' || id === 'ratPup') {
+    if (id === 'rat') {                                // the Dead Rat: bloated, rotting, X-ed out eye
+      const sz = def.size, w = sz + 18, h = sz + 8;
+      return W('enemy_rat', w, h, (g) => {
+        const cx = w / 2 + 3, cy = h / 2;
+        g.lineStyle(2.5, 0x9e7b7b, 1); g.beginPath(); g.moveTo(cx - sz * 0.45, cy + 3);            // limp, ragged tail
+        g.lineTo(cx - sz * 0.6, cy + sz * 0.22); g.lineTo(cx - sz * 0.72, cy + sz * 0.1); g.lineTo(cx - sz * 0.82, cy + sz * 0.3); g.strokePath();
+        g.fillStyle(0x6f7560, 1); g.fillEllipse(cx, cy, sz, sz * 0.8);                             // grey-green fur
+        g.fillStyle(0x59604c, 1); g.fillEllipse(cx - sz * 0.15, cy + sz * 0.12, sz * 0.35, sz * 0.22);   // dark mottling
+        g.fillStyle(0x7d8468, 1); g.fillEllipse(cx + sz * 0.12, cy - sz * 0.18, sz * 0.3, sz * 0.16);
+        g.fillStyle(0xb5545c, 1); g.fillEllipse(cx - sz * 0.05, cy + sz * 0.02, sz * 0.42, sz * 0.3);    // the rotten-open side
+        g.lineStyle(1.5, 0xf0e6d2, 1);                                                                    // ribs showing
+        for (let k = -1; k <= 1; k++) { g.beginPath(); g.arc(cx - sz * 0.05 + k * sz * 0.1, cy + sz * 0.02, sz * 0.1, -1.2, 1.2); g.strokePath(); }
+        g.fillStyle(0x8bc34a, 0.55); g.fillCircle(cx - sz * 0.32, cy - sz * 0.05, sz * 0.07); g.fillCircle(cx + sz * 0.2, cy + sz * 0.26, sz * 0.06);   // mould
+        g.fillStyle(0x7a6a6a, 1); g.fillCircle(cx + sz * 0.18, cy - sz * 0.33, sz * 0.12);           // the one ear left
+        g.lineStyle(1.8, 0x1b1512, 1);                                                                     // X eye
+        const ex = cx + sz * 0.3, ey = cy - sz * 0.08, r = Math.max(2, sz * 0.06);
+        g.lineBetween(ex - r, ey - r, ex + r, ey + r); g.lineBetween(ex - r, ey + r, ex + r, ey - r);
+        g.fillStyle(0xd9c7a0, 1); g.fillTriangle(cx + sz * 0.48, cy + 2, cx + sz * 0.42, cy + 5, cx + sz * 0.46, cy + 7);   // a tooth
+        g.lineStyle(1.5, 0x3e3a30, 1); g.strokeEllipse(cx, cy, sz, sz * 0.8);
+      });
+    }
+    if (id === 'ratPup') {
       const s = def.size, w = s + 14, h = s + 6;
       return W('enemy_' + id, w, h, (g) => {
         const cx = w / 2 + 2, cy = h / 2;
@@ -261,8 +281,8 @@ function ratTicks(m, e, dt, ctx, pup, t) {
       desc: 'Purple bones, still throwing.',
       abilities: (d) => ['Throws spinning bones: ' + d.bone.damage + '.', 'Falls into a pile of bones and gets back up.'] },
     { id: 'rat', enemy: 'rat', tag: 'Rare',
-      desc: 'It puffs itself up... then it\'s on top of you.',
-      abilities: (d) => ['Swells for about a second, then slides straight at you, fast.', 'Splits into two Rat Pups when it dies.'] },
+      desc: 'Bloated and rotten. It puffs itself up... then it\'s on top of you.',
+      abilities: (d) => ['Swells for about a second, then slides straight at you, fast.', 'Slows to a stop, rests, and does it again.'] },
     { id: 'ratPup', enemy: 'ratPup', tag: 'Rare',
       desc: 'Small, twitchy, everywhere.',
       abilities: (d) => ['Darts around in random directions.'] }
@@ -335,7 +355,7 @@ const CatacombMixin = {
   catacombOnKill(e) {
     const d = e.def;
     if (!d || !d.splitInto) return;
-    const off = RAT_RULES.rat.childOffset * 1.6;
+    const off = 16;
     for (const s of [-1, 1]) {
       const c = this.enemies.spawn(d.splitInto, e.x + s * off, e.y);
       if (c) { c.attackCdMs = 0; }
@@ -357,6 +377,11 @@ const CatacombMixin = {
         g.lineStyle(locked ? 3 : 1.5, 0xffab40, locked ? 0.8 : 0.45);
         g.lineBetween(e.x, e.y, e.x + Math.cos(e.fireAng) * 120, e.y + Math.sin(e.fireAng) * 120);
         g.fillStyle(0xf5f0e1, 1); g.fillRect(e.x + 8, e.y - 26, 4, 12);
+      }
+      if (e.typeId === 'rat') {                                          // flies buzzing around the Dead Rat
+        const t = this.time.now / 1000;
+        g.fillStyle(0x212121, 0.9);
+        for (let k = 0; k < 3; k++) { const a = t * (3 + k) + k * 2.1; g.fillCircle(e.x + Math.cos(a) * (16 + k * 4), e.y - 8 + Math.sin(a * 1.3) * (10 + k * 3), 1.6); }
       }
       if (e.typeId === 'windMonk' && e.gustFxMs > 0) {                // the gust (after the fact: no warning by design)
         e.gustFxMs -= dt;
