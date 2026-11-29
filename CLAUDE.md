@@ -43,7 +43,8 @@ own Claude. Several Claudes edit this same repo, so follow these rules exactly.
   it) for the debug menu: Test Dungeon (spawn any enemy, equip any gear, pick a stage / room / graveyard), save
   tools, tuning. F8 = performance overlay.
 - If you can run headless Chromium + Playwright, play the scene through `game.scene.getScene('GameScene')` and
-  check `pageerror`s. Test what you changed AND that a normal run still starts.
+  check `pageerror`s. Test what you changed AND that a normal run still starts. Ready-made bots: `tools/bots/`
+  (`runbot.py` plays a whole run, `hunt.py` uses every item / spawns every enemy and boss).
 
 ## Builds
 - Single-file phone build: `python3 tools/make_phone_file.py "Alpha N"` -> `papergame alpha N.html`

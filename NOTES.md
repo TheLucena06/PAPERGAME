@@ -188,6 +188,12 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
   room.testFight makes a test room start its fight and clear (checkRoomState). TownGen.prison(..., forceKind).
 - SECTION_TYPES.catacomb has stageStyle null (Graveyard.assign never picks it); CatacombGen.assign marks rooms.
   room.budgetMul scales a fight's budget (startRoomFight). applyRoomSize/updateCamera centre rooms smaller than the screen.
+## Test bots (tools/bots, Playwright)
+- runbot.py <sewer|castle> <weapon> [mobile]: plays a whole run (kills enemies, uses hatches, shops, buffs, paths,
+  bosses) and reports page errors, stuck rooms and how far it got.
+- hunt.py [weapons|skills|armor|enemies|bosses|all]: uses every weapon / skill / armor / consumable, spawns and kills
+  every enemy, starts and kills every boss; prints any page error with what caused it.
+- stuck.py: enters every room of two levels per stage and reports enemies or players inside walls.
 
 ## v3.4.2 tech
 - STAGE_TYPES.x.difficulty = {hp, dmg, count}: EnemyManager.setLevel reads it from scene.stage() (stageHp/stageDmg,

@@ -1719,13 +1719,14 @@ class GameOverScene extends Phaser.Scene {
       this.add.text(W / 2, H / 2 + 28, '+' + (data.shavings || 0) + ' shavings  ·  ' + Meta.shavings() + ' in your Pencil Case', {
         fontFamily: 'Arial, sans-serif', fontSize: '18px', color: '#6d4c41', fontStyle: 'bold' }).setOrigin(0.5);
     }
-    const prompt = this.add.text(W / 2, H / 2 + 62, 'Click or press R to play again  ·  M = main menu', {
+    const prompt = this.add.text(W / 2, H / 2 + 62, 'Click, R or pad X to play again  ·  M or pad O = main menu', {
       fontFamily: 'Arial, sans-serif', fontSize: '20px', color: '#c0392b'
     }).setOrigin(0.5).setAlpha(0);
 
     // Short delay so a held mouse button doesn't instantly restart
     this.time.delayedCall(600, () => {
       prompt.setAlpha(1);
+      this.padReady = true;                               // gamepads too (school lab pads): see update()
       this.input.once('pointerdown', this.restart, this);
       this.input.keyboard.once('keydown-R', this.restart, this);
       this.input.keyboard.once('keydown-M', () => { if (!this.restarting) { this.restarting = true; this.scene.start('MainMenuScene'); } });
@@ -1736,6 +1737,23 @@ class GameOverScene extends Phaser.Scene {
     if (this.restarting) return;
     this.restarting = true;
     this.scene.start('WeaponSelectScene', { players: this.playerCount });
+  }
+
+  // A gamepad-only player could not leave this screen (it only listened to the mouse and R / M).
+  // Dash / attack / start = play again, back = main menu. Buttons must be let go first (you die holding attack).
+  update() {
+    if (!this.padReady || this.restarting) return;
+    let again = false, menu = false;
+    const pads = PadBindings.connected();
+    for (let i = 0; i < pads.length; i++) {
+      const pad = pads[i], map = PadBindings.get(pad);
+      const on = (a) => { const b = map.buttons[a]; return b !== undefined && b >= 0 && pad.buttons[b] && pad.buttons[b].pressed; };
+      if (on('dash') || on('attack') || on('inventory')) again = true;
+      if (on('back')) menu = true;
+    }
+    if (!again && !menu) { this.padArmed = true; return; }
+    if (!this.padArmed) return;
+    if (menu) { this.restarting = true; this.scene.start('MainMenuScene'); } else this.restart();
   }
 }
 

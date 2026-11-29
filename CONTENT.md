@@ -38,6 +38,9 @@
 - TEST DUNGEON, Room tab, "Rooms from other levels": Shape (Necrotery hall / gallery / cross, small catacomb,
   Bone Catacomb room, Market room / big / brawl, each Prison layout / big / brawl; picks the right section) and
   Ending (any ending room's waves, started right away; the room clears wave by wave like in a run).
+## v3.5.1 – Overnight bug hunt
+- Game Over / victory screen now works with a gamepad: X (dash) / attack / Start = play again, O (back) = main menu
+  (buttons must be let go first). Before, only the mouse and R / M worked, so a pad-only player was stuck there.
 
 ## v3.4.4 – Noble Armor
 - Prince Armor is now NOBLE ARMOR, and its defense matches the Blacksmith Armor: 35% → 28%. Still +50% coins, ★★, 110 coins.
