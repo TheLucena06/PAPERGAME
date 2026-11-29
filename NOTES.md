@@ -181,6 +181,13 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## Test bots (tools/bots, Playwright)
+- runbot.py <sewer|castle> <weapon> [mobile]: plays a whole run (kills enemies, uses hatches, shops, buffs, paths,
+  bosses) and reports page errors, stuck rooms and how far it got.
+- hunt.py [weapons|skills|armor|enemies|bosses|all]: uses every weapon / skill / armor / consumable, spawns and kills
+  every enemy, starts and kills every boss; prints any page error with what caused it.
+- stuck.py: enters every room of two levels per stage and reports enemies or players inside walls.
+
 ## v3.4.2 tech
 - STAGE_TYPES.x.difficulty = {hp, dmg, count}: EnemyManager.setLevel reads it from scene.stage() (stageHp/stageDmg,
   applied in spawn except bosses / boss parts); startRoomFight multiplies budget + maxCount by count.

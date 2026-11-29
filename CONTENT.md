@@ -20,6 +20,10 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.5.1 – Overnight bug hunt
+- Game Over / victory screen now works with a gamepad: X (dash) / attack / Start = play again, O (back) = main menu
+  (buttons must be let go first). Before, only the mouse and R / M worked, so a pad-only player was stuck there.
+
 ## v3.4.4 – Noble Armor
 - Prince Armor is now NOBLE ARMOR, and its defense matches the Blacksmith Armor: 35% → 28%. Still +50% coins, ★★, 110 coins.
 
