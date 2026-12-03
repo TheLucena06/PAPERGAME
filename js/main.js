@@ -510,6 +510,7 @@ class GameScene extends Phaser.Scene {
     this.setupSpecials();
     this.necroInit();
     this.setupPickups();
+    this.setupChess();                           // the Chess Board fight (chess.js)
     this.setupBoulder();                         // the rolling Boulder (boulder.js)
     this.setupBerserker();                       // Earthsplitter rock lines (berserker.js)
     this.setupCupid();                           // Lovestruck, Cupid's Flight trails (cupid.js)
@@ -1004,6 +1005,7 @@ class GameScene extends Phaser.Scene {
     }
 
     this.necroRoom(room);
+    this.chessRoom(room);
     this.graveRoom(room);
     this.townRoom(room);
     this.catacombRoom(room);
@@ -1019,6 +1021,7 @@ class GameScene extends Phaser.Scene {
     this.roomFirstKill = false;      // for the gnome secret
     if (room.type === 'arena') { this.startArenaFight(room); return; }
     if (room.brawl) { this.startBrawl(room); return; }               // market / prison brawl (castletown.js)
+    if (room.chess) { this.startChess(room); return; }               // the Chess Board (chess.js)
     if (room.theme) { this.startThemedFight(room); return; }
     const cfg = GAME_CONFIG, lv = cfg.levels;
     let budget = lv.baseBudget + (this.level - 1) * lv.budgetPerLevel;
@@ -1303,6 +1306,7 @@ class GameScene extends Phaser.Scene {
     if (this.mode === 'play') this.updatePickups();
     this.updateHunter(dt);
     this.updateBoulder(dt);
+    this.updateChess(dt);
     this.updateBerserker(dt);
     this.updateCupid(dt);
     this.updateMiner(dt);
@@ -1693,6 +1697,8 @@ class GameScene extends Phaser.Scene {
     // and timers automatically when the scene shuts down.
   }
 }
+
+Object.assign(GameScene.prototype, ChessMixin);   // chess.js
 
 /* ---------- Game Over ---------- */
 // merchant / treasure / shrine / themed rooms / arena / enemy bosses (specials.js)

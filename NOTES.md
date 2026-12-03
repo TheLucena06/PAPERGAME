@@ -181,6 +181,13 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## v3.6 tech: the Chess Board (js/chess.js)
+- room.chess (ChessGen.layout: 10x10 room = 8x8 board). startRoomFight -> startChess places pieces (enemies
+  chessPawn ... chessKing, ai 'chessPiece' does nothing). ChessMixin owns their positions: e.chess {kind, color, c, r,
+  dest, ms, hop}. chessState phases rest -> tell (lit squares) -> move -> rest; chessPlan picks the movers,
+  chessMoves = real chess moves (the target player's square counts as a capture). EnemyManager.spawn is wrapped to
+  make chess pieces immovable (and reset it for every other enemy); a player/piece collider makes them solid.
+  The TEST_SHAPES entry is pushed in setupChess (no edit to debugrooms.js).
 ## v3.6 tech: crumbling floors (js/crumble.js)
 - room.crumble = { rows: ['..~~ ..'] ('.' floor, '~' crumbles, ' ' hole), fall: 'pit' | 'cloud', damagePct }.
   crumbleRoom builds room.crumble.state once (kept on the room). Pit: a temporary room { pit: true, pitOf: origin }
