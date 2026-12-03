@@ -3,28 +3,38 @@
    - Pieces follow real chess moves: pawns step forward (two from their start rank) and only take diagonally, knights jump
      in an L, bishops / rooks / queens slide until something blocks them, kings take one step. Pieces never pass
      through each other and never take each other: every piece is after YOU.
-   - About 3 pieces move per turn (CHESS_RULES.movers). Before they move, the squares they will land on light up
-     (red = the square you're standing on). Still there when the piece lands = you get hit.
+   - About 3 pieces move per turn (CHESS_RULES.movers), plus one pawn marching to its far rank. Before they move, the
+     squares they will land on light up (red = the square you're standing on). Still there when the piece lands = hit.
+   - Owner's piece roles (v3.6.2): royals (king, queen) have the most HP and hit hard; rooks are tanky, slow to move and
+     slow you down; bishops are very fast; knights deal the most damage. The king also has the Royal Stomp (below).
    - A pawn that reaches the far rank becomes a queen (real chess promotion).
    - Win: defeat every piece.
    Test Dungeon only for now: Room tab -> Shape: "Chess Board" (the fight starts right away).
    Hooks (main.js): setupChess (create), chessRoom (enterRoom), startChess (startRoomFight), updateChess (view step).
-   All numbers in CHESS_RULES / CHESS_HP are PLACEHOLDERS for the owner to tune. */
+   All numbers in CHESS_RULES / CHESS_PIECES are PLACEHOLDERS for the owner to tune. */
 
 const CHESS_RULES = {
   movers: 3,              // owner: "about 3 at a time"
-  firstTurnMs: 1500,      // PLACEHOLDER: before the first move
-  telegraphMs: 1000,      // PLACEHOLDER: squares lit before the pieces move
-  slideMs: 300,           // a sliding piece / king / pawn crossing to its square
-  hopMs: 450,             // a knight's jump (it's in the air: it can't be hit or block you meanwhile)
-  restMs: 600,            // PLACEHOLDER: between turns
-  damage: 15,             // PLACEHOLDER: landing on your square
-  setup: {                // PLACEHOLDER: which pieces are on the board ("scrambled mid-game")
-    w: ['king', 'queen', 'rook', 'knight', 'pawn', 'pawn'],
-    b: ['king', 'rook', 'bishop', 'knight', 'pawn', 'pawn']
+  firstTurnMs: 1200,      // PLACEHOLDER: before the first move
+  telegraphMs: 550,       // PLACEHOLDER: squares lit before the pieces move (owner: "WAY less reaction time")
+  restMs: 350,            // PLACEHOLDER: between turns
+  pawnMarch: 1,           // pawns (not counted in movers) that step toward their far rank each turn
+  stomp: { radius: 2, everyTurns: 4, reach: 2 },   // King's Royal Stomp: the 5x5 around him; only when you're <= 2 squares away
+  slowPct: 0.4, slowMs: 2000,                      // rook hit: you move 40% slower for 2 s
+  setup: {                // owner: 4 knights, 4 bishops, 4 rooks, 2 kings, 2 queens, 8 pawns (scrambled, both colours)
+    w: ['king', 'queen', 'rook', 'rook', 'bishop', 'bishop', 'knight', 'knight', 'pawn', 'pawn', 'pawn', 'pawn'],
+    b: ['king', 'queen', 'rook', 'rook', 'bishop', 'bishop', 'knight', 'knight', 'pawn', 'pawn', 'pawn', 'pawn']
   }
 };
-const CHESS_HP = { pawn: 40, knight: 70, bishop: 70, rook: 100, queen: 140, king: 120 };   // PLACEHOLDER
+// PLACEHOLDER numbers. moveMs = how long the piece takes to reach its square once the lit time is over.
+const CHESS_PIECES = {
+  pawn:   { hp: 60,  dmg: 15, moveMs: 220 },
+  knight: { hp: 110, dmg: 40, moveMs: 300 },     // the most damage; jumps (in the air: can't be hit, doesn't block)
+  bishop: { hp: 90,  dmg: 20, moveMs: 110 },     // very fast
+  rook:   { hp: 220, dmg: 22, moveMs: 450 },     // tanky, slow, slows you
+  queen:  { hp: 280, dmg: 32, moveMs: 200 },     // royal
+  king:   { hp: 340, dmg: 34, moveMs: 240 }      // royal + Royal Stomp
+};
 const CHESS_KINDS = ['pawn', 'knight', 'bishop', 'rook', 'queen', 'king'];
 const CHESS_ID = (kind) => 'chess' + kind[0].toUpperCase() + kind.slice(1);
 
@@ -34,7 +44,7 @@ const CHESS_ID = (kind) => 'chess' + kind[0].toUpperCase() + kind.slice(1);
     speed: 0, speedVariance: 0, size: 40, mass: 50, color: 0xf5efe0,
     contactDamage: 0, hitKnockback: 0, hitKnockbackMs: 0, contactPushback: 0, contactPushbackMs: 0
   };
-  for (const k of CHESS_KINDS) ENEMY_TYPES[CHESS_ID(k)] = Object.assign({}, BASE, { name: 'Chess ' + k[0].toUpperCase() + k.slice(1), chess: k, maxHp: CHESS_HP[k] });
+  for (const k of CHESS_KINDS) ENEMY_TYPES[CHESS_ID(k)] = Object.assign({}, BASE, { name: 'Chess ' + k[0].toUpperCase() + k.slice(1), chess: k, maxHp: CHESS_PIECES[k].hp });
   ENEMY_AI.chessPiece = function (m, e) { e.setVelocity(0, 0); };   // the board (ChessMixin) moves them
 })();
 
@@ -225,6 +235,18 @@ const ChessMixin = {
       const good = moves.filter((x) => x.s > 0.5);
       if (good.length) cands.push({ e: e, moves: good, best: good[0].s + Math.random() });
     }
+    // the King's Royal Stomp: you're close and it's ready -> he stomps instead of moving (goes first)
+    const st = CHESS_RULES.stomp, turn = this.chessState.turn;
+    for (const e of pieces) {
+      const K = e.chess;
+      if (K.kind !== 'king' || K.ms > 0 || e.stunnedMs > 0 || turn < (K.nextStomp || 0)) continue;
+      const t = this.enemies.findNearestAlive(this.players, e.x, e.y, e);
+      if (!t || !t.sprite) continue;
+      const P = this.chessCellOf(t.sprite.x, t.sprite.y);
+      if (Math.max(Math.abs(P.c - K.c), Math.abs(P.r - K.r)) > st.reach) continue;
+      K.nextStomp = turn + st.everyTurns;
+      cands.push({ e: e, moves: [{ m: { c: K.c, r: K.r, cap: false, stomp: true }, s: 2000 }], best: 2000 });
+    }
     cands.sort((a, b) => b.best - a.best);
     const plan = [], reserved = {};
     for (const cd of cands) {
@@ -232,7 +254,18 @@ const ChessMixin = {
       const pick = cd.moves.find((x) => !reserved[x.m.c + ',' + x.m.r]);
       if (!pick) continue;
       reserved[pick.m.c + ',' + pick.m.r] = true;
-      plan.push({ e: cd.e, c: pick.m.c, r: pick.m.r, cap: pick.m.cap });
+      plan.push({ e: cd.e, c: pick.m.c, r: pick.m.r, cap: pick.m.cap, stomp: pick.m.stomp });
+    }
+    // pawns march to their far rank even when you're not near them (owner): pawnMarch extra pawns per turn
+    const pawns = pieces.filter((e) => e.chess.kind === 'pawn' && !(e.chess.ms > 0) && !(e.stunnedMs > 0) && !plan.some((p) => p.e === e));
+    for (let n = 0; n < CHESS_RULES.pawnMarch && pawns.length; n++) {
+      const e = pawns.splice(Math.floor(Math.random() * pawns.length), 1)[0], K = e.chess;
+      const t = this.enemies.findNearestAlive(this.players, e.x, e.y, e), P = t && t.sprite ? this.chessCellOf(t.sprite.x, t.sprite.y) : { c: -9, r: -9 };
+      const ms = this.chessMoves(e, occ, P.c, P.r).filter((m) => !reserved[m.c + ',' + m.r]);
+      if (!ms.length) { n--; continue; }
+      ms.sort((a, b) => (b.cap - a.cap) || (Math.abs(b.r - K.r) - Math.abs(a.r - K.r)));   // take you if it can, else the longest step
+      reserved[ms[0].c + ',' + ms[0].r] = true;
+      plan.push({ e: e, c: ms[0].c, r: ms[0].r, cap: ms[0].cap });
     }
     return plan;
   },
@@ -259,10 +292,15 @@ const ChessMixin = {
       }
     }
     if (room.fightStarted && !pieces.length && !room.chessWon) { room.chessWon = true; this.hud.showBanner('Checkmate!'); }
+    for (const p of this.players) if (p.chessSlowMs > 0) {                            // rook hit
+      if (playing) p.chessSlowMs -= dt;
+      p.extraSlow += R.slowPct;
+    }
     // the turn
     if (playing) {
       S.ms -= dt;
       if (S.phase === 'rest' && S.ms <= 0) {
+        S.turn = (S.turn || 0) + 1;
         S.plan = this.chessPlan(pieces);
         if (S.plan.length) { S.phase = 'tell'; S.ms = R.telegraphMs; } else S.ms = 300;
       } else if (S.phase === 'tell' && S.ms <= 0) {
@@ -271,7 +309,8 @@ const ChessMixin = {
           const e = p.e, K = e.chess;
           if (!e.active || !K || e.stunnedMs > 0) { p.gone = true; continue; }       // killed / stunned while lit: no move
           const q = this.chessSq(p.c, p.r);
-          K.hop = K.kind === 'knight'; K.dur = K.ms = K.hop ? R.hopMs : R.slideMs;
+          K.stomp = !!p.stomp;
+          K.hop = K.kind === 'knight' || K.stomp; K.dur = K.ms = CHESS_PIECES[K.kind].moveMs + (K.stomp ? 150 : 0);
           K.fx = e.x; K.fy = e.y; K.tx = q.x; K.ty = q.y; K.dest = { c: p.c, r: p.r };
           longest = Math.max(longest, K.dur);
         }
@@ -285,6 +324,16 @@ const ChessMixin = {
       const pulse = 0.35 + 0.2 * Math.sin(this.time.now / 90);
       for (const p of S.plan) {
         if (p.gone || !p.e.active || !p.e.chess || (S.phase === 'move' && !(p.e.chess.ms > 0))) continue;
+        if (p.stomp) {                                                                // the King's 5x5, purple
+          const rad = R.stomp.radius;
+          for (let c = p.c - rad; c <= p.c + rad; c++) for (let r = p.r - rad; r <= p.r + rad; r++) {
+            if (c < 0 || c > 7 || r < 0 || r > 7) continue;
+            g.fillStyle(0x8e24aa, pulse); g.fillRect((c + 1) * T + 3, (r + 1) * T + 3, T - 6, T - 6);
+          }
+          g.lineStyle(4, 0x6a1b9a, 0.95);
+          g.strokeRect((Math.max(0, p.c - rad) + 1) * T, (Math.max(0, p.r - rad) + 1) * T, (Math.min(7, p.c + rad) - Math.max(0, p.c - rad) + 1) * T, (Math.min(7, p.r + rad) - Math.max(0, p.r - rad) + 1) * T);
+          continue;
+        }
         const x = (p.c + 1) * T, y = (p.r + 1) * T, col = p.cap ? 0xe53935 : 0xffa726;
         g.fillStyle(col, p.cap ? pulse + 0.15 : pulse); g.fillRect(x + 3, y + 3, T - 6, T - 6);
         g.lineStyle(3, col, 0.95); g.strokeRect(x + 3, y + 3, T - 6, T - 6);
@@ -295,16 +344,21 @@ const ChessMixin = {
 
   // A piece lands: anyone still on that square is hit. Pawns on the far rank become queens.
   chessLand(e) {
-    const K = e.chess, q = this.chessSq(K.dest.c, K.dest.r), T = this.rooms.T;
-    K.c = K.dest.c; K.r = K.dest.r; K.dest = null; K.ms = 0; K.hop = false;
+    const K = e.chess, q = this.chessSq(K.dest.c, K.dest.r), T = this.rooms.T, stomp = K.stomp;
+    K.c = K.dest.c; K.r = K.dest.r; K.dest = null; K.ms = 0; K.hop = false; K.stomp = false;
     e.body.reset(q.x, q.y); e.setScale(1); e.setDepth(0);
-    this.hud.addFx(q.x, q.y, 30, K.color === 'w' ? 0xf5efe0 : 0x3e2723, 220);
-    const half = T / 2 + 6;
+    this.hud.addFx(q.x, q.y, stomp ? 150 : 30, stomp ? 0x8e24aa : K.color === 'w' ? 0xf5efe0 : 0x3e2723, stomp ? 380 : 220);
+    if (stomp) this.cameras.main.shake(160, 0.008);
+    const half = stomp ? T * (CHESS_RULES.stomp.radius + 0.5) + 6 : T / 2 + 6;
     for (const p of this.players) {
       if (!p.alive || Math.abs(p.sprite.x - q.x) > half || Math.abs(p.sprite.y - q.y) > half) continue;
-      const res = p.takeHit(Math.round(CHESS_RULES.damage * e.dmgMul), q.x, q.y);
+      const res = p.takeHit(Math.round(CHESS_PIECES[K.kind].dmg * e.dmgMul), q.x, q.y);
+      if (K.kind === 'rook' && res === 'hit') {
+        p.chessSlowMs = CHESS_RULES.slowMs; this.hud.floatText(p.sprite.x, p.sprite.y - 40, 'Slowed!', '#78909c');
+      }
       if (res === 'parry' && this.enemies.onParry) this.enemies.onParry(p, e);
       else if (this.enemies.onPlayerHit) this.enemies.onPlayerHit(p, res, e);
+      if (stomp) continue;                                                            // the stomp doesn't push you
       // knocked onto the nearest free square (the piece is solid); surrounded = nowhere to go
       const occ = {};
       for (const o of this.chessPieces()) occ[o.chess.c + ',' + o.chess.r] = true;

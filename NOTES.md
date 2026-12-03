@@ -188,6 +188,8 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
   chessMoves = real chess moves (the target player's square counts as a capture). EnemyManager.spawn is wrapped to
   make chess pieces immovable (and reset it for every other enemy); a player/piece collider makes them solid.
   The TEST_SHAPES entry is pushed in setupChess (no edit to debugrooms.js).
+  v3.6.2: per-piece numbers in CHESS_PIECES (hp, dmg, moveMs). chessPlan adds King stomps (plan entry stomp:true,
+  hits the 5x5 in chessLand) and CHESS_RULES.pawnMarch extra pawn steps. Rook slow: p.chessSlowMs -> p.extraSlow.
 ## v3.6 tech: crumbling floors (js/crumble.js)
 - room.crumble = { rows: ['..~~ ..'] ('.' floor, '~' crumbles, ' ' hole), fall: 'pit' | 'cloud', damagePct }.
   crumbleRoom builds room.crumble.state once (kept on the room). Pit: a temporary room { pit: true, pitOf: origin }
