@@ -519,6 +519,7 @@ class GameScene extends Phaser.Scene {
     this.setupKnight();
     this.setupCatacomb();                        // Bone Throwers, Rat, Wind Monk, catacomb rooms (catacombs.js)                          // Buckler guard, Brigade restrain, gargoyle tells (knightgear.js)                            // Castle path: market town carts, prison guards (castletown.js)
     this.setupHunter();                          // traps, hawks, marks (hunter.js)                         // potions on the floor (pickups.js)                            // darkness, torches, burning floors, the Dead Titan (lighting.js, necrotery.js, titan.js)
+    this.setupCrumble();                         // crumbling floors, holes, the rope climb (crumble.js)
     this.zones = new ZoneManager(this);          // lasting spell areas (Hurricane, Fire Pillar, storms...)
     // Save data: bestiary pages + kit unlocks (not in the Test Dungeon)
     this._newKits = [];
@@ -1006,6 +1007,7 @@ class GameScene extends Phaser.Scene {
     this.graveRoom(room);
     this.townRoom(room);
     this.catacombRoom(room);
+    this.crumbleRoom(room);
     this.hunterRoom();
     this.transitionLockMs = 250;
     this.hud.drawMinimap(this.map, room);
@@ -1309,6 +1311,7 @@ class GameScene extends Phaser.Scene {
     this.updateTown(dt);
     this.updateKnight(dt);
     this.updateCatacomb(dt);
+    this.updateCrumble(dt);
     this.lighting.update(dt);
     this.hud.drawBoss(dt);
     this.hud.updatePanel(this.players, this.team, this.level, this.elapsedMs);
@@ -1785,3 +1788,5 @@ if (typeof Phaser === 'undefined') {
   // phone version (served from a website): works offline after the first visit
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
+
+Object.assign(GameScene.prototype, CrumbleMixin);   // crumble.js
