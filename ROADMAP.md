@@ -85,7 +85,95 @@ ships as a playable zip. Content details with numbers: CONTENT.md.
 
 ## Phase 5 – Precision: Ninja, a throwable shield, Outlaw (pirates, cangaceiros, cowboys, desperados, bushrangers).
 
-## Phase 6 – Remaining stages, bosses, the final stage and final boss.
+## Phase 6 – Endgame plan (owner's brainstorm, Dec 2026). NOT built yet: designs still being written.
+Rule for every Claude: build only what's written here or what the devs describe later; ask about anything missing.
+Naming: the stage-2 Castle path (Market Town + Prison) is now called **"The Town"**; **"The Castle"** is the endgame stage.
+
+### Three storylines
+1. **Main story** (from the first run): Notebook → Sewer or The Town → Necrotery (Dead Titan) → **The Castle**
+   (one random mid-boss) → the King offers you an award → **reject it** → King boss fight → **The Crumbling Towers**
+   (the heirs Julius & Geta) → **sky-bridge finale** → ending diorama: you fall, take the crown and sit on a beach
+   watching the sunset.
+2. **Cult story** (unlocked after the first run): in the first Necrotery level, the graveyard has an alternate exit →
+   a different kind of level → cultists and a minor cult leader as the boss (instead of the Dead Titan). This unlocks
+   **accepting the award** at the Castle: a huge dragon sweeps in, destroys the castle and defeats the King → you fight
+   the dragon → a completely different path (a cave system or a slaughterhouse; nothing to do with the Crumbling
+   Towers) → final boss: **the Cult Queen** (a very hard bullet hell).
+3. **Secret: the Author's Hand**: unlocked by clearing the other endings + going through the levels REALLY fast + other
+   criteria (TBD). You run too fast for the stages to be drawn. The final boss is the author's real hand (real photos):
+   really fast, full control of the arena and the player, sometimes uses a pen, other times an eraser, deals tons of
+   damage, acts like a god. Maybe the cultists worship it.
+   - Tech note: real photos must be embedded in a .js file as data (like js/russi_art.js), because `file://` blocks
+     loading image files. A stop-motion set of photos is fine; real video would make the phone file huge.
+
+### The Castle (endgame stage)
+- Very detailed, Dead Cells style: tons of room, enemy and boss variety; "wings" with their own look (a kitchen wing
+  with the Chef's crew is decided; other wings TBD).
+- **Mid-boss: one per run, drawn at random from:**
+  - **Royal Chef** (inspired by the film *The Menu*): fire lines from the oven, falling pans from the ceiling, fire on
+    the ground, knives thrown around by the assistants. Very high close-range knife damage, so melee players parry
+    falling pans into the Chef: that stuns him and opens him to melee hits. He sometimes blocks ranged attacks with a
+    pan, so ranged players shoot the pans above him to bring them down (several shots per pan).
+    **The Chef's clap calls a new wave of assistants.** His crew (they also appear in the Castle's kitchen wing):
+    - Butcher (shared with the Slaughterhouse path).
+    - Sous chef with two heavy pans: claps them together for a slowing shockwave; getting smacked between them up
+      close deals tons of damage and stuns.
+    - Waiter: blocks attacks with a silver platter; sometimes throws it at you (it does NOT come back), and after the
+      throw he is vulnerable.
+    - Runner-like assistants that get near you, stop, then swing a knife.
+  - **Chess Board**: you are dropped in the middle of a scrambled chess match. Pieces follow real chess rules and move
+    about 3 at a time; every piece aims for you (they don't fight each other). The squares a piece will land on light
+    up first. Win by defeating all the pieces.
+  - **Aelius** (the youngest heir): twin flails.
+    - Throws the flails out in separate directions, then smashes them together: damage from the chains and the balls.
+    - When they hit: a shockwave (if you're outside chain range) or a special effect.
+    - Chases melee-style and hits up close with a sequence of dynamic, martial-arts swings, hopping toward the player
+      as he swings (like a meteor hammer).
+    - Orbit: both flails spin around him like a shield.
+    - Chain lasso: the chain wraps you and pulls you in.
+- **The King**: at the end of the Castle he rewards you for defeating the Necrotery. The award is class-wide:
+  one for Melee, one for Arcane, one for Precision (Precision: a strong armor that increases attack speed; the others
+  TBD by the owner). Accept = dragon path (once unlocked); reject = King boss fight. **King fight: the owner is
+  writing it** (ideas discussed: royal decrees that change the rules, wax-seal stamps, the royal guard, using the
+  refused award himself in the last phase, calling for his sons who never come).
+
+### The Crumbling Towers (final level, main story)
+- Crumbling castle towers at sunset; the two heirs fight you across several encounters, with calmer segments
+  between them. Spiral tower you climb, many bridges that crumble, floors that fall.
+- **Falling**: you take damage and land in another room (it can have enemies, simpler and easier ones) and have to
+  get back up: **a rope with a button-mashing segment**.
+- **Julius**: melee, Roaring Knight-like (Deltarune).
+- **Geta**: a high-mobility mage prince. Fly-throughs that deal damage and leave a hazard; summons light beams like
+  Isaac's boss fight in The Binding of Isaac; enraged: a room-wide light-beam barrage + spiral magic. His patterns
+  change across the encounters.
+- **The four encounters:**
+  1. **Rivals**: they fight each other and hurt you as a stage hazard. You can't damage them: get through.
+  2. **Spiral tower (they cooperate)**: Julius chases you up from below while Geta flies above shooting magic,
+     with you between them.
+  3. **Rivals again**: a quick, regular-sized arena with both of them fighting each other.
+  4. **Finale, both against you**: running across the crumbling tower bridge in the sky, extremely hard-to-dodge
+     attacks (like the Roaring Knight). If you fall here you don't go to another room: you hop back from a cloud and
+     keep running. When one of them is defeated, the other gets stronger.
+- Win: the crown + beach-at-sunset diorama.
+
+### Engine pieces this needs (to build later)
+- Story flags / unlocks saved between runs (endings cleared, cult path, dragon option, the Hand).
+- A run timer (the Hand's speed condition).
+- Dialogue boxes with portraits (Persona / visual-novel style): shopkeepers with lore, the King's choice, the heirs.
+- Dioramas (short scenes like Yoshi's Island / GBA Pokémon before a cave or forest; the beach ending).
+- A "mid-level boss" step in a stage (the Castle's random mid-boss).
+- Crumbling floor tiles + falling into the room below + the rope / button-mash climb.
+- A climbing (spiral tower) room and a forward-running bridge with cloud respawns.
+- Bullet-hell pattern tools (Geta's beams and spirals, the Cult Queen, the finale).
+- Photo-based boss support (the Hand).
+- The ★★★★ gear tier (after the Dead Titan) for the endgame.
+
+### Open questions (owner)
+- Castle wings besides the kitchen; Castle enemies.
+- The King fight (being written) and the Melee / Arcane awards.
+- Dragon path details (cave system or slaughterhouse?), the cult level, the cult leader / Cult Queen designs.
+- The Hand's exact unlock criteria.
+- How exactly you get back up after a fall (the rope mash is the current idea).
 
 ## Phase 7 – Bug hunt (automated playthroughs + fixes).
 
