@@ -20,6 +20,23 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.6.2 – Chess Board: harder, piece roles (Test Dungeon)
+- Owner: too easy. The board now has the full set: per colour 1 King, 1 Queen, 2 Rooks, 2 Bishops, 2 Knights, 4 Pawns
+  (24 pieces), still scattered.
+- Less reaction time: squares lit 0.55 s (was 1 s), 0.35 s between turns (was 0.6 s), first move after 1.2 s.
+- Pieces (HP / damage / time to reach the square):
+  - Pawn 60 / 15 / 0.22 s.
+  - Knight 110 / 40 (the most) / 0.3 s jump.
+  - Bishop 90 / 20 / 0.11 s (very fast).
+  - Rook 220 / 22 / 0.45 s (tanky, slow), and a rook hit slows you 40% for 2 s.
+  - Queen 280 / 32 / 0.2 s.
+  - King 340 / 34 / 0.24 s.
+  - Was: all 15 damage, 0.3 s, HP 40-140.
+- King's Royal Stomp: when you're within 2 squares of a King (at most once per 4 turns), he lights the 5x5 around
+  himself purple, jumps and stomps it for his damage (34).
+- Pawn fix: pawns now march to their far rank even when you're far away: 1 pawn steps each turn on top of the 3
+  movers (taking you diagonally if it can). Reaching the far rank still makes it a Queen.
+
 ## v3.6 – The Chess Board fight (Test Dungeon only) – js/chess.js
 - Owner's design for a Castle mid-boss. The room is an 8x8 board in a scrambled mid-game: white King, Queen, Rook,
   Knight, 2 Pawns + black King, Rook, Bishop, Knight, 2 Pawns (placeholder set), randomly placed on the top 6 ranks.
