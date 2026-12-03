@@ -1,6 +1,6 @@
 /* castletown.js
    The CASTLE path, rebuilt (owner's design, v3.3):
-     Stage 2 "The Paper Castle" is now two different levels and no arena:
+     Stage 2 "The Town" (was "The Paper Castle"; owner renamed it, "The Castle" is the endgame) is two different levels and no arena:
        1. MARKET TOWN: a bigger level of busy market streets: booths, wells,
           crates, banners, lanterns. SHOP CARTS roll in and out of the rooms
           along the street lanes: they block shots and bodies, and anything
