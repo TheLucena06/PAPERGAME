@@ -135,7 +135,10 @@ class DebugMenu {
       this.confirmDelete = false; SaveData.reset(); this.build(); this.note('Save deleted.');
     }, '#c62828');
     B(cx + 135, y, 'Forget test gear', () => { d.testLoadout = null; this.note('Test Dungeon gear reset.'); }, '#6d4c41');
-    this.noteText = T(cx, y + 40, '', 13, '#2e7d32', true);
+    y += 34;
+    B(cx, y, 'Story flags', () => this.note(Story.summary()), '#4527a0');          // story.js
+    B(cx + 135, y, 'Reset story', () => { Story.reset(); this.note('Story flags and endings cleared.'); }, '#6d4c41');
+    this.noteText = T(cx, y + 40, '', 13, '#2e7d32', true).setWordWrapWidth(410);
 
     B(px + 20, py + ph - 52, '  TEST DUNGEON  ', () => this.onTestDungeon(), '#c62828').setFontSize(18);
     T(px + 210, py + ph - 44, 'Test gear stays on, even after you die there.', 12, '#8d6e63');
