@@ -20,6 +20,10 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.6 – Engine: story flags, endings, run splits – js/story.js
+- Nothing changes in play yet. The save now keeps story flags (unlocks like a future cult path) and cleared endings
+  with their best time; beating the last boss records the ending 'main'. Each run keeps split times per stage.
+- Debug menu → Save data: "Story flags" shows them, "Reset story" clears them.
 ## v3.5.3 – The Town
 - The stage-2 Castle path is now called THE TOWN in game (path choice, stage banner, bestiary). "The Castle" is the
   endgame stage (see ROADMAP Phase 6). Code ids stay 'castle' / 'town' / 'prison' so saves keep working.
