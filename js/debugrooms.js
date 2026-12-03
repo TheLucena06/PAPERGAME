@@ -77,6 +77,17 @@ const DebugRoomsMixin = {
     }, C.danger, this.w - 160, 11);
     y += 18;
     this.T(x + 10, y, (where ? STAGE_TYPES[where].name : 'any section') + ' · ' + th.waves.length + ' waves', 10, C.quiet, false);
-    return y + 16;
+    y += 18;
+    // dialogue.js test: placeholder lines (no lore: the real text comes from the devs)
+    B(x + 8, y, 'Dialogue test', () => sc.openDialogue({
+      lines: [
+        { name: 'Test Speaker', text: 'This is a placeholder line. Press attack, dash, Enter or tap to finish the line, then again for the next one.', color: 0x6d4c41 },
+        { name: 'Other Speaker', side: 'right', text: 'A second speaker on the right. Portraits are a drawn silhouette until real art exists.', color: 0x1565c0 },
+        { name: 'Test Speaker', text: 'Last line, then a choice (like the King\'s award).', color: 0x6d4c41 }
+      ],
+      choices: [{ label: 'Option A', value: 'A' }, { label: 'Option B', value: 'B' }],
+      onDone: (v) => sc.hud.floatText(sc.players[0].sprite.x, sc.players[0].sprite.y - 50, 'Picked: ' + v, '#4527a0')
+    }), '#4527a0', this.w - 16, 11);
+    return y + 22;
   };
 })();

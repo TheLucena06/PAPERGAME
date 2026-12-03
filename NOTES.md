@@ -181,6 +181,9 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## v3.6 tech: dialogue (js/dialogue.js)
+- scene.openDialogue({ lines: [{ name, text, portrait, side, color, flip }], choices: [{ label, value }], onDone(value) }).
+  It's a scene.menu (mode 'dialogue'), so GameScene.update calls its update(dt) while the game is paused.
 ## v3.6 tech: story (js/story.js)
 - Story.has/set/clear(flag), Story.ending(id, ms), Story.endingsCleared(), Story.splitAt(scene, stageId).
   Saved in SaveData.data.story (save.js blank/clean keep it). runStep → storyStep (scene.run.splits), winRun → storyWin.

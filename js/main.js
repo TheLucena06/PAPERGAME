@@ -1695,6 +1695,8 @@ class GameScene extends Phaser.Scene {
 // merchant / treasure / shrine / themed rooms / arena / enemy bosses (specials.js)
 Object.assign(GameScene.prototype, RunRoomsMixin, NecroMixin, TitanMixin, PickupMixin, HunterMixin, BoulderMixin, BerserkerMixin, CupidMixin, MinerMixin, RussiMixin, GraveMixin, TownMixin, KnightMixin, CatacombMixin, DebugRoomsMixin, StoryMixin);
 
+Object.assign(GameScene.prototype, DialogueMixin);   // dialogue.js
+
 class GameOverScene extends Phaser.Scene {
   constructor() { super('GameOverScene'); }
 
