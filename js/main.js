@@ -517,9 +517,9 @@ class GameScene extends Phaser.Scene {
     this.setupGrave();                           // sections: the Necrotery graveyard (graveyard.js)
     this.setupTown();
     this.setupKnight();
-    this.setupCatacomb();
-    this.setupCrumble();                         // crumbling floors, holes, the rope climb (crumble.js)                        // Bone Throwers, Rat, Wind Monk, catacomb rooms (catacombs.js)                          // Buckler guard, Brigade restrain, gargoyle tells (knightgear.js)                            // Castle path: market town carts, prison guards (castletown.js)
+    this.setupCatacomb();                        // Bone Throwers, Rat, Wind Monk, catacomb rooms (catacombs.js)                          // Buckler guard, Brigade restrain, gargoyle tells (knightgear.js)                            // Castle path: market town carts, prison guards (castletown.js)
     this.setupHunter();                          // traps, hawks, marks (hunter.js)                         // potions on the floor (pickups.js)                            // darkness, torches, burning floors, the Dead Titan (lighting.js, necrotery.js, titan.js)
+    this.setupCrumble();                         // crumbling floors, holes, the rope climb (crumble.js)
     this.zones = new ZoneManager(this);          // lasting spell areas (Hurricane, Fire Pillar, storms...)
     // Save data: bestiary pages + kit unlocks (not in the Test Dungeon)
     this._newKits = [];
@@ -1694,7 +1694,7 @@ class GameScene extends Phaser.Scene {
 
 /* ---------- Game Over ---------- */
 // merchant / treasure / shrine / themed rooms / arena / enemy bosses (specials.js)
-Object.assign(GameScene.prototype, RunRoomsMixin, NecroMixin, TitanMixin, PickupMixin, HunterMixin, BoulderMixin, BerserkerMixin, CupidMixin, MinerMixin, RussiMixin, GraveMixin, TownMixin, KnightMixin, CatacombMixin, DebugRoomsMixin, CrumbleMixin);
+Object.assign(GameScene.prototype, RunRoomsMixin, NecroMixin, TitanMixin, PickupMixin, HunterMixin, BoulderMixin, BerserkerMixin, CupidMixin, MinerMixin, RussiMixin, GraveMixin, TownMixin, KnightMixin, CatacombMixin, DebugRoomsMixin);
 
 class GameOverScene extends Phaser.Scene {
   constructor() { super('GameOverScene'); }
@@ -1784,3 +1784,5 @@ if (typeof Phaser === 'undefined') {
   // phone version (served from a website): works offline after the first visit
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
+
+Object.assign(GameScene.prototype, CrumbleMixin);   // crumble.js
