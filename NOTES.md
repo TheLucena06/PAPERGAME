@@ -181,6 +181,10 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## v3.6 tech: story (js/story.js)
+- Story.has/set/clear(flag), Story.ending(id, ms), Story.endingsCleared(), Story.splitAt(scene, stageId).
+  Saved in SaveData.data.story (save.js blank/clean keep it). runStep → storyStep (scene.run.splits), winRun → storyWin.
+
 ## v3.5 tech (js/catacombs.js)
 - Rat / Rat Pup run Isaac's Squirt / Dip controllers tick by tick (ratTicks, 30 ticks/s, momentum in Isaac px/tick,
   x1.6 x30 to our px/s). Sources for every number are in the RAT_RULES comment.

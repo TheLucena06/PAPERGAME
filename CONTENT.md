@@ -20,6 +20,11 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.6 – Engine: story flags, endings, run splits – js/story.js
+- Nothing changes in play yet. The save now keeps story flags (unlocks like a future cult path) and cleared endings
+  with their best time; beating the last boss records the ending 'main'. Each run keeps split times per stage.
+- Debug menu → Save data: "Story flags" shows them, "Reset story" clears them.
+
 ## v3.5.2 – Dead Rat: crisp dash
 - Dead Rat keeps the Squirt's timing (idle roll, 1.2 s swell, launch at frame 36) but no longer slides or drifts:
   it dashes straight at you at 960 px/s for 0.5 s (480 px), stops in 0.1 s, stops at once if it hits a wall,
