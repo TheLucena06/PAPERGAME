@@ -20,6 +20,11 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.5.2 – Dead Rat: crisp dash
+- Dead Rat keeps the Squirt's timing (idle roll, 1.2 s swell, launch at frame 36) but no longer slides or drifts:
+  it dashes straight at you at 960 px/s for 0.5 s (480 px), stops in 0.1 s, stops at once if it hits a wall,
+  and isn't pushed around by hits. (Before: Isaac's slippery slide, ~700 px over 1.6 s.)
+
 ## v3.5 – Bone Throwers, catacombs, Rat, Wind Monk – js/catacombs.js
 - BONE THROWER (Necrotery skeleton, not in the normal room pools): 90 HP (tougher than normal enemies, Isaac-style),
   speed 110. Comes in to ~6 player bodies (130–175 px) and throws a spinning bone: 12 dmg, 360 px/s, 0.45 s windup

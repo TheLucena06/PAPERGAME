@@ -5,7 +5,7 @@
    - The "Bone Catacomb": a Necrotery ending room (exit theme) full of Bone Throwers.
    - Wind Monk (Test Dungeon only): heavy and slow, hits hard on contact; every few seconds, with NO warning, a gust
      shoves every player in a huge area far away (no damage).
-   - Dead Rat (id 'rat'): a port of the Squirt from The Binding of Isaac, using the game's own numbers (see RAT_RULES),
+   - Dead Rat (id 'rat'): the Squirt's timing from The Binding of Isaac (see RAT_RULES) with a crisp dash instead of its slide,
      drawn as a dead, rotting rat. Unlike Isaac it does NOT split when it dies (owner). Rat Pups (Isaac's Dips) are their
      own enemy. Neither is in the normal room pools.
    Hooks (main.js): setupCatacomb, catacombAssign (startLevel), catacombRoom (enterRoom), updateCatacomb,
@@ -25,6 +25,7 @@ const RAT_RULES = {
     chance: 5, checkEvery: 5,                         // idle: every 5th tick, a 1-in-5 roll starts the attack (~0.83 s)
     attackFrames: 40, launchFrame: 36,                // Attack01: squash/stretch for 36 ticks (1.2 s), launch at 36
     impulse: 20,                                      // launch: +20 native px/tick straight at the player (960 px/s here)
+    dashTicks: 15, brakeTicks: 3,                     // ours (owner: no slippery slide): 960 px/s for 0.5 s (480 px), stops in 0.1 s
     sustainForce: 0.5, sustainFrames: 10,             // the first 10 slide ticks keep pushing +0.5 along the slide
     stopSpeed: 1, slowSpeed: 3, slowRetention: 0.8,   // below 3: brakes harder (x0.8); below 1: stops -> idle
     collisionFrames: 4, collisionRetention: 0.85      // after 4 ticks scraping a wall: x0.85 more per tick
@@ -144,7 +145,7 @@ function ratTicks(m, e, dt, ctx, pup, t) {
     e.ratBase = e.scaleX || 1;
   }
   const r = e.rt;
-  // knockback / pushes from the rest of the game feed the momentum (like Isaac's external velocity)
+  // Rat Pups: knockback / pushes feed the momentum (like Isaac's external velocity). The Dead Rat ignores them.
   let mx = e.body.velocity.x / K, my = e.body.velocity.y / K;
   const bl = e.body.blocked;
   if ((bl.left && mx < 0) || (bl.right && mx > 0)) mx = 0;
@@ -169,25 +170,25 @@ function ratTicks(m, e, dt, ctx, pup, t) {
       mx *= ret; my *= ret;
       continue;
     }
+    // The Dead Rat keeps Isaac's TIMING (idle roll, 36-tick swell, launch) but not its slippery slide (owner):
+    // a straight dash at launch speed, a hard stop, no sliding along walls, no knockback drift.
     if (r.phase === 0) {
-      if (Math.random() < 1 / P.chance && (r.ticks + r.id) % P.checkEvery === 0) { r.phase = 1; r.frame = 0; r.coll = 0; }
-      ret *= P.idleRetention;
+      if (Math.random() < 1 / P.chance && (r.ticks + r.id) % P.checkEvery === 0) { r.phase = 1; r.frame = 0; }
+      mx = 0; my = 0;
     } else if (r.phase === 1) {
       r.frame++;
+      mx = 0; my = 0;
       if (r.frame === P.launchFrame && t) {
         const dx = t.sprite.x - e.x, dy = t.sprite.y - e.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
-        mx += dx / len * P.impulse / ret; my += dy / len * P.impulse / ret;
+        r.dx = dx / len; r.dy = dy / len; r.phase = 2; r.slide = 0;
       }
-      if (r.frame >= P.attackFrames) { r.phase = 2; r.frame = 0; r.slide = 0; }
     } else {
       r.slide++;
-      const sp = Math.sqrt(mx * mx + my * my);
-      if (r.slide < P.sustainFrames && sp > 0.001) { mx += mx / sp * P.sustainForce / ret; my += my / sp * P.sustainForce / ret; }
-      else if (sp < P.stopSpeed) { r.phase = 0; r.frame = 0; }
-      else if (sp < P.slowSpeed) ret *= P.slowRetention;
-      if (scraping) r.coll++;
-      if (r.coll > P.collisionFrames) ret *= P.collisionRetention;
+      const k = r.slide <= P.dashTicks ? 1 : 1 - (r.slide - P.dashTicks) / (P.brakeTicks + 1);
+      if (k <= 0 || (r.slide > 1 && scraping)) { r.phase = 0; r.frame = 0; mx = 0; my = 0; }   // done, or hit a wall: stop
+      else { mx = r.dx * P.impulse * k; my = r.dy * P.impulse * k; }
     }
+    continue;
     mx *= ret; my *= ret;
   }
   e.setVelocity(mx * K, my * K);
