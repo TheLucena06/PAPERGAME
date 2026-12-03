@@ -22,8 +22,21 @@ const TEST_SHAPES = [
   { id: 'prisonPens', name: 'Prison: pens', sec: 'prison', make: (r) => TownGen.prison(r, 15, 10, false, 'pens') },
   { id: 'prisonBlock', name: 'Prison: cells + pillars', sec: 'prison', make: (r) => TownGen.prison(r, 15, 10, false, 'block') },
   { id: 'prisonBig', name: 'Prison room (big)', sec: 'prison', make: (r) => TownGen.prison(r, TOWN_RULES.largeCols, TOWN_RULES.largeRows, false) },
+  // crumble.js engine tests (Crumbling Towers): crumbly floor; a crumbly bridge over a drop
+  { id: 'crumbleFloor', name: 'Crumbling floor', make: (r) => { r.crumble = { rows: crumbleRows('floor'), fall: currentFallMode() }; } },
+  { id: 'crumbleBridge', name: 'Crumbling bridge', make: (r) => { r.crumble = { rows: crumbleRows('bridge'), fall: currentFallMode() }; } },
   { id: 'prisonBrawl', name: 'Prison brawl', sec: 'prison', make: (r) => { TownGen.prison(r, BRAWL_TYPES.prison.cols, BRAWL_TYPES.prison.rows, true); r.brawl = 'prison'; r.testFight = true; } }
 ];
+
+function crumbleRows(kind) {
+  const rows = [];
+  for (let r = 0; r < 8; r++) {
+    if (kind === 'floor') rows.push('..' + '~'.repeat(9) + '..');
+    else rows.push(r === 3 || r === 4 ? '..' + '~'.repeat(9) + '..' : '..' + ' '.repeat(9) + '..');
+  }
+  return rows;
+}
+function currentFallMode() { const sc = typeof game !== 'undefined' && game.scene.getScene('GameScene'); return (sc && sc.testFall) || 'pit'; }
 
 // Which section an ending room belongs to (for its look); the first stage that lists it.
 function themeSection(id) {
@@ -77,6 +90,11 @@ const DebugRoomsMixin = {
     }, C.danger, this.w - 160, 11);
     y += 18;
     this.T(x + 10, y, (where ? STAGE_TYPES[where].name : 'any section') + ' · ' + th.waves.length + ' waves', 10, C.quiet, false);
-    return y + 16;
+    y += 18;
+    B(x + 8, y, 'Fall: ' + (sc.testFall === 'cloud' ? 'cloud hop' : 'room below'), () => {      // crumble.js
+      sc.testFall = sc.testFall === 'cloud' ? 'pit' : 'cloud';
+      this.clear(); sc.startTestRoom(); this.build();
+    }, '#455a64', this.w - 16, 11);
+    return y + 22;
   };
 })();

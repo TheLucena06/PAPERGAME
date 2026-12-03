@@ -517,7 +517,8 @@ class GameScene extends Phaser.Scene {
     this.setupGrave();                           // sections: the Necrotery graveyard (graveyard.js)
     this.setupTown();
     this.setupKnight();
-    this.setupCatacomb();                        // Bone Throwers, Rat, Wind Monk, catacomb rooms (catacombs.js)                          // Buckler guard, Brigade restrain, gargoyle tells (knightgear.js)                            // Castle path: market town carts, prison guards (castletown.js)
+    this.setupCatacomb();
+    this.setupCrumble();                         // crumbling floors, holes, the rope climb (crumble.js)                        // Bone Throwers, Rat, Wind Monk, catacomb rooms (catacombs.js)                          // Buckler guard, Brigade restrain, gargoyle tells (knightgear.js)                            // Castle path: market town carts, prison guards (castletown.js)
     this.setupHunter();                          // traps, hawks, marks (hunter.js)                         // potions on the floor (pickups.js)                            // darkness, torches, burning floors, the Dead Titan (lighting.js, necrotery.js, titan.js)
     this.zones = new ZoneManager(this);          // lasting spell areas (Hurricane, Fire Pillar, storms...)
     // Save data: bestiary pages + kit unlocks (not in the Test Dungeon)
@@ -1004,6 +1005,7 @@ class GameScene extends Phaser.Scene {
     this.graveRoom(room);
     this.townRoom(room);
     this.catacombRoom(room);
+    this.crumbleRoom(room);
     this.hunterRoom();
     this.transitionLockMs = 250;
     this.hud.drawMinimap(this.map, room);
@@ -1307,6 +1309,7 @@ class GameScene extends Phaser.Scene {
     this.updateTown(dt);
     this.updateKnight(dt);
     this.updateCatacomb(dt);
+    this.updateCrumble(dt);
     this.lighting.update(dt);
     this.hud.drawBoss(dt);
     this.hud.updatePanel(this.players, this.team, this.level, this.elapsedMs);
@@ -1691,7 +1694,7 @@ class GameScene extends Phaser.Scene {
 
 /* ---------- Game Over ---------- */
 // merchant / treasure / shrine / themed rooms / arena / enemy bosses (specials.js)
-Object.assign(GameScene.prototype, RunRoomsMixin, NecroMixin, TitanMixin, PickupMixin, HunterMixin, BoulderMixin, BerserkerMixin, CupidMixin, MinerMixin, RussiMixin, GraveMixin, TownMixin, KnightMixin, CatacombMixin, DebugRoomsMixin);
+Object.assign(GameScene.prototype, RunRoomsMixin, NecroMixin, TitanMixin, PickupMixin, HunterMixin, BoulderMixin, BerserkerMixin, CupidMixin, MinerMixin, RussiMixin, GraveMixin, TownMixin, KnightMixin, CatacombMixin, DebugRoomsMixin, CrumbleMixin);
 
 class GameOverScene extends Phaser.Scene {
   constructor() { super('GameOverScene'); }

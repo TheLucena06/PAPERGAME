@@ -20,6 +20,16 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.6 – Engine: crumbling floors, falling, rope climb – js/crumble.js
+- Nothing changes in a run yet (for the Crumbling Towers). Rooms can have crumbly tiles (hairline cracks), holes and
+  normal floor. Standing on a crumbly tile cracks it (0.7 s, the cracks grow and shake) and then it falls.
+- Standing on a hole: you fall (dashing across is fine if the dash ends on floor) and lose 10% max HP (placeholder).
+  "Room below" mode: the team drops into a room with a rope; touch it and mash attack / tap (14 presses, you slip back
+  slowly) to climb back up to where you fell from (holes stay holes). "Cloud hop" mode (the sky-bridge finale): you
+  pop back where you last stood, 1 s invulnerable.
+- Enemies that walk onto a hole fall and are gone (no coins); ghosts and bosses float.
+- Test Dungeon → Room tab → Shape: "Crumbling floor" / "Crumbling bridge"; "Fall:" switches room below / cloud hop.
+
 ## v3.5.2 – Dead Rat: crisp dash
 - Dead Rat keeps the Squirt's timing (idle roll, 1.2 s swell, launch at frame 36) but no longer slides or drifts:
   it dashes straight at you at 960 px/s for 0.5 s (480 px), stops in 0.1 s, stops at once if it hits a wall,
