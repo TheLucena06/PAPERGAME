@@ -20,6 +20,13 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.6.1 – Cloud hop fix (crumbling floors, Test Dungeon)
+- Bug: Cloud hop put you back where you last stood. That was often a tile that had just crumbled, so you fell again
+  and again until you died.
+- Now a cloud catches you where you fell and dashes you RIGHT (forward, for the auto-scroller levels) to the next floor:
+  the first solid tile to the right on your row (then the nearest rows), else an intact crumbly tile, else the nearest
+  solid tile. The dash moves at 900 px/s (at least 0.25 s); you're invulnerable during it + 1 s. Still -10% max HP.
+
 ## v3.6 – The Chess Board fight (Test Dungeon only) – js/chess.js
 - Owner's design for a Castle mid-boss. The room is an 8x8 board in a scrambled mid-game: white King, Queen, Rook,
   Knight, 2 Pawns + black King, Rook, Bishop, Knight, 2 Pawns (placeholder set), randomly placed on the top 6 ranks.
