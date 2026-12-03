@@ -37,7 +37,7 @@ const STAGE_TYPES = {
     champions: ['bigInkblob', 'gale', 'leech']
   },
   castle: {
-    name: 'The Paper Castle', tagline: 'Cells, chains, and things that burn.',
+    name: 'The Town', tagline: 'Cells, chains, and things that burn.',
     look: { style: 'castle', bg: 0xebdfcb, line: 0xcdbba5, accent: 0xa52a2a, wall: 0xb39b86, block: 0xc8b49c, door: 0x8d6e63 },
     enemies: ['prisoners', 'warlock', 'fireWarlock', 'bomber', 'guard', 'charger', 'tank', 'gnome'],
     boss: 'warden',

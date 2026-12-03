@@ -520,6 +520,7 @@ class GameScene extends Phaser.Scene {
     this.setupKnight();
     this.setupCatacomb();                        // Bone Throwers, Rat, Wind Monk, catacomb rooms (catacombs.js)                          // Buckler guard, Brigade restrain, gargoyle tells (knightgear.js)                            // Castle path: market town carts, prison guards (castletown.js)
     this.setupHunter();                          // traps, hawks, marks (hunter.js)                         // potions on the floor (pickups.js)                            // darkness, torches, burning floors, the Dead Titan (lighting.js, necrotery.js, titan.js)
+    this.setupCrumble();                         // crumbling floors, holes, the rope climb (crumble.js)
     this.zones = new ZoneManager(this);          // lasting spell areas (Hurricane, Fire Pillar, storms...)
     // Save data: bestiary pages + kit unlocks (not in the Test Dungeon)
     this._newKits = [];
@@ -598,6 +599,7 @@ class GameScene extends Phaser.Scene {
   // Starts whatever the current step of the stage is.
   runStep() {
     const step = this.runSteps()[this.run.step];
+    this.storyStep();                                     // story.js: split times per stage
     this.applyStage();                           // a stage's levels can look different (Castle: town, then prison)
     this.planMerchant();
     if (step === 'level') { this.run.levelNum++; this.startLevel(this.run.levelNum); }
@@ -636,6 +638,7 @@ class GameScene extends Phaser.Scene {
   winRun() {
     if (this.gameOver) return;
     this.gameOver = true;
+    this.storyWin();                                      // story.js: records the ending + its time
     SaveData.data.stats.wins = (SaveData.data.stats.wins || 0) + 1;
     this.earnShavings(SHAVINGS_EARN.win);
     SaveData.save();
@@ -1006,6 +1009,7 @@ class GameScene extends Phaser.Scene {
     this.graveRoom(room);
     this.townRoom(room);
     this.catacombRoom(room);
+    this.crumbleRoom(room);
     this.hunterRoom();
     this.transitionLockMs = 250;
     this.hud.drawMinimap(this.map, room);
@@ -1311,6 +1315,7 @@ class GameScene extends Phaser.Scene {
     this.updateTown(dt);
     this.updateKnight(dt);
     this.updateCatacomb(dt);
+    this.updateCrumble(dt);
     this.lighting.update(dt);
     this.hud.drawBoss(dt);
     this.hud.updatePanel(this.players, this.team, this.level, this.elapsedMs);
@@ -1697,7 +1702,9 @@ Object.assign(GameScene.prototype, ChessMixin);   // chess.js
 
 /* ---------- Game Over ---------- */
 // merchant / treasure / shrine / themed rooms / arena / enemy bosses (specials.js)
-Object.assign(GameScene.prototype, RunRoomsMixin, NecroMixin, TitanMixin, PickupMixin, HunterMixin, BoulderMixin, BerserkerMixin, CupidMixin, MinerMixin, RussiMixin, GraveMixin, TownMixin, KnightMixin, CatacombMixin, DebugRoomsMixin);
+Object.assign(GameScene.prototype, RunRoomsMixin, NecroMixin, TitanMixin, PickupMixin, HunterMixin, BoulderMixin, BerserkerMixin, CupidMixin, MinerMixin, RussiMixin, GraveMixin, TownMixin, KnightMixin, CatacombMixin, DebugRoomsMixin, StoryMixin);
+
+Object.assign(GameScene.prototype, DialogueMixin);   // dialogue.js
 
 class GameOverScene extends Phaser.Scene {
   constructor() { super('GameOverScene'); }
@@ -1787,3 +1794,5 @@ if (typeof Phaser === 'undefined') {
   // phone version (served from a website): works offline after the first visit
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
+
+Object.assign(GameScene.prototype, CrumbleMixin);   // crumble.js
