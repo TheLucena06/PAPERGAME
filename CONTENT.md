@@ -20,6 +20,18 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.6 – The Chess Board fight (Test Dungeon only) – js/chess.js
+- Owner's design for a Castle mid-boss. The room is an 8x8 board in a scrambled mid-game: white King, Queen, Rook,
+  Knight, 2 Pawns + black King, Rook, Bishop, Knight, 2 Pawns (placeholder set), randomly placed on the top 6 ranks.
+- Real chess moves: pawns step forward (2 from their start rank) and only take diagonally, knights jump (in the air:
+  can't be hit), bishops / rooks / queens slide until blocked, kings step. Pieces never pass through or take each other:
+  every piece is after you. A pawn reaching the far rank becomes a queen.
+- Each turn up to 3 pieces move: their landing squares light up 1 s first (orange; red = your square), the move takes
+  0.3 s (knight 0.45 s), then 0.6 s rest. Still on the square when it lands = 15 damage and you're knocked onto the
+  nearest free square. Pieces are solid (you can't stand on their square) and don't get knocked back.
+- Piece HP: pawn 40, knight 70, bishop 70, rook 100, queen 140, king 120. No contact damage, no coins (placeholders).
+- Win: defeat every piece ("Checkmate!"). Test Dungeon → Room tab → Shape: "Chess Board".
+
 ## v3.5.2 – Dead Rat: crisp dash
 - Dead Rat keeps the Squirt's timing (idle roll, 1.2 s swell, launch at frame 36) but no longer slides or drifts:
   it dashes straight at you at 960 px/s for 0.5 s (480 px), stops in 0.1 s, stops at once if it hits a wall,

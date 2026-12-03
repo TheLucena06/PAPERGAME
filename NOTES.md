@@ -181,6 +181,14 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## v3.6 tech: the Chess Board (js/chess.js)
+- room.chess (ChessGen.layout: 10x10 room = 8x8 board). startRoomFight -> startChess places pieces (enemies
+  chessPawn ... chessKing, ai 'chessPiece' does nothing). ChessMixin owns their positions: e.chess {kind, color, c, r,
+  dest, ms, hop}. chessState phases rest -> tell (lit squares) -> move -> rest; chessPlan picks the movers,
+  chessMoves = real chess moves (the target player's square counts as a capture). EnemyManager.spawn is wrapped to
+  make chess pieces immovable (and reset it for every other enemy); a player/piece collider makes them solid.
+  The TEST_SHAPES entry is pushed in setupChess (no edit to debugrooms.js).
+
 ## v3.5 tech (js/catacombs.js)
 - Rat / Rat Pup run Isaac's Squirt / Dip controllers tick by tick (ratTicks, 30 ticks/s, momentum in Isaac px/tick,
   x1.6 x30 to our px/s). Sources for every number are in the RAT_RULES comment.
