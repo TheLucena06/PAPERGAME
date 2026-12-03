@@ -22,11 +22,43 @@ const CRUMBLE_RULES = {
   cloudInvulnMs: 1000
 };
 
+// Test rooms: the outer two columns are solid ground; 'floor' = all crumbly between them, 'bridge' = a 2-wide crumbly
+// bridge across a drop
+function crumbleRows(kind) {
+  const rows = [];
+  for (let r = 0; r < 8; r++) {
+    if (kind === 'floor') rows.push('..' + '~'.repeat(9) + '..');
+    else rows.push(r === 3 || r === 4 ? '..' + '~'.repeat(9) + '..' : '..' + ' '.repeat(9) + '..');
+  }
+  return rows;
+}
+
 const CrumbleMixin = {
   setupCrumble() {
     this.crumbleG = this.add.graphics().setDepth(-9);   // over the floor, under walls / blocks / players
     this.crumbleFxG = this.add.graphics().setDepth(1.5);
     this.crumbleFalling = null;
+    this.crumbleTestTools();
+  },
+
+  // Test Dungeon: two room shapes + a "Fall:" switch at the end of the Room tab (added here, not in debugrooms.js)
+  crumbleTestTools() {
+    if (typeof TEST_SHAPES === 'undefined' || TEST_SHAPES.some((s) => s.id === 'crumbleFloor')) return;
+    const fall = () => this.testFall || 'pit';
+    TEST_SHAPES.push(
+      { id: 'crumbleFloor', name: 'Crumbling floor', make: (r) => { r.crumble = { rows: crumbleRows('floor'), fall: fall() }; } },
+      { id: 'crumbleBridge', name: 'Crumbling bridge', make: (r) => { r.crumble = { rows: crumbleRows('bridge'), fall: fall() }; } });
+    if (typeof TestPanel === 'undefined') return;
+    const buildRoom = TestPanel.prototype.buildRoom;
+    TestPanel.prototype.buildRoom = function (y) {
+      y = buildRoom.call(this, y);
+      const sc = this.scene;
+      this.B(this.x + 8, y, 'Fall: ' + (sc.testFall === 'cloud' ? 'cloud hop' : 'room below'), () => {
+        sc.testFall = sc.testFall === 'cloud' ? 'pit' : 'cloud';
+        this.clear(); sc.startTestRoom(); this.build();
+      }, '#455a64', this.w - 16, 11);
+      return y + 22;
+    };
   },
 
   // After a room is built: read its crumble rows into a state grid (kept on the room, so holes stay holes).

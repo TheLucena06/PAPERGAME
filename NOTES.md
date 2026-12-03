@@ -185,6 +185,7 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - room.crumble = { rows: ['..~~ ..'] ('.' floor, '~' crumbles, ' ' hole), fall: 'pit' | 'cloud', damagePct }.
   crumbleRoom builds room.crumble.state once (kept on the room). Pit: a temporary room { pit: true, pitOf: origin }
   with a rope; ClimbBox is a scene.menu (mode 'climb'). CRUMBLE_RULES has the placeholder numbers.
+  The Test Dungeon shapes + the "Fall:" button are added at runtime by crumbleTestTools (no edit to debugrooms.js).
 
 ## v3.5 tech (js/catacombs.js)
 - Rat / Rat Pup run Isaac's Squirt / Dip controllers tick by tick (ratTicks, 30 ticks/s, momentum in Isaac px/tick,
