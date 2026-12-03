@@ -4,8 +4,8 @@
 
    A room opts in with room.crumble = {
      rows: ['..~~~~~~~~~..', ...],    // one string per interior row: '.' solid floor, '~' crumbles, ' ' (space) = hole
-     fall: 'pit' | 'cloud',           // pit: drop into a room below and climb a rope back up; cloud: hop back where you
-                                      // last stood (the sky-bridge finale)
+     fall: 'pit' | 'cloud',           // pit: drop into a room below and climb a rope back up; cloud: a cloud catches
+                                      // you and dashes you RIGHT (forward) to the next floor (the auto-scroller levels)
      damagePct: 0.10                   // PLACEHOLDER (owner: "you take damage", amount not decided)
    }
    - '~' tiles crack when a player stands on them (CRUMBLE_RULES.crackMs, cracks grow as a warning) and then fall.
@@ -19,7 +19,8 @@ const CRUMBLE_RULES = {
   fallMs: 450,             // the falling animation
   climbPresses: 14,        // PLACEHOLDER: presses to climb the rope
   climbSlipPerSec: 0.12,   // you slide back down slowly if you stop mashing
-  cloudInvulnMs: 1000
+  cloudInvulnMs: 1000,
+  cloudSpeed: 900          // px/s: the cloud dash to the next floor on the right
 };
 
 // Test rooms: the outer two columns are solid ground; 'floor' = all crumbly between them, 'bridge' = a 2-wide crumbly
@@ -38,6 +39,7 @@ const CrumbleMixin = {
     this.crumbleG = this.add.graphics().setDepth(-9);   // over the floor, under walls / blocks / players
     this.crumbleFxG = this.add.graphics().setDepth(1.5);
     this.crumbleFalling = null;
+    this.cloudRides = [];
     this.crumbleTestTools();
   },
 
@@ -65,6 +67,7 @@ const CrumbleMixin = {
   crumbleRoom(room) {
     this.crumbleG.clear(); this.crumbleFxG.clear();
     this.crumbleFalling = null;
+    this.cloudRides = [];
     this.ropeAt = null;
     if (room && room.pit) {
       this.ropeAt = { x: this.rooms.W / 2, y: this.rooms.T * 2.2 };
@@ -104,14 +107,14 @@ const CrumbleMixin = {
     const C = room.crumble, T = this.rooms.T, R = CRUMBLE_RULES;
     if (this.crumbleFalling) { this.updateFall(dt); this.drawCrumble(); return; }
     if (!playing) { this.drawCrumble(); return; }
-    // players: crack what they stand on, fall into holes, remember the last safe tile
+    this.updateCloudRides(dt);
+    // players: crack what they stand on, fall into holes
     for (const p of this.players) {
-      if (!p.alive) continue;
+      if (!p.alive || this.cloudRides.some((q) => q.p === p)) continue;
       const cell = this.crumbleCell(p.sprite.x, p.sprite.y);
       if (!cell) continue;
       if (cell.s === 'crumble') { const k = cell.c + ',' + cell.r; if (!(k in C.crack)) C.crack[k] = R.crackMs; }
-      if (cell.s === 'hole') { if (!p.isDashing()) { this.startFall(p); return; } }
-      else if (cell.s === 'solid' || (cell.s === 'crumble' && !(C.crack[cell.c + ',' + cell.r] < R.crackMs * 0.5))) p.lastSafe = { x: p.sprite.x, y: p.sprite.y };
+      if (cell.s === 'hole' && !p.isDashing()) { this.startFall(p, cell); return; }
     }
     // cracking tiles fall
     for (const k in C.crack) {
@@ -134,8 +137,9 @@ const CrumbleMixin = {
     this.drawCrumble();
   },
 
-  startFall(p) {
+  startFall(p, cell) {
     const C = this.room.crumble;
+    p.fellAt = { x: p.sprite.x, y: p.sprite.y, c: cell.c, r: cell.r };
     this.crumbleFalling = { ms: CRUMBLE_RULES.fallMs, mode: C.fall || 'pit', who: C.fall === 'cloud' ? [p] : this.players.filter((q) => q.alive) };
     if (this.crumbleFalling.mode === 'pit') {                         // the whole room pauses while you drop
       this.menu = { update: (dt) => { this.updateFall(dt); this.drawCrumble(); } };
@@ -157,17 +161,52 @@ const CrumbleMixin = {
       p.sprite.setScale(p.baseScale || 1);
       p.dotHit(Math.max(1, Math.round(p.stats.maxHp * pct)));
     }
-    if (F.mode === 'cloud') {                                         // hop back where you last stood
+    if (F.mode === 'cloud') {                                         // a cloud catches you and dashes you forward
       for (const p of F.who) {
-        const s = p.lastSafe || { x: this.rooms.T * 1.5, y: this.rooms.H / 2 };
-        p.sprite.body.reset(s.x, s.y);
-        p.invulnMs = Math.max(p.invulnMs || 0, CRUMBLE_RULES.cloudInvulnMs);
-        this.hud.addFx(s.x, s.y + 10, 34, 0xffffff, 400);
-        this.hud.floatText(s.x, s.y - 40, 'Cloud hop!', '#90caf9');
+        const f = p.fellAt, to = this.cloudTarget(f.c, f.r), d = Math.hypot(to.x - f.x, to.y - f.y);
+        p.sprite.body.reset(f.x, f.y);
+        const dur = Math.max(250, d / CRUMBLE_RULES.cloudSpeed * 1000);
+        this.cloudRides.push({ p: p, fx: f.x, fy: f.y, tx: to.x, ty: to.y, ms: dur, dur: dur });
+        p.invulnMs = Math.max(p.invulnMs || 0, dur + CRUMBLE_RULES.cloudInvulnMs);
+        this.hud.addFx(f.x, f.y + 10, 34, 0xffffff, 400);
+        this.hud.floatText(f.x, f.y - 40, 'Cloud hop!', '#90caf9');
       }
       return;
     }
     this.enterPit(this.room);
+  },
+
+  // Where the cloud drops you: the first floor to the RIGHT of the hole (same row first, then the nearest rows).
+  // Solid floor is best; an intact crumbly tile will do. Nothing to the right: the nearest solid tile anywhere.
+  cloudTarget(c0, r0) {
+    const S = this.room.crumble.state, crack = this.room.crumble.crack, rows = S.length, cols = S[0].length;
+    const ok = (c, r, solidOnly) => S[r][c] === 'solid' || (!solidOnly && S[r][c] === 'crumble' && !((c + ',' + r) in crack));
+    const at = (c, r) => ({ x: (c + 1.5) * this.rooms.T, y: (r + 1.5) * this.rooms.T });
+    for (const solidOnly of [true, false]) for (let c = c0 + 1; c < cols; c++) for (let dr = 0; dr < rows; dr++) {
+      for (const r of dr ? [r0 - dr, r0 + dr] : [r0]) if (r >= 0 && r < rows && ok(c, r, solidOnly)) return at(c, r);
+    }
+    let best = null, bd = Infinity;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (ok(c, r, true)) {
+      const d = (c - c0) * (c - c0) + (r - r0) * (r - r0);
+      if (d < bd) { bd = d; best = at(c, r); }
+    }
+    return best || { x: this.rooms.T * 1.5, y: this.rooms.H / 2 };
+  },
+
+  updateCloudRides(dt) {
+    const g = this.crumbleFxG;
+    g.clear();
+    for (let i = this.cloudRides.length - 1; i >= 0; i--) {
+      const q = this.cloudRides[i], p = q.p;
+      q.ms -= dt;
+      const k = Math.min(1, 1 - Math.max(0, q.ms) / q.dur), ek = 1 - (1 - k) * (1 - k);
+      const x = q.fx + (q.tx - q.fx) * ek, y = q.fy + (q.ty - q.fy) * ek;
+      p.sprite.body.reset(x, y);
+      const puffs = [[0, 16, 58, 20], [-18, 9, 28, 20], [14, 7, 32, 22]];  // the cloud under you
+      g.lineStyle(5, 0x42a5f5, 0.9); for (const [dx, dy, w, h] of puffs) g.strokeEllipse(x + dx, y + dy, w, h);
+      g.fillStyle(0xe3f2fd, 1); for (const [dx, dy, w, h] of puffs) g.fillEllipse(x + dx, y + dy, w, h);
+      if (q.ms <= 0) { this.cloudRides.splice(i, 1); this.hud.addFx(q.tx, q.ty + 10, 30, 0xffffff, 300); }
+    }
   },
 
   // The room below: an ordinary room with a rope back up.

@@ -193,6 +193,7 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
   crumbleRoom builds room.crumble.state once (kept on the room). Pit: a temporary room { pit: true, pitOf: origin }
   with a rope; ClimbBox is a scene.menu (mode 'climb'). CRUMBLE_RULES has the placeholder numbers.
   The Test Dungeon shapes + the "Fall:" button are added at runtime by crumbleTestTools (no edit to debugrooms.js).
+  Cloud mode: cloudTarget(c, r) picks the floor to the right; this.cloudRides animates the dash (holes ignored meanwhile).
 ## v3.6 tech: dialogue (js/dialogue.js)
 - scene.openDialogue({ lines: [{ name, text, portrait, side, color, flip }], choices: [{ label, value }], onDone(value) }).
   It's a scene.menu (mode 'dialogue'), so GameScene.update calls its update(dt) while the game is paused.
