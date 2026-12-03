@@ -186,6 +186,12 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
   crumbleRoom builds room.crumble.state once (kept on the room). Pit: a temporary room { pit: true, pitOf: origin }
   with a rope; ClimbBox is a scene.menu (mode 'climb'). CRUMBLE_RULES has the placeholder numbers.
   The Test Dungeon shapes + the "Fall:" button are added at runtime by crumbleTestTools (no edit to debugrooms.js).
+## v3.6 tech: dialogue (js/dialogue.js)
+- scene.openDialogue({ lines: [{ name, text, portrait, side, color, flip }], choices: [{ label, value }], onDone(value) }).
+  It's a scene.menu (mode 'dialogue'), so GameScene.update calls its update(dt) while the game is paused.
+## v3.6 tech: story (js/story.js)
+- Story.has/set/clear(flag), Story.ending(id, ms), Story.endingsCleared(), Story.splitAt(scene, stageId).
+  Saved in SaveData.data.story (save.js blank/clean keep it). runStep → storyStep (scene.run.splits), winRun → storyWin.
 
 ## v3.5 tech (js/catacombs.js)
 - Rat / Rat Pup run Isaac's Squirt / Dip controllers tick by tick (ratTicks, 30 ticks/s, momentum in Isaac px/tick,

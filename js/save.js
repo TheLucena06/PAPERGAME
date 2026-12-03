@@ -19,6 +19,7 @@ const SaveData = {
   blank() {
     return { version: 1, kits: {}, bestiary: {}, blueprints: {}, stats: { runs: 0, bestLevel: 0, wins: 0 },
              meta: { shavings: 0, total: 0, upgrades: {} },
+             story: { flags: {}, endings: {} },                    // story.js: unlocks + endings cleared
              settings: { controls: { solo: ['kbm'], coop: ['keysLeft', 'arrowsMouse'] }, pads: {}, keys: {} } };
   },
 
@@ -39,6 +40,10 @@ const SaveData = {
       b.meta.shavings = Math.max(0, d.meta.shavings | 0);
       b.meta.total = Math.max(0, d.meta.total | 0);
       if (d.meta.upgrades && typeof d.meta.upgrades === 'object') b.meta.upgrades = d.meta.upgrades;
+    }
+    if (d.story && typeof d.story === 'object') {
+      if (d.story.flags && typeof d.story.flags === 'object') b.story.flags = d.story.flags;
+      if (d.story.endings && typeof d.story.endings === 'object') b.story.endings = d.story.endings;
     }
     const st = d.settings;
     if (st && typeof st === 'object') {

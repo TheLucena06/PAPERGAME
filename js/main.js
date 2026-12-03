@@ -598,6 +598,7 @@ class GameScene extends Phaser.Scene {
   // Starts whatever the current step of the stage is.
   runStep() {
     const step = this.runSteps()[this.run.step];
+    this.storyStep();                                     // story.js: split times per stage
     this.applyStage();                           // a stage's levels can look different (Castle: town, then prison)
     this.planMerchant();
     if (step === 'level') { this.run.levelNum++; this.startLevel(this.run.levelNum); }
@@ -636,6 +637,7 @@ class GameScene extends Phaser.Scene {
   winRun() {
     if (this.gameOver) return;
     this.gameOver = true;
+    this.storyWin();                                      // story.js: records the ending + its time
     SaveData.data.stats.wins = (SaveData.data.stats.wins || 0) + 1;
     this.earnShavings(SHAVINGS_EARN.win);
     SaveData.save();
@@ -1694,7 +1696,9 @@ class GameScene extends Phaser.Scene {
 
 /* ---------- Game Over ---------- */
 // merchant / treasure / shrine / themed rooms / arena / enemy bosses (specials.js)
-Object.assign(GameScene.prototype, RunRoomsMixin, NecroMixin, TitanMixin, PickupMixin, HunterMixin, BoulderMixin, BerserkerMixin, CupidMixin, MinerMixin, RussiMixin, GraveMixin, TownMixin, KnightMixin, CatacombMixin, DebugRoomsMixin);
+Object.assign(GameScene.prototype, RunRoomsMixin, NecroMixin, TitanMixin, PickupMixin, HunterMixin, BoulderMixin, BerserkerMixin, CupidMixin, MinerMixin, RussiMixin, GraveMixin, TownMixin, KnightMixin, CatacombMixin, DebugRoomsMixin, StoryMixin);
+
+Object.assign(GameScene.prototype, DialogueMixin);   // dialogue.js
 
 class GameOverScene extends Phaser.Scene {
   constructor() { super('GameOverScene'); }

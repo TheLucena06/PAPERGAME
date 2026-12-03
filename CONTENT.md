@@ -29,6 +29,19 @@
   pop back where you last stood, 1 s invulnerable.
 - Enemies that walk onto a hole fall and are gone (no coins); ghosts and bosses float.
 - Test Dungeon → Room tab → Shape: "Crumbling floor" / "Crumbling bridge"; "Fall:" switches room below / cloud hop.
+## v3.6 – Engine: dialogue boxes – js/dialogue.js
+- Nothing changes in a run yet. New Persona / visual-novel style dialogue box: big portrait above a notebook-paper box,
+  name tag, typewriter text (45 letters/s), confirm / attack / dash / click / tap to finish a line and go on, and an
+  optional choice list at the end (for the King's award). Pauses the game while open. Without art, a silhouette with
+  the speaker's initial stands in for the portrait.
+- Test Dungeon → Room tab → "Dialogue test" (placeholder lines only).
+## v3.6 – Engine: story flags, endings, run splits – js/story.js
+- Nothing changes in play yet. The save now keeps story flags (unlocks like a future cult path) and cleared endings
+  with their best time; beating the last boss records the ending 'main'. Each run keeps split times per stage.
+- Debug menu → Save data: "Story flags" shows them, "Reset story" clears them.
+## v3.5.3 – The Town
+- The stage-2 Castle path is now called THE TOWN in game (path choice, stage banner, bestiary). "The Castle" is the
+  endgame stage (see ROADMAP Phase 6). Code ids stay 'castle' / 'town' / 'prison' so saves keep working.
 
 ## v3.5.2 – Dead Rat: crisp dash
 - Dead Rat keeps the Squirt's timing (idle roll, 1.2 s swell, launch at frame 36) but no longer slides or drifts:
