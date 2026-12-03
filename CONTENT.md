@@ -20,6 +20,11 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.6.3 – Mega spells lock your other skill
+- Casting any mega spell also starts your OTHER skill's full cooldown (as if you had just used it; a longer cooldown it
+  already had is kept). All 11: Starfall, Thunderstorm, Inferno, Snowgrave, Army of the Dead, Soul Harvest, Wild Growth,
+  Toil and Trouble, Aura Dragon, Titan's Wrath, Mine Train. Using a normal skill doesn't lock a mega.
+
 ## v3.6.2 – Chess Board: harder, piece roles (Test Dungeon)
 - Owner: too easy. The board now has the full set: per colour 1 King, 1 Queen, 2 Rooks, 2 Bishops, 2 Knights, 4 Pawns
   (24 pieces), still scattered.

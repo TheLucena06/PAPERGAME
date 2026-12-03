@@ -302,6 +302,13 @@ const SkillSystem = {
     p.spendMana(cost);
     p.skillCdTotal[slot] = d.cooldownMs * p.stats.skillCooldownMul;
     p.skillCdMs[slot] = p.skillCdTotal[slot];
+    if (d.mega) {   // a mega spell also puts your other skill on its own full cooldown (owner, v3.6.3)
+      const o = 1 - slot, od = Catalog.get('skill', p.skills[o]);
+      if (od) {
+        const cd = od.cooldownMs * p.stats.skillCooldownMul;
+        if (p.skillCdMs[o] < cd) { p.skillCdTotal[o] = cd; p.skillCdMs[o] = cd; }
+      }
+    }
     return true;
   },
 
