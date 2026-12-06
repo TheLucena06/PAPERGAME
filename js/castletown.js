@@ -796,6 +796,7 @@ const TownMixin = {
         this.hud.addFx(p.sprite.x + p.shoveX / len * ahead, p.sprite.y + p.shoveY / len * ahead, 26, 0x9e9e9e, 220);
         this.cameras.main.shake(140, 0.007);
         p.shoveMs = 0; p.shoveWall = 0;
+        if (p.onShoveWall) { p.onShoveWall(p); p.onShoveWall = null; }   // Captain of the Guard: stun + slow (castleguard.js)
       }
     }
     // Mace Guard: the smash telegraph and its impact

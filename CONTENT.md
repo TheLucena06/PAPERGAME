@@ -24,6 +24,55 @@
 - Chess Board is no longer a mid-boss: it becomes a rare Castle room in 18% of Castle levels (when the Castle exists).
 - Captain of the Guard joins the Castle mid-boss pool. Reminder noted: a melee armor that greatly cuts the dash cooldown.
   And: later Berserker weapons should feel very heavy and impactful (like Dead Cells' Flint / heavy hammers).
+## v3.6.7 – Castle guards (owner's designs) – js/castleguard.js
+- Not in any stage yet (the Castle isn't built): Test Dungeon only. All numbers are placeholders.
+- Spear Guard: 110 HP, speed 95. Walks up until it's closer than its spear needs (65% of its 125 px reach), so it keeps
+  stabbing when you step back. Stabs every 0.9 s: 0.35 s pull-back + red line, then a 125 px thrust (14, 22 px wide).
+- Desert Guard (Test Dungeon only): 140 HP, speed 120, sword-staff, no touch damage. Curse of the Sands (owner): for 0.7 s
+  after each of its hits, its next hits ignore your i-frames (dashing still dodges), so the combo really lands. Within 230 px: dash warning (0.38 s, orange line),
+  spear-dash (620 px/s, 12 on contact), wide slash (0.2 s warning, 150°, 95 px, 16). If the dash or slash hit you: it
+  dashes again at once (0.11 s warning) and slashes twice; the last slash (20, darker red warning) knocks you back hard
+  and stuns you 0.5 s. Then 0.7 s recovery, 1.5 s cooldown.
+- Captain of the Guard (Castle mid-boss idea; Test Dungeon "Bosses"): 2,200 HP, no touch damage, a DOUBLE-SIDED greatsword
+  (a blade on both ends of the grip). Normal-sized room (15x10).
+  - Dashes in (760 px/s) if you're more than 120 px away, then a 4-hit combo: swing, swing, LUNGE, swing. Swings: 0.26 s
+    warning (orange arc), 130°, 92 px, 16. Lunge: 0.38 s warning with a short "!" flash, 190 px thrust (36 wide), 30,
+    he steps in 110 px; parryable (dash into it).
+  - Charged dash: 0.9 s charge (red line + glowing ring, aim locks 0.25 s before), dash 1,050 px/s (owner: was too easy), 32 + knocked back.
+    Knocked into a wall: +18, stunned 0.9 s, 40% slower for 2 s.
+  - Sword throw (0.5 s warning, sword spinning over his head), half the time each: boomerang (540 px/s, 430 px out,
+    then flies back to him) or a fast spin (720 px/s) that bounces off walls 3 times (or 3 s) and comes back. 20 per
+    hit. Until he catches it he's unarmed: no attacks, walks at 55% speed.
+  - Leap (owner): 0.45 s crouch while the landing spot (shadow + red ring) follows you, then a 0.38 s jump (up to
+    520 px) that keeps following you until 0.12 s before landing. Direct hit (38 px) = 40; the crash hits everyone
+    else within 130 px for 16.
+  - Sword block (owner): holds the sword across like a shield for 1.4 s (after taking 3 hits within 1.5 s, or
+    sometimes as you walk up to him; 4 s cooldown). Front hits (150°) are blocked; blasts get through; a melee
+    dash-attack knocks it aside (normal shield rules).
+- NEW: player stun (can't move, attack, dash or use skills/items; yellow stars over your head).
+## v3.6.6 – Test Dungeon: enemy list pages
+- The Spawn tab's enemy list was cut off when there were too many (Bone Thrower, Dead Rat, Wind Monk... couldn't be
+  spawned from "All enemies"). It now has pages (◀ ▶ next to "Enemies (n) · page 1/2"). Secret enemies stay hidden.
+## v3.6.5 – Mechanical Bomber + Elite Mechanical Bomber (owner's design) – js/mechbomber.js
+- Not in any stage yet (spawn them in the Test Dungeon, "All enemies"). Numbers are placeholders.
+- Mechanical Bomber: steampunk boiler on piston legs with a bomb for a head. 90 HP, speed 75, keeps its distance like
+  the Bomber. Throws 2 bombs at once (one at you, one 85 px away where you're heading), every 2.2 s (±20%).
+  Bombs = the Bomber's (16 direct + 20 blast, 0.6 s flight, 1.4 s fuse). Coins 5-6.
+- Elite Mechanical Bomber (★, one per room): 200 HP. Every bomb leaves fire on the ground (55 px, 4 s; standing in
+  it burns you: 3 per tick for 2.5 s). Every third throw is 4 bombs (one at you + 3 around). Coins 9-11.
+- The bomb head: when either one is destroyed, its head pops off (0.45 s), then chases you at 270 (faster than you
+  walk), blinking faster near the end, and explodes on impact: 28 in 75 px. After 5 s it explodes wherever it is.
+  It has 40 HP; destroying it makes it explode where it dies (owner). Parry: a melee dash-attack into it
+  (touching it or hitting it) bats it toward your aim (760 px/s); it explodes on a wall, an enemy or after 0.65 s,
+  hurting enemies (28) instead of you. No fire from the head.
+## v3.6.4 – Bomber buff (owner)
+- Bombers throw more often: 1.9 s between throws (was 2.6 s, ±20% as before).
+- Bombs fly faster: 0.6 s in the air (was 0.8 s).
+- Missed bombs explode sooner: 1.4 s fuse on the floor (was 2.2 s). Damage unchanged (16 direct + 20 blast).
+## v3.6.3 – Mega spells lock your other skill
+- Casting any mega spell also starts your OTHER skill's full cooldown (as if you had just used it; a longer cooldown it
+  already had is kept). All 11: Starfall, Thunderstorm, Inferno, Snowgrave, Army of the Dead, Soul Harvest, Wild Growth,
+  Toil and Trouble, Aura Dragon, Titan's Wrath, Mine Train. Using a normal skill doesn't lock a mega.
 
 ## v3.6.2 – Chess Board: harder, piece roles (Test Dungeon)
 - Owner: too easy. The board now has the full set: per colour 1 King, 1 Queen, 2 Rooks, 2 Bishops, 2 Knights, 4 Pawns
