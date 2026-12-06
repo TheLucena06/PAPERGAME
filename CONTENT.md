@@ -20,6 +20,29 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.6.9 – The Royal Chef (Castle mid-boss, owner's design) – js/chef.js
+- Test Dungeon → Bosses → "Royal Chef" (the Castle isn't built yet). A 17x12 kitchen with a brick oven in the top wall.
+  All numbers are placeholders.
+- The Royal Chef: 2,400 HP, speed 85, no touch damage.
+  - Knife (cleaver): when you're within 100 px, a quick double slash (0.33 s red warning, 120°, 88 px, 34 each!).
+  - Oven fire lines (every 9 s, first after 4 s): 3 lanes from the oven aimed at you (20° apart) light up for 0.9 s, then
+    burst: 18 + burning. The floor keeps burning along each lane for 3 s (standing in it burns you).
+  - Falling pans (every 7 s): 3 pans (one on you, two random) fall over 1 s (growing shadow + red ring): 16 in 42 px.
+    They lie on the floor for 1.8 s. MELEE: dash-attack a pan as it lands or while it lies there (yellow ring) and it
+    flies into the Chef: 40 damage and he's dazed 2.5 s.
+  - Pan guard (when you're more than 200 px away, every 6.5 s): he holds up a big pan for 2.6 s. Hits from more than
+    150 px away are blocked (dots over his head count them). The 4th one knocks the pan onto his head: dazed 2.5 s.
+    Hits from up close still land.
+  - Clap ("Service!", every 16 s, first after 6 s): calls his crew from the side walls (max 4 at once): waves of
+    2 Kitchen Hands + Sous Chef / 2 Kitchen Hands + Waiter / Waiter + Sous Chef + Kitchen Hand.
+- Kitchen Hand: 45 HP, fast (150). Runs up, stops, 0.35 s warning, knife swing (100°, 66 px, 12).
+- Sous Chef: 120 HP, two heavy pans. Within 210 px: pulls them apart (0.65 s, rings shown), CLANG: up to 170 px = 6 and
+  40% slower for 2 s; within 62 px = smacked between the pans: 30 and stunned 0.8 s.
+- Waiter: 80 HP. His silver platter blocks hits from the front (130°; blasts and hits from behind get through; a melee
+  dash-attack bashes it aside). Sometimes (0.5 s warning) he throws the platter (520 px/s, 18); it doesn't come back
+  and from then on he chases you, open to every hit.
+- Not built: the Butcher (needs the owner's design).
+
 ## v3.6.2 – Chess Board: harder, piece roles (Test Dungeon)
 - Owner: too easy. The board now has the full set: per colour 1 King, 1 Queen, 2 Rooks, 2 Bishops, 2 Knights, 4 Pawns
   (24 pieces), still scattered.
