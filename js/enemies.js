@@ -86,8 +86,8 @@ const ENEMY_TYPES = {
     hitKnockback: 110, hitKnockbackMs: 60,
     contactPushback: 200, contactPushbackMs: 160,
     preferredMin: 200, preferredMax: 360,
-    windupMs: 500, recoverMs: 400, attackCooldownMs: 2600,
-    bomb: { flightMs: 800, hitRadius: 26, directDamage: 16, fuseMs: 2200, radius: 80, damage: 20 }
+    windupMs: 500, recoverMs: 400, attackCooldownMs: 1900,          // v3.6.4 owner buff: throws faster (was 2600)
+    bomb: { flightMs: 600, hitRadius: 26, directDamage: 16, fuseMs: 1400, radius: 80, damage: 20 }   // flies faster (was 800), shorter fuse (was 2200)
   },
   prisoner: {
     name: 'Chained Prisoner', ai: 'prisoner',
