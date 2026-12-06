@@ -181,6 +181,15 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## v3.6.9 tech: the Royal Chef (js/chef.js)
+- The kitchen: def.boss.setupRoom (new hook in startEnemyBoss, specials.js) sets room.layoutRows (CHEF_RULES.layout)
+  and room.chefKitchen. The tables aren't '#' tiles (they're 2.6 tiles tall): chefTables() adds sized static
+  blocks to rooms.blocks, marks the nav grid (tiles whose centre they cover) and sets rooms.extraSolids, which the
+  wrapped RoomManager.solidAt also checks. ChefMixin: setupChef / updateChef run the ovens (chefOvens, ovenGeom / ovenHits), the hanging
+  pans (chefHangPans: player bullets near a pan are killed and counted), knives / meat hooks / platters (own lists),
+  anger (chef.anger) and all drawing. chefOnHit (called in hitEnemy) = the pan block + its parry.
+  ChefHit.daze sets stunnedMs directly (EnemyManager.stun caps bosses at 0.25 s). Waiter's platter = def.shield.
+  PlayerStun is shared with castleguard.js (var, installed once). The hook pull uses the castletown shove.
 ## v3.6.7 tech: Castle guards (js/castleguard.js)
 - GuardMixin (setupGuards / updateGuards) draws spears, the sword-staff, the Captain's greatsword + warnings, and moves
   the Captain's thrown sword (e.cSword). GuardHit: arc / line / near hit helpers (parry-aware), knock (uses the

@@ -516,6 +516,7 @@ class GameScene extends Phaser.Scene {
     this.setupCupid();                           // Lovestruck, Cupid's Flight trails (cupid.js)
     this.setupMiner();                           // Mine Train, coal smudges (miner.js)
     this.setupGrave();                           // sections: the Necrotery graveyard (graveyard.js)
+    this.setupChef();                            // the Royal Chef fight (chef.js)
     this.setupTown();
     this.setupKnight();
     this.setupGuards();                          // Castle guards: spear, desert, captain (castleguard.js)
@@ -1313,6 +1314,7 @@ class GameScene extends Phaser.Scene {
     this.updateMiner(dt);
     this.updateRussi(dt);
     this.updateGrave(dt);
+    this.updateChef(dt);
     this.updateTown(dt);
     this.updateKnight(dt);
     this.updateGuards(dt);
@@ -1394,6 +1396,7 @@ class GameScene extends Phaser.Scene {
     if (e.hexUntil > this.time.now) dmg = Math.round(dmg * 1.25);              // Witch hex: +25% from everything
     if (owner && owner.stats && owner.stats.hexChance > 0 && source !== 'dot' && Math.random() < owner.stats.hexChance) GearFx.hex(this.enemies, e, { ms: 3000 }, owner);
     dmg = this.knightOnHit(e, dmg, owner, source);                         // Brigade Armor restrain, gargoyle bash (knightgear.js)
+    dmg = this.chefOnHit(e, dmg, owner, source);                           // the Royal Chef's pan guard (chef.js)
     if (owner && owner.stats && owner.stats.lifeSteal > 0 && owner.alive && source !== 'dot') {
       owner.lifeStealAcc = (owner.lifeStealAcc || 0) + dmg * owner.stats.lifeSteal;   // whole HP points only
       if (owner.lifeStealAcc >= 1) { const h = Math.floor(owner.lifeStealAcc); owner.lifeStealAcc -= h; owner.hp = Math.min(owner.stats.maxHp, owner.hp + h); }
@@ -1700,6 +1703,7 @@ class GameScene extends Phaser.Scene {
   }
 }
 
+Object.assign(GameScene.prototype, ChefMixin);   // chef.js
 Object.assign(GameScene.prototype, ChessMixin);   // chess.js
 
 /* ---------- Game Over ---------- */

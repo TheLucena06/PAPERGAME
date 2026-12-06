@@ -20,6 +20,38 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.6.9 – The Royal Chef (Castle mid-boss, owner's design + arena sketch) – js/chef.js
+- Test Dungeon → Bosses → "Royal Chef" (the Castle isn't built yet). All numbers are placeholders.
+- The room is the most dangerous part (normal-sized room, 15x10):
+  - The Chef's station: a raised area at the top centre. He never leaves it (follows you left/right inside it).
+  - 4 cooking stations (tables, 2 per side, 2.6 tiles tall) with 1-tile gaps between the upper and lower ones AND
+    below the lower ones (owner), each with an oven facing in. One oven fires every 2.2 s
+    (never the same one twice in a row, each rests 6.5 s): a horizontal BEAM along its row up to the next block
+    (0.9 s warning, 0.8 s, 16 + burn) or a RING of fire around its station blocking both ways past it (radius 112,
+    0.9 s warning, 2 s, 12 + burn).
+  - 3 pans hang from a rack over the station. Only projectiles reach them (ranged shots, melee projectiles), not
+    close-range swings. 3 hits drop one: if the Chef is within 90 px to the side, 40 damage + dazed 2.5 s. The pan is
+    back 10 s later.
+- The Royal Chef (2,000 HP, no touch damage; defeating him is the only way to end the fight):
+  - Knife flurry (only when someone is inside his station; owner): 0.3 s warning (red arc, he steps toward you), then
+    6 quick melee slashes (every 0.13 s, 140°, 95 px, 9 each + anger), then a 0.8 s stop.
+  - Knife barrage (otherwise): 0.45 s warning (knives fanned + red line), then 6 quick knives (every 0.14 s, re-aimed, ±5°,
+    560 px/s, 430 px range, 10 each), then a 1.3 s stop (yellow ring = open for melee).
+  - Pan block (every 7 s, 2.2 s): blocks hits from the front (140°). A melee dash-attack into it = parried: dazed 2 s.
+  - Anger: +1 per second while anyone stands in his station (up to 10), -1.5/s when nobody does. Each point = +12%
+    knife damage (max +120%). Meter under him, steam, a redder face; "Get out of my kitchen." at half.
+  - Clap (every 14 s): his crew walks in from 1 or 2 of the 6 entrances (never all), max 5 crew at once.
+- Knife Thrower: 50 HP. Hangs around a cooking station (moves on its own, sometimes changes station). 0.45 s
+  warning line, throws a knife (480 px/s, 10) every ~2.6 s.
+- Butcher (NOT in the Chef's fight, owner; a normal enemy for later): 220 HP. Keeps his distance, every 6 s throws a
+  meat hook (0.7 s warning: hook spinning + red line; 760 px/s, 560 px, 8) that yanks you to him (900 px/s), then
+  chases you for 3.5 s swinging the hook (110°, 74 px, 16).
+- Waiter: 80 HP. A bodyguard: stands between you and the nearest Chef / Knife Thrower, silver platter up
+  (blocks front hits). Only after holding it 15 s does he sometimes throw it (25% per try, 18); it doesn't come back
+  and from then on he chases you, open to every hit.
+- Sous Chef: 120 HP, two heavy pans. Within 210 px: 0.65 s pulling them apart, CLANG: up to 170 px = 6 and 40% slower
+  for 2 s; within 62 px (smacked between the pans) = 30 and stunned 0.8 s.
+- The Chef's look: a stern head chef, close-cropped grey hair, plain white jacket, charcoal apron (no tall hat).
 ## v3.6.8 – Plans (ROADMAP)
 - Chess Board is no longer a mid-boss: it becomes a rare Castle room in 18% of Castle levels (when the Castle exists).
 - Captain of the Guard joins the Castle mid-boss pool. Reminder noted: a melee armor that greatly cuts the dash cooldown.

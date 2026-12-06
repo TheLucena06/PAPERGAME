@@ -110,7 +110,7 @@ Naming: the stage-2 Castle path (Market Town + Prison) is now called **"The Town
 - Very detailed, Dead Cells style: tons of room, enemy and boss variety; "wings" with their own look (a kitchen wing
   with the Chef's crew is decided; other wings TBD).
 - **Mid-boss: one per run, drawn at random from:**
-  - **Royal Chef** (inspired by the film *The Menu*): fire lines from the oven, falling pans from the ceiling, fire on
+  - **Royal Chef** (inspired by the film *The Menu*) — **built for the Test Dungeon (v3.6.9, js/chef.js), reworked from the owner's arena sketch: kitchen hazards, anger, Butcher hook, bodyguard Waiters**: fire lines from the oven, falling pans from the ceiling, fire on
     the ground, knives thrown around by the assistants. Very high close-range knife damage, so melee players parry
     falling pans into the Chef: that stuns him and opens him to melee hits. He sometimes blocks ranged attacks with a
     pan, so ranged players shoot the pans above him to bring them down (several shots per pan).
