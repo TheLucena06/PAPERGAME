@@ -20,28 +20,38 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
-## v3.6.9 – The Royal Chef (Castle mid-boss, owner's design) – js/chef.js
-- Test Dungeon → Bosses → "Royal Chef" (the Castle isn't built yet). A 17x12 kitchen with a brick oven in the top wall.
-  All numbers are placeholders.
-- The Royal Chef: 2,400 HP, speed 85, no touch damage.
-  - Knife (cleaver): when you're within 100 px, a quick double slash (0.33 s red warning, 120°, 88 px, 34 each!).
-  - Oven fire lines (every 9 s, first after 4 s): 3 lanes from the oven aimed at you (20° apart) light up for 0.9 s, then
-    burst: 18 + burning. The floor keeps burning along each lane for 3 s (standing in it burns you).
-  - Falling pans (every 7 s): 3 pans (one on you, two random) fall over 1 s (growing shadow + red ring): 16 in 42 px.
-    They lie on the floor for 1.8 s. MELEE: dash-attack a pan as it lands or while it lies there (yellow ring) and it
-    flies into the Chef: 40 damage and he's dazed 2.5 s.
-  - Pan guard (when you're more than 200 px away, every 6.5 s): he holds up a big pan for 2.6 s. Hits from more than
-    150 px away are blocked (dots over his head count them). The 4th one knocks the pan onto his head: dazed 2.5 s.
-    Hits from up close still land.
-  - Clap ("Service!", every 16 s, first after 6 s): calls his crew from the side walls (max 4 at once): waves of
-    2 Kitchen Hands + Sous Chef / 2 Kitchen Hands + Waiter / Waiter + Sous Chef + Kitchen Hand.
-- Kitchen Hand: 45 HP, fast (150). Runs up, stops, 0.35 s warning, knife swing (100°, 66 px, 12).
-- Sous Chef: 120 HP, two heavy pans. Within 210 px: pulls them apart (0.65 s, rings shown), CLANG: up to 170 px = 6 and
-  40% slower for 2 s; within 62 px = smacked between the pans: 30 and stunned 0.8 s.
-- Waiter: 80 HP. His silver platter blocks hits from the front (130°; blasts and hits from behind get through; a melee
-  dash-attack bashes it aside). Sometimes (0.5 s warning) he throws the platter (520 px/s, 18); it doesn't come back
+## v3.6.9 – The Royal Chef (Castle mid-boss, owner's design + arena sketch) – js/chef.js
+- Test Dungeon → Bosses → "Royal Chef" (the Castle isn't built yet). All numbers are placeholders.
+- The room is the most dangerous part (normal-sized room, 15x10):
+  - The Chef's station: a raised area at the top centre. He never leaves it (follows you left/right inside it).
+  - 4 cooking stations (a line of 3 blocks, 2 per side), each with an oven facing in. One oven fires every 2.2 s
+    (never the same one twice in a row, each rests 6.5 s): a horizontal BEAM along its row up to the next block
+    (0.9 s warning, 0.8 s, 16 + burn) or a RING of fire around its station blocking both ways past it (radius 112,
+    0.9 s warning, 2 s, 12 + burn).
+  - 3 pans hang from a rack over the station. Only projectiles reach them (ranged shots, melee projectiles), not
+    close-range swings. 3 hits drop one: if the Chef is within 90 px to the side, 40 damage + dazed 2.5 s. The pan is
+    back 10 s later.
+- The Royal Chef (2,000 HP, no touch damage; defeating him is the only way to end the fight):
+  - Knife barrage: 0.45 s warning (knives fanned + red line), then 6 quick knives (every 0.14 s, re-aimed, ±5°,
+    560 px/s, 430 px range, 10 each), then a 1.3 s stop (yellow ring = open for melee).
+  - Pan block (every 7 s, 2.2 s): blocks hits from the front (140°). A melee dash-attack into it = parried: dazed 2 s.
+  - Anger: +1 per second while anyone stands in his station (up to 10), -1.5/s when nobody does. Each point = +12%
+    knife damage (max +120%). Meter under him, steam, a redder face; "Get out of my kitchen." at half.
+  - Clap (every 14 s): his crew walks in from 1 or 2 of the 6 entrances (never all), max 5 crew at once, plus a
+    Butcher if there's none.
+- Knife Thrower: 50 HP. Hangs around a cooking station (moves on its own, sometimes changes station). 0.45 s
+  warning line, throws a knife (480 px/s, 10) every ~2.6 s.
+- Butcher (one at a time): 220 HP. In the kitchen he guards a spot beside the Chef's station (right or left), and
+  every 15 s (first after 6 s) throws a meat hook (0.7 s warning: hook spinning + red line; 760 px/s, 560 px, 8):
+  hooked, you're yanked toward him at 900 px/s and keep going past him all the way to the back. Up close he swings
+  the hook (110°, 74 px, 16). Outside the kitchen: keeps his distance, hooks you every 6 s (you stop at him), then
+  chases you for 3.5 s swinging the hook.
+- Waiter: 80 HP. A bodyguard: stands between you and the nearest Chef / Knife Thrower / Butcher, silver platter up
+  (blocks front hits). Only after holding it 15 s does he sometimes throw it (25% per try, 18); it doesn't come back
   and from then on he chases you, open to every hit.
-- Not built: the Butcher (needs the owner's design).
+- Sous Chef: 120 HP, two heavy pans. Within 210 px: 0.65 s pulling them apart, CLANG: up to 170 px = 6 and 40% slower
+  for 2 s; within 62 px (smacked between the pans) = 30 and stunned 0.8 s.
+- The Chef's look: a stern head chef, close-cropped grey hair, plain white jacket, charcoal apron (no tall hat).
 
 ## v3.6.2 – Chess Board: harder, piece roles (Test Dungeon)
 - Owner: too easy. The board now has the full set: per colour 1 King, 1 Queen, 2 Rooks, 2 Bishops, 2 Knights, 4 Pawns

@@ -379,6 +379,7 @@ const RunRoomsMixin = {
     for (let r = 0; r < rows - 2; r++) inside.push('.'.repeat(cols - 2));
     const room = { gx: 0, gy: 0, doors: { up: false, down: false, left: false, right: false }, layout: 0, type: 'boss',
                    cols: cols, rows: rows, layoutRows: inside, depth: 0, visited: true, cleared: false, fightStarted: true };
+    if (def.boss.setupRoom) def.boss.setupRoom(room);                      // e.g. the Royal Chef's kitchen (chef.js)
     this.map = { level: this.level, rooms: [room], byKey: { '0,0': room }, start: room, exit: room, gridSize: 1 };
     this.enterRoom(room, null);
     // players start at the bottom, the boss at the top
