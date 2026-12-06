@@ -17,6 +17,7 @@
 const GUARD_RULES = {
   spear: { reach: 125, width: 22, damage: 14, windupMs: 350, lockMs: 120, everyMs: 900, closeIn: 0.65 },   // owner: every 0.9 s
   desert: {
+    curseMs: 700,          // owner: Curse of the Sands = for 0.7 s after each of its hits, its next hits ignore your i-frames
     dashRange: 230, dashTellMs: 380, dashMs: 230, dashSpeed: 620, dashDamage: 12,
     slash: { tellMs: 200, arcDeg: 150, radius: 95, damage: 16 },
     combo: { tellMs: 110, dashMs: 160, gapMs: 170, finisherDamage: 20, knockSpeed: 560, knockMs: 220, stunMs: 500 },
@@ -25,8 +26,8 @@ const GUARD_RULES = {
   captain: {
     swing: { tellMs: 260, arcDeg: 130, radius: 92, damage: 16 },
     lunge: { tellMs: 380, length: 190, width: 36, damage: 30, step: 110 },   // the heavy one in the middle: parry it
-    combo: ['swing', 'swing', 'lunge', 'swing'], gapMs: 130, dashInRange: 120, dashMs: 200, dashSpeed: 560,
-    charge: { chargeMs: 900, lockMs: 250, speed: 680, maxMs: 650, damage: 32, knockSpeed: 560, knockMs: 320,
+    combo: ['swing', 'swing', 'lunge', 'swing'], gapMs: 130, dashInRange: 120, dashMs: 160, dashSpeed: 760,   // owner: faster dashes
+    charge: { chargeMs: 900, lockMs: 250, speed: 1050, maxMs: 430, damage: 32, knockSpeed: 560, knockMs: 320,     // was 680 px/s
               wallDamage: 18, wallStunMs: 900, wallSlowMs: 2000, wallSlowPct: 0.4 },
     toss: { tellMs: 500, damage: 20, hitCdMs: 450,
             boomerang: { speed: 540, maxDist: 430, back: 600 },
@@ -44,14 +45,14 @@ Object.assign(ENEMY_TYPES, {
     attackCooldownMs: 0
   },
   desertGuard: {
-    name: 'Desert Guard', ai: 'desertGuard', debugOnly: true,
+    name: 'Desert Guard', ai: 'desertGuard', debugOnly: true, sandCurse: true,
     cost: 5, minLevel: 1, postBoss: 1, weight: 0, coins: [5, 6],
     maxHp: 140, speed: 120, speedVariance: 0.05, size: 28, color: 0xc8a165, mass: 3,
-    contactDamage: 8, hitKnockback: 60, hitKnockbackMs: 40, contactPushback: 200, contactPushbackMs: 160
+    contactDamage: 0,                     // its dash does the damage (touch damage's i-frames would swallow the combo) hitKnockback: 60, hitKnockbackMs: 40, contactPushback: 200, contactPushbackMs: 160
   },
   guardCaptain: {
     name: 'Captain of the Guard', ai: 'guardCaptain',
-    boss: { arena: [16, 11], defeatCoins: 40 },                       // a mid-boss (PLACEHOLDER HP / coins)
+    boss: { arena: [15, 10], defeatCoins: 40 },                       // a mid-boss in a normal-sized room (owner)
     cost: 0, weight: 0, coins: [0, 0],
     maxHp: 2200, speed: 120, speedVariance: 0, size: 40, color: 0x37474f, mass: 30,
     contactDamage: 0,                                                // no touch damage: his attacks are the threat (and touch
@@ -96,10 +97,17 @@ const GuardHit = {
     return out;
   },
   hurt(m, e, p, dmg) {
+    const sands = e.def && e.def.sandCurse;
+    if (sands && p.sandCurseMs > 0) p.invulnMs = 0;                    // Curse of the Sands: no i-frames against it (dashing still works)
     const res = p.takeHit(Math.round(dmg * e.dmgMul), e.x, e.y);
     if (res === 'parry') { if (m.onParry) m.onParry(p, e); return false; }
     if (m.onPlayerHit) m.onPlayerHit(p, res, e);
-    return res === 'hit' || res === 'block';
+    const hurt = res === 'hit' || res === 'block';
+    if (hurt && sands) {
+      if (!(p.sandCurseMs > 0) && m.scene && m.scene.hud) m.scene.hud.floatText(p.sprite.x, p.sprite.y - 56, 'Curse of the Sands', '#d7b98a');
+      p.sandCurseMs = GUARD_RULES.desert.curseMs;
+    }
+    return hurt;
   },
   knock(p, fromX, fromY, speed, ms, wall) {
     const dx = p.sprite.x - fromX, dy = p.sprite.y - fromY, len = Math.sqrt(dx * dx + dy * dy) || 1;
@@ -315,6 +323,13 @@ const GuardMixin = {
     for (const p of this.players) {
       if (p.guardSlowMs > 0) { if (playing) p.guardSlowMs -= dt; p.extraSlow += p.guardSlowPct || 0; }
       if (!(p.shoveMs > 0)) p.onShoveWall = null;
+      if (p.sandCurseMs > 0) {                                           // Curse of the Sands: swirling sand around you
+        if (playing) p.sandCurseMs -= dt;
+        if (p.alive) for (let k = 0; k < 5; k++) {
+          const a = now / 120 + k * 1.26, r = 20 + 4 * Math.sin(now / 70 + k);
+          g.fillStyle(0xd7b98a, 0.85); g.fillCircle(p.sprite.x + Math.cos(a) * r, p.sprite.y + Math.sin(a) * r * 0.6, 2.5);
+        }
+      }
     }
     const list = this.enemies.group.getChildren();
     for (let i = 0; i < list.length; i++) {
@@ -360,18 +375,21 @@ const GuardMixin = {
     }
   },
 
-  // the greatsword: long silver blade, gold crossguard, red gem
+  // the double-sided greatsword (owner): a long blade on BOTH ends of a central grip, gold guards, red gems.
+  // (x, y) = the grip in the middle.
   drawCaptainSword(g, x, y, ang, a) {
     const cx = Math.cos(ang), cy = Math.sin(ang), px = -cy, py = cx;
     const P = (al, si) => ({ x: x + cx * al + px * si, y: y + cy * al + py * si });
-    const blade = [P(-14, -6), P(46, -6), P(58, 0), P(46, 6), P(-14, 6)];
-    g.fillStyle(0xeceff1, a); g.fillPoints(blade, true);
-    g.lineStyle(2, 0x455a64, a); g.strokePoints(blade, true);
-    g.lineStyle(1.5, 0x90a4ae, a); g.lineBetween(P(-12, 0).x, P(-12, 0).y, P(48, 0).x, P(48, 0).y);
-    g.lineStyle(6, 0xffb300, a); g.lineBetween(P(-16, -14).x, P(-16, -14).y, P(-16, 14).x, P(-16, 14).y);   // crossguard
-    g.lineStyle(5, 0x4e342e, a); g.lineBetween(P(-18, 0).x, P(-18, 0).y, P(-34, 0).x, P(-34, 0).y);        // grip
-    g.fillStyle(0xc62828, a); g.fillCircle(P(-16, 0).x, P(-16, 0).y, 3.5);
-    g.fillStyle(0xffb300, a); g.fillCircle(P(-36, 0).x, P(-36, 0).y, 4);
+    for (const s of [1, -1]) {
+      const B = (al, si) => P(al * s, si);
+      const blade = [B(16, -6), B(58, -6), B(72, 0), B(58, 6), B(16, 6)];
+      g.fillStyle(0xeceff1, a); g.fillPoints(blade, true);
+      g.lineStyle(2, 0x455a64, a); g.strokePoints(blade, true);
+      g.lineStyle(1.5, 0x90a4ae, a); g.lineBetween(B(18, 0).x, B(18, 0).y, B(62, 0).x, B(62, 0).y);
+      g.lineStyle(5, 0xffb300, a); g.lineBetween(B(14, -12).x, B(14, -12).y, B(14, 12).x, B(14, 12).y);   // guard
+      g.fillStyle(0xc62828, a); g.fillCircle(B(14, 0).x, B(14, 0).y, 3);
+    }
+    g.lineStyle(5, 0x4e342e, a); g.lineBetween(P(-12, 0).x, P(-12, 0).y, P(12, 0).x, P(12, 0).y);        // grip
   },
 
   drawCaptain(g, e, dt) {
