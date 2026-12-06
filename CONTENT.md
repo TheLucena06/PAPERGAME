@@ -24,7 +24,8 @@
 - Test Dungeon → Bosses → "Royal Chef" (the Castle isn't built yet). All numbers are placeholders.
 - The room is the most dangerous part (normal-sized room, 15x10):
   - The Chef's station: a raised area at the top centre. He never leaves it (follows you left/right inside it).
-  - 4 cooking stations (a line of 3 blocks, 2 per side), each with an oven facing in. One oven fires every 2.2 s
+  - 4 cooking stations (tables, 2 per side, 2.6 tiles tall) with 1-tile gaps between the upper and lower ones AND
+    below the lower ones (owner), each with an oven facing in. One oven fires every 2.2 s
     (never the same one twice in a row, each rests 6.5 s): a horizontal BEAM along its row up to the next block
     (0.9 s warning, 0.8 s, 16 + burn) or a RING of fire around its station blocking both ways past it (radius 112,
     0.9 s warning, 2 s, 12 + burn).
@@ -32,21 +33,20 @@
     close-range swings. 3 hits drop one: if the Chef is within 90 px to the side, 40 damage + dazed 2.5 s. The pan is
     back 10 s later.
 - The Royal Chef (2,000 HP, no touch damage; defeating him is the only way to end the fight):
-  - Knife barrage: 0.45 s warning (knives fanned + red line), then 6 quick knives (every 0.14 s, re-aimed, ±5°,
+  - Knife flurry (only when someone is inside his station; owner): 0.3 s warning (red arc, he steps toward you), then
+    6 quick melee slashes (every 0.13 s, 140°, 95 px, 9 each + anger), then a 0.8 s stop.
+  - Knife barrage (otherwise): 0.45 s warning (knives fanned + red line), then 6 quick knives (every 0.14 s, re-aimed, ±5°,
     560 px/s, 430 px range, 10 each), then a 1.3 s stop (yellow ring = open for melee).
   - Pan block (every 7 s, 2.2 s): blocks hits from the front (140°). A melee dash-attack into it = parried: dazed 2 s.
   - Anger: +1 per second while anyone stands in his station (up to 10), -1.5/s when nobody does. Each point = +12%
     knife damage (max +120%). Meter under him, steam, a redder face; "Get out of my kitchen." at half.
-  - Clap (every 14 s): his crew walks in from 1 or 2 of the 6 entrances (never all), max 5 crew at once, plus a
-    Butcher if there's none.
+  - Clap (every 14 s): his crew walks in from 1 or 2 of the 6 entrances (never all), max 5 crew at once.
 - Knife Thrower: 50 HP. Hangs around a cooking station (moves on its own, sometimes changes station). 0.45 s
   warning line, throws a knife (480 px/s, 10) every ~2.6 s.
-- Butcher (one at a time): 220 HP. In the kitchen he guards a spot beside the Chef's station (right or left), and
-  every 15 s (first after 6 s) throws a meat hook (0.7 s warning: hook spinning + red line; 760 px/s, 560 px, 8):
-  hooked, you're yanked toward him at 900 px/s and keep going past him all the way to the back. Up close he swings
-  the hook (110°, 74 px, 16). Outside the kitchen: keeps his distance, hooks you every 6 s (you stop at him), then
-  chases you for 3.5 s swinging the hook.
-- Waiter: 80 HP. A bodyguard: stands between you and the nearest Chef / Knife Thrower / Butcher, silver platter up
+- Butcher (NOT in the Chef's fight, owner; a normal enemy for later): 220 HP. Keeps his distance, every 6 s throws a
+  meat hook (0.7 s warning: hook spinning + red line; 760 px/s, 560 px, 8) that yanks you to him (900 px/s), then
+  chases you for 3.5 s swinging the hook (110°, 74 px, 16).
+- Waiter: 80 HP. A bodyguard: stands between you and the nearest Chef / Knife Thrower, silver platter up
   (blocks front hits). Only after holding it 15 s does he sometimes throw it (25% per try, 18); it doesn't come back
   and from then on he chases you, open to every hit.
 - Sous Chef: 120 HP, two heavy pans. Within 210 px: 0.65 s pulling them apart, CLANG: up to 170 px = 6 and 40% slower

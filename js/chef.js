@@ -3,57 +3,50 @@
 
    THE ROOM is the most dangerous part (normal-sized room, 15x10):
    - The Chef's station: a raised area at the top centre. The Chef never leaves it (he moves around inside it).
-   - 4 cooking stations (a line of 3 blocks each, 2 per side) make crossing the kitchen hard. Each has an oven on its
+   - 4 cooking stations (tables, 2 per side; slightly shorter than 3 tiles so there's a 1-tile gap between them AND
+     below the lower ones) make crossing the kitchen hard. Each has an oven on its
      inner side. The ovens take turns (never all at once): a horizontal fire BEAM along their row, or a RING of fire
      around their station that blocks both ways past it.
    - Pans hang from the ceiling over the station. Close-range melee can't reach them: only projectiles (ranged shots,
      melee projectiles). A few hits and a pan drops: if the Chef is under it, he's dazed.
    THE CHEF (the only way to end the fight is to defeat him):
    - Main attack: a barrage of quick knives at medium range, then a short stop (his opening for melee).
+   - Anyone inside his station: a flurry of quick MELEE knife slashes instead (much more dangerous up close).
    - Pan block: sometimes he raises a pan and blocks hits from the front. A melee dash-attack into it = parried: dazed.
    - Anger: the longer anyone stands in his station, the angrier he gets and the more his knives hurt (cools down
      when you leave). It keeps melee players from camping next to him.
    - Clap: his crew comes in from 1-2 of the 6 entrances (owner's blue arrows), never all of them at once.
    THE CREW:
    - Knife Thrower: hangs around a cooking station (moves on its own) and throws knives.
-   - Butcher (one at a time): stands guard near the Chef's station and every 15 s throws a meat hook: hooked, you
-     keep flying past him all the way to the back (toward the Chef). Outside the Chef's kitchen he roams, keeps his
-     distance, hooks you in, then chases you swinging the hook.
    - Waiter: bodyguard. Holds his silver platter up (blocks hits from the front) between you and the Chef / Knife
-     Throwers / Butcher. Only throws it (it doesn't come back) after holding it a long time.
+     Throwers. Only throws it (it doesn't come back) after holding it a long time.
+   The Butcher (meat hook) is NOT in this fight (owner); he's a normal enemy: roams, keeps his distance, hooks you in,
+   then chases you swinging the hook.
    - Sous Chef: two heavy pans; clap = slowing shockwave, smacked between them up close = big damage + stun.
    All numbers are PLACEHOLDERS for the owner to tune. */
 
 const CHEF_RULES = {
-  // the kitchen: interior 13x8 ('#' = cooking station blocks)
-  layout: [
-    '.............',
-    '..#.......#..',
-    '..#.......#..',
-    '..#.......#..',
-    '.............',
-    '..#.......#..',
-    '..#.......#..',
-    '..#.......#..'
-  ],
-  stations: [ { c: 2, r: 2, side: 1 }, { c: 2, r: 6, side: 1 }, { c: 10, r: 2, side: -1 }, { c: 10, r: 6, side: -1 } ],   // ovens (middle block, facing in)
+  // the kitchen: interior 13x8, open floor; the tables are added as their own blocks (not whole tiles) so they can be a
+  // bit shorter than 3 tiles: gaps of 1 tile between the upper and lower tables AND below the lower ones (owner)
+  layout: ['.............', '.............', '.............', '.............', '.............', '.............', '.............', '.............'],
+  // tables in interior-tile units: column c (1 tile wide), from y0 to y1; the oven sits in the middle facing in (side)
+  stations: [ { c: 2, y0: 0.8, y1: 3.4, side: 1 }, { c: 2, y0: 4.4, y1: 7.0, side: 1 }, { c: 10, y0: 0.8, y1: 3.4, side: -1 }, { c: 10, y0: 4.4, y1: 7.0, side: -1 } ],
   chefArea: { x0: 4, x1: 8, rows: 2, inner: { x0: 5, x1: 7, row: 2 } },           // the raised station (interior tiles)
   entrances: [ { c: 1, r: 0 }, { c: 11, r: 0 }, { c: 0, r: 2 }, { c: 0, r: 6 }, { c: 12, r: 2 }, { c: 12, r: 6 } ],  // blue arrows
-  butcherPost: [ { c: 9, r: 1 }, { c: 3, r: 1 } ],                                // green circle (or mirrored)
 
   oven: { everyMs: 2200, ovenCdMs: 6500, firstMs: 2500, beamChance: 0.6,
           beam: { tellMs: 900, ms: 800, width: 52, damage: 16, hitCdMs: 500, burnMs: 2000, burnTick: 3 },
           ring: { tellMs: 900, ms: 2000, radius: 112, damage: 12, hitCdMs: 500, burnMs: 2000, burnTick: 3 } },
   pans: { xs: [-1.5, 0, 1.5], hitsToDrop: 3, fallMs: 300, hitRange: 90,   // hits him if he's within 90 px to the side
           damage: 40, stunMs: 2500, respawnMs: 10000 },
+  flurry: { tellMs: 300, count: 6, everyMs: 130, arcDeg: 140, radius: 95, damage: 9, stopMs: 800, cdMs: 900 },   // inside his station
   knives: { tellMs: 450, count: 6, everyMs: 140, spreadDeg: 5, speed: 560, range: 430, damage: 10, stopMs: 1300, cdMs: 1200, maxDist: 480 },
   block: { firstMs: 5000, cdMs: 7000, ms: 2200, arcDeg: 140, parryStunMs: 2000 },
   anger: { perSec: 1, coolPerSec: 1.5, max: 10, dmgPer: 0.12 },                    // max = +120% knife damage
   clap: { firstMs: 5000, everyMs: 14000, tellMs: 650, maxCrew: 5,
           waves: [[['knifeThrower', 2], ['waiter', 1]], [['knifeThrower', 1], ['sousChef', 1], ['waiter', 1]], [['knifeThrower', 2], ['sousChef', 1]]] },
   thrower: { tellMs: 450, cdMs: 2600, speed: 480, range: 480, damage: 10, roam: 70 },
-  butcher: { hookTellMs: 700, hookSpeed: 760, hookRange: 560, hookDamage: 8, pullSpeed: 900,
-             arenaEveryMs: 15000, arenaFirstMs: 6000, freeEveryMs: 6000, keep: 260,
+  butcher: { hookTellMs: 700, hookSpeed: 760, hookRange: 560, hookDamage: 8, pullSpeed: 900, everyMs: 6000, firstMs: 2000,
              chaseMs: 3500, swing: { range: 74, tellMs: 350, arcDeg: 110, damage: 16, cdMs: 1200 } },
   sous: { range: 210, keep: 110, tellMs: 650, ring: 170, damage: 6, slowPct: 0.4, slowMs: 2000, smackR: 62, smackDamage: 30,
           stunMs: 800, recoverMs: 700, cdMs: 2200 },
@@ -63,7 +56,7 @@ const CHEF_RULES = {
 Object.assign(ENEMY_TYPES, {
   royalChef: {
     name: 'The Royal Chef', ai: 'royalChef',
-    boss: { arena: [15, 10], defeatCoins: 45, setupRoom: (room) => { room.layoutRows = CHEF_RULES.layout.slice(); room.chefKitchen = true; } },
+    boss: { arena: [15, 10], defeatCoins: 45, setupRoom: (room) => { room.layoutRows = CHEF_RULES.layout.slice(); room.chefKitchen = true; } },   // tables: chefTables()
     cost: 0, weight: 0, coins: [0, 0],
     maxHp: 2000, speed: 90, speedVariance: 0, size: 40, color: 0xfafafa, mass: 30,
     contactDamage: 0, hitKnockback: 0, hitKnockbackMs: 0, contactPushback: 220, contactPushbackMs: 160
@@ -145,6 +138,18 @@ const ChefHit = {
     }
     return out;
   },
+  arcPlayers(e, ang, arcDeg, r, ctx) {
+    const out = [], half = arcDeg * Math.PI / 360;
+    for (const p of ctx.players) {
+      if (!p.alive) continue;
+      const dx = p.sprite.x - e.x, dy = p.sprite.y - e.y, d = Math.sqrt(dx * dx + dy * dy);
+      if (d > r + p.stats.size / 2) continue;
+      let da = Math.atan2(dy, dx) - ang; while (da > Math.PI) da -= Math.PI * 2; while (da < -Math.PI) da += Math.PI * 2;
+      if (d > p.stats.size && Math.abs(da) > half) continue;
+      out.push(p);
+    }
+    return out;
+  },
   // the designed stun: bosses normally shrug stuns off after 0.25 s, this one is meant to land in full
   daze(m, e, ms) { m.setState(e, 'move', 0); e.stunnedMs = Math.max(e.stunnedMs || 0, ms); e.setVelocity(0, 0); },
   turn(a, b, max) { let d = b - a; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2; return a + Math.max(-max, Math.min(max, d)); },
@@ -156,6 +161,19 @@ const ChefHit = {
   inStation(sc, x, y) {
     const T = sc.rooms.T, A = CHEF_RULES.chefArea, c = x / T - 1, r = y / T - 1;
     return (c >= A.x0 && c < A.x1 + 1 && r >= 0 && r < A.rows) || (c >= A.inner.x0 && c < A.inner.x1 + 1 && r >= 0 && r < A.inner.row + 1);
+  },
+  // a table's rectangle in world px, and its oven mouth (middle of the table, on the inner side)
+  table(sc, S) { const T = sc.rooms.T; return { x: (S.c + 1) * T + 2, y: (S.y0 + 1) * T, w: T - 4, h: (S.y1 - S.y0) * T }; },
+  oven(sc, S) { const T = sc.rooms.T; return { x: (S.c + 1.5) * T, y: ((S.y0 + S.y1) / 2 + 1) * T }; },
+  // anyone in the Chef's station? (the nearest one)
+  intruder(sc, e) {
+    let best = null, bd = Infinity;
+    for (const p of sc.players) {
+      if (!p.alive || !ChefHit.inStation(sc, p.sprite.x, p.sprite.y)) continue;
+      const d = (p.sprite.x - e.x) ** 2 + (p.sprite.y - e.y) ** 2;
+      if (d < bd) { bd = d; best = p; }
+    }
+    return best;
   },
   // walk toward a point (steer needs a target with a sprite)
   goTo(m, e, x, y, spd, rooms) {
@@ -181,8 +199,31 @@ Object.assign(ENEMY_AI, {
         moveInStation(e.spd);
         if (e.clapMs <= 0) { e.setVelocity(0, 0); m.setState(e, 'clap', C.clap.tellMs); return; }
         if (e.blockCd <= 0 && e.hasLos) { e.setVelocity(0, 0); m.setState(e, 'block', C.block.ms); return; }
+        if (e.attackCdMs <= 0 && ChefHit.intruder(sc, e)) { e.setVelocity(0, 0); e.thrown = 0; m.setState(e, 'ftell', C.flurry.tellMs); return; }   // in HIS station
         if (e.attackCdMs <= 0 && e.hasLos && e.tdist < C.knives.maxDist) { e.setVelocity(0, 0); e.thrown = 0; m.setState(e, 'ktell', C.knives.tellMs); }
         return;
+      case 'ftell':
+      case 'flurry': {                                                  // quick melee slashes at whoever is in the station
+        const who = ChefHit.intruder(sc, e) || t, ang = Math.atan2(who.sprite.y - e.y, who.sprite.x - e.x);
+        if (e.state === 'ftell') {
+          e.cAng = ChefHit.turn(e.cAng, ang, 10 * dt / 1000);
+          const dx = who.sprite.x - e.x, dy = who.sprite.y - e.y, d = Math.sqrt(dx * dx + dy * dy);   // steps toward them
+          if (d > 50) e.setVelocity(dx / d * e.spd, dy / d * e.spd); else e.setVelocity(0, 0);
+          if (e.stateMs <= 0) m.setState(e, 'flurry', 0);
+          return;
+        }
+        e.setVelocity(0, 0);
+        e.cAng = ChefHit.turn(e.cAng, ang, 12 * dt / 1000);
+        if (e.stateMs <= 0) {
+          const F = C.flurry, mul = 1 + (e.anger || 0) * C.anger.dmgPer;
+          for (const p of ChefHit.arcPlayers(e, e.cAng, F.arcDeg, F.radius, ctx)) ChefHit.hurt(m, e, p, F.damage, mul);
+          e.fFx = { ms: 110, ang: e.cAng, dir: e.thrown % 2 ? 1 : -1 };
+          e.thrown++;
+          if (e.thrown >= F.count) { m.setState(e, 'recover', F.stopMs); e.attackCdMs = F.cdMs; }
+          else e.stateMs = F.everyMs;
+        }
+        return;
+      }
       case 'ktell':
         e.setVelocity(0, 0);
         e.cAng = ChefHit.turn(e.cAng, aim, 8 * dt / 1000);
@@ -220,8 +261,8 @@ Object.assign(ENEMY_AI, {
       e.kAng = aim;
       if (ChefHit.inKitchen(sc)) {                                        // hangs around a cooking station, moving on its own
         if (!e.home || Math.random() < dt / 9000) {
-          const S = CHEF_RULES.stations[Math.floor(Math.random() * 4)], h = ChefHit.at(sc, S.c + S.side, S.r);
-          e.home = { x: h.x, y: h.y };
+          const S = CHEF_RULES.stations[Math.floor(Math.random() * 4)], o = ChefHit.oven(sc, S);
+          e.home = { x: o.x + S.side * sc.rooms.T, y: o.y };
         }
         if (!e.roamTo || Math.random() < dt / 1500) e.roamTo = { x: e.home.x + (Math.random() * 2 - 1) * K.roam * 0.5, y: e.home.y + (Math.random() * 2 - 1) * K.roam * 1.4 };
         ChefHit.goTo(m, e, e.roamTo.x, e.roamTo.y, e.spd, ctx.rooms);
@@ -242,17 +283,13 @@ Object.assign(ENEMY_AI, {
   },
 
   butcher(m, e, t, dt, ctx) {
-    const B = CHEF_RULES.butcher, sc = m.scene, aim = Math.atan2(e.tdy, e.tdx), kitchen = ChefHit.inKitchen(sc);
-    if (e.hookCd === undefined) e.hookCd = kitchen ? B.arenaFirstMs : 2000;
+    const B = CHEF_RULES.butcher, sc = m.scene, aim = Math.atan2(e.tdy, e.tdx);
+    if (e.hookCd === undefined) e.hookCd = B.firstMs;
     e.hookCd -= dt;
     switch (e.state) {
       case 'move':
         e.hAng = aim;
-        if (kitchen) {                                                  // guards his post next to the Chef's station
-          if (!e.post) { const P = CHEF_RULES.butcherPost[Math.random() < 0.5 ? 0 : 1]; e.post = ChefHit.at(sc, P.c, P.r); }
-          if (!e.roamTo || Math.random() < dt / 1800) e.roamTo = { x: e.post.x + (Math.random() * 2 - 1) * 40, y: e.post.y + (Math.random() * 2 - 1) * 30 };
-          ChefHit.goTo(m, e, e.roamTo.x, e.roamTo.y, e.spd, ctx.rooms);
-        } else ENEMY_AI.keepDistance(m, e, t, dt, ctx);                // roams, keeping its distance
+        ENEMY_AI.keepDistance(m, e, t, dt, ctx);                        // roams, keeping its distance
         if (e.hasLos && e.hookCd <= 0 && e.tdist < B.hookRange) { e.setVelocity(0, 0); m.setState(e, 'hookTell', B.hookTellMs); return; }
         if (e.hasLos && e.tdist < B.swing.range && e.attackCdMs <= 0) { e.setVelocity(0, 0); m.setState(e, 'swingTell', B.swing.tellMs); }
         return;
@@ -261,7 +298,7 @@ Object.assign(ENEMY_AI, {
         if (e.stateMs > 150) e.hAng = ChefHit.turn(e.hAng, aim, 8 * dt / 1000);
         if (e.stateMs <= 0) {
           sc.chefHooks.push({ x: e.x, y: e.y, vx: Math.cos(e.hAng) * B.hookSpeed, vy: Math.sin(e.hAng) * B.hookSpeed, dist: 0, back: false, owner: e });
-          e.hookCd = kitchen ? B.arenaEveryMs : B.freeEveryMs;
+          e.hookCd = B.everyMs;
           e.pulled = false;
           m.setState(e, 'hooking', 1600);
         }
@@ -269,7 +306,7 @@ Object.assign(ENEMY_AI, {
       case 'hooking':                                                   // waits for the hook to come back
         e.setVelocity(0, 0);
         if (!sc.chefHooks.some((h) => h.owner === e) || e.stateMs <= 0) {
-          if (e.pulled && !kitchen) m.setState(e, 'chase', B.chaseMs); else m.setState(e, 'move', 0);
+          if (e.pulled) m.setState(e, 'chase', B.chaseMs); else m.setState(e, 'move', 0);
         }
         return;
       case 'chase':                                                     // outside the kitchen: comes at you swinging
@@ -331,7 +368,7 @@ Object.assign(ENEMY_AI, {
     e.heldMs = (e.heldMs || 0) + dt;
     if (e.state === 'move') {
       e.faceAng = ChefHit.turn(e.faceAng, aim, 5 * dt / 1000);
-      let ward = null, best = Infinity;                                   // whom to protect: the nearest Chef / Thrower / Butcher
+      let ward = null, best = Infinity;                                   // whom to protect: the nearest Chef / Knife Thrower (/ Butcher elsewhere)
       const l = m.group.getChildren();
       for (let i = 0; i < l.length; i++) {
         const o = l[i];
@@ -395,7 +432,6 @@ const ChefMixin = {
       if (c) this.hud.addFx(c.x, c.y, 26, 0xeeeeee, 240);
     };
     for (const [id, n] of wave) for (let i = 0; i < n && room > 0; i++, room--) spawnAt(id);
-    if (!ChefHit.count(this.enemies, (o) => o.def.ai === 'butcher')) spawnAt('butcher');   // only one Butcher at a time
   },
 
   // From hitEnemy: the pan block. Front hits do nothing; a melee dash-attack parries it (dazed).
@@ -423,7 +459,8 @@ const ChefMixin = {
     g.clear(); fg.clear(); kg.clear();
     if (this.chefRoomRef !== this.room) {
       this.chefRoomRef = this.room; this.chefReset();
-      if (this.room && this.room.chefKitchen) for (const x of CHEF_RULES.pans.xs) this.chefHangPans.push({ dx: x, hits: 0, state: 'hang', ms: 0 });
+      this.rooms.extraSolids = null;
+      if (this.room && this.room.chefKitchen) { this.chefTables(); for (const x of CHEF_RULES.pans.xs) this.chefHangPans.push({ dx: x, hits: 0, state: 'hang', ms: 0 }); }
     }
     for (const p of this.players) if (p.chefSlowMs > 0) { if (playing) p.chefSlowMs -= dt; p.extraSlow += CHEF_RULES.sous.slowPct; }
     let chef = null;
@@ -450,6 +487,24 @@ const ChefMixin = {
   },
 
   /* ---- the room ---- */
+  // The tables: their own static blocks (sized exactly), the nav grid marks the tiles whose centre they cover, and
+  // rooms.solidAt also checks the exact rectangles (knives, beams, line of sight).
+  chefTables() {
+    const R = this.rooms, T = R.T, rects = [];
+    for (const S of CHEF_RULES.stations) {
+      const t = ChefHit.table(this, S);
+      const b = R.blocks.create(t.x + t.w / 2, t.y + t.h / 2, 'block');
+      b.setDisplaySize(t.w, t.h).refreshBody(); b.setVisible(false);
+      rects.push(t);
+      for (let r = 0; r < R.rows; r++) {
+        const cy = (r + 0.5) * T;
+        if (cy > t.y && cy < t.y + t.h) R.grid[r * R.cols + S.c + 1] = 1;
+      }
+    }
+    R.extraSolids = rects;
+    R.flowKey = -1;
+  },
+
   updateOvens(dt, chef) {
     const O = CHEF_RULES.oven;
     this.chefOvenMs -= dt;
@@ -482,7 +537,7 @@ const ChefMixin = {
     }
   },
   ovenGeom(o) {
-    const S = CHEF_RULES.stations[o.i], T = this.rooms.T, mouth = ChefHit.at(this, S.c, S.r);
+    const S = CHEF_RULES.stations[o.i], T = this.rooms.T, mouth = ChefHit.oven(this, S);
     const x0 = mouth.x + S.side * T / 2;
     let x1 = x0;                                                          // the beam runs along the row to the first block / wall
     while (!this.rooms.solidAt(x1 + S.side * 8, mouth.y) && Math.abs(x1 - x0) < 20 * T) x1 += S.side * 8;
@@ -575,10 +630,10 @@ const ChefMixin = {
         const dx = p.sprite.x - h.x, dy = p.sprite.y - h.y, r = 12 + p.stats.size / 2;
         if (dx * dx + dy * dy > r * r) continue;
         if (!ChefHit.hurt(this.enemies, e, p, B.hookDamage)) { h.back = true; break; }   // dodged / parried: it comes back empty
-        // HOOKED: yanked toward the Butcher. In the kitchen you keep flying past him to the back; outside you stop at him.
+        // HOOKED: yanked to the Butcher
         const tx = e.x - p.sprite.x, ty = e.y - p.sprite.y, d = Math.sqrt(tx * tx + ty * ty) || 1;
         p.shoveX = tx / d; p.shoveY = ty / d; p.shoveSpeed = B.pullSpeed; p.shoveWall = 0;
-        p.shoveMs = ChefHit.inKitchen(this) ? 2500 : Math.max(0, (d - 40) / B.pullSpeed * 1000);
+        p.shoveMs = Math.max(0, (d - 40) / B.pullSpeed * 1000);
         e.pulled = true;
         this.hud.floatText(p.sprite.x, p.sprite.y - 40, 'Hooked!', '#c62828');
         this.cameras.main.shake(100, 0.005);
@@ -618,19 +673,19 @@ const ChefMixin = {
     for (let x = (A.x0 + 1) * T + 32; x < (A.x1 + 2) * T; x += 32) fg.lineBetween(x, T, x, (A.rows + 1) * T);
     if (chef && chef.anger > 0) { fg.fillStyle(0xff1744, 0.04 * chef.anger); fg.fillPoints(pts, true); }   // the station glows with his anger
     for (const S of CHEF_RULES.stations) {                                // steel counters, chopping boards, an oven facing in
-      const top = ChefHit.at(this, S.c, S.r - 1), x = top.x - T / 2, y = top.y - T / 2;
-      kg.fillStyle(0x90a4ae, 1); kg.fillRect(x + 2, y + 2, T - 4, T * 3 - 4);
-      kg.lineStyle(3, 0x37474f, 1); kg.strokeRect(x + 2, y + 2, T - 4, T * 3 - 4);
-      kg.fillStyle(0xcfd8dc, 1); kg.fillRect(x + 8, y + 8, T - 16, T - 16); kg.fillRect(x + 8, y + T * 2 + 8, T - 16, T - 16);
-      const mx = S.side > 0 ? x + T - 22 : x + 4, my = y + T + 8;
-      kg.fillStyle(0x3e2723, 1); kg.fillRoundedRect(mx, my, 18, T - 16, 4);
+      const t = ChefHit.table(this, S), o = ChefHit.oven(this, S);
+      kg.fillStyle(0x90a4ae, 1); kg.fillRect(t.x, t.y, t.w, t.h);
+      kg.lineStyle(3, 0x37474f, 1); kg.strokeRect(t.x, t.y, t.w, t.h);
+      kg.fillStyle(0xcfd8dc, 1); kg.fillRect(t.x + 6, t.y + 6, t.w - 12, T * 0.6); kg.fillRect(t.x + 6, t.y + t.h - 6 - T * 0.6, t.w - 12, T * 0.6);
+      const mx = S.side > 0 ? t.x + t.w - 20 : t.x + 2;
+      kg.fillStyle(0x3e2723, 1); kg.fillRoundedRect(mx, o.y - T / 2 + 8, 18, T - 16, 4);
     }
   },
 
   drawOvens(fg, g, now) {
     const O = CHEF_RULES.oven, T = this.rooms.T;
     for (const S of CHEF_RULES.stations) {                                // idle glow in each oven mouth
-      const m = ChefHit.at(this, S.c, S.r), x = S.side > 0 ? m.x + T / 2 - 20 : m.x - T / 2 + 6;
+      const m = ChefHit.oven(this, S), x = S.side > 0 ? m.x + T / 2 - 20 : m.x - T / 2 + 6;
       g.fillStyle(0xff8f00, 0.35 + 0.15 * Math.sin(now / 200 + S.r)); g.fillRect(x, m.y - T / 2 + 14, 14, T - 28);
     }
     for (const o of this.chefOvens) {
@@ -717,6 +772,15 @@ const ChefMixin = {
       }
       g.lineStyle(2, 0xff1744, 0.2 + 0.4 * k); g.lineBetween(e.x, e.y, e.x + Math.cos(a) * C.knives.range, e.y + Math.sin(a) * C.knives.range);
     }
+    if (st === 'ftell') {                                                 // two knives raised, red arc
+      const k = 1 - Math.max(0, e.stateMs) / C.flurry.tellMs, half = C.flurry.arcDeg * Math.PI / 360;
+      g.fillStyle(0xff1744, 0.15 + 0.3 * k); g.slice(e.x, e.y, C.flurry.radius, a - half, a + half, false); g.fillPath();
+    }
+    if (st === 'flurry') { const half = C.flurry.arcDeg * Math.PI / 360; g.fillStyle(0xff1744, 0.18); g.slice(e.x, e.y, C.flurry.radius, a - half, a + half, false); g.fillPath(); }
+    if (e.fFx && e.fFx.ms > 0) {
+      e.fFx.ms -= dt; const half = C.flurry.arcDeg * Math.PI / 360;
+      g.lineStyle(5, 0xffffff, 0.8 * e.fFx.ms / 110); g.beginPath(); g.arc(e.x, e.y, C.flurry.radius - 10, e.fFx.ang - half, e.fFx.ang + half, false); g.strokePath();
+    }
     if (st === 'block') this.drawPan(g, e.x + Math.cos(a) * 28, e.y + Math.sin(a) * 28, a + Math.PI, 1.5);
     if (st === 'recover') { g.lineStyle(2, 0xffd54f, 0.6); g.strokeCircle(e.x, e.y, 30); }              // open for a moment
     if (e.stunnedMs > 0) for (let k = 0; k < 4; k++) { const an = this.time.now / 150 + k * 1.57; g.fillStyle(0xffd54f, 1); g.fillCircle(e.x + Math.cos(an) * 24, e.y - 44 + Math.sin(an) * 6, 4); }
@@ -782,14 +846,21 @@ const ChefMixin = {
   }
 };
 
-// textures (+ reset the per-enemy fields when a pooled sprite is reused)
+// textures (+ reset the per-enemy fields when a pooled sprite is reused) + exact table rectangles in solidAt
 (function () {
+  const solidAt = RoomManager.prototype.solidAt;
+  RoomManager.prototype.solidAt = function (x, y) {
+    if (solidAt.call(this, x, y)) return true;
+    const X = this.extraSolids;
+    if (X) for (let i = 0; i < X.length; i++) { const r = X[i]; if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) return true; }
+    return false;
+  };
   const spawn = EnemyManager.prototype.spawn;
   EnemyManager.prototype.spawn = function (typeId, x, y) {
     const e = spawn.call(this, typeId, x, y);
     if (e) {
       e.chefInit = false; e.noPlatter = false; e.clapFx = 0; e.anger = 0; e.home = null; e.roamTo = null; e.post = null;
-      e.hookCd = undefined; e.pulled = false; e.swingFx = 0; e.heldMs = 0;
+      e.hookCd = undefined; e.pulled = false; e.swingFx = 0; e.heldMs = 0; e.fFx = null;
       if (e.def && e.def.ai === 'waiter') e.faceAng = undefined;
       if (e.def && e.def.ai === 'royalChef') e.clearTint();
     }

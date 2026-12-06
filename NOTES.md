@@ -183,7 +183,9 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 
 ## v3.6.9 tech: the Royal Chef (js/chef.js)
 - The kitchen: def.boss.setupRoom (new hook in startEnemyBoss, specials.js) sets room.layoutRows (CHEF_RULES.layout)
-  and room.chefKitchen. ChefMixin: setupChef / updateChef run the ovens (chefOvens, ovenGeom / ovenHits), the hanging
+  and room.chefKitchen. The tables aren't '#' tiles (they're 2.6 tiles tall): chefTables() adds sized static
+  blocks to rooms.blocks, marks the nav grid (tiles whose centre they cover) and sets rooms.extraSolids, which the
+  wrapped RoomManager.solidAt also checks. ChefMixin: setupChef / updateChef run the ovens (chefOvens, ovenGeom / ovenHits), the hanging
   pans (chefHangPans: player bullets near a pan are killed and counted), knives / meat hooks / platters (own lists),
   anger (chef.anger) and all drawing. chefOnHit (called in hitEnemy) = the pan block + its parry.
   ChefHit.daze sets stunnedMs directly (EnemyManager.stun caps bosses at 0.25 s). Waiter's platter = def.shield.
