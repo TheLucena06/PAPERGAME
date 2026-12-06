@@ -4,7 +4,7 @@
      throw is 4 bombs.
    - When either one is destroyed, its bomb head pops off and chases you very fast, exploding on impact (no fire).
      Melee dash-attack into it (attack during / right after a dash, melee weapon) = parry: the head is batted far away
-     toward your aim and explodes there. It can't be damaged otherwise (dodge it, or parry it).
+     toward your aim and explodes there. Or destroy it (20 HP): it fizzles out harmlessly (owner, v3.6.5b).
    Not in any stage yet (where they spawn is up to the owner): spawn them from the Test Dungeon.
    No main.js hooks: enemy fire lives on the HazardManager (update / clear / HUD drawing are wrapped here).
    Numbers marked PLACEHOLDER are for the owner to tune. */
@@ -44,7 +44,7 @@ Object.assign(ENEMY_TYPES, {
   bombHead: {
     name: 'Bomb Head', ai: 'bombHead', bombHead: true,
     cost: 0, minLevel: 1, weight: 0, coins: [0, 0],
-    maxHp: 1, speed: 270, speedVariance: 0, size: 22, color: 0x263238, mass: 1,   // PLACEHOLDER speed: faster than you walk
+    maxHp: 20, speed: 270, speedVariance: 0, size: 22, color: 0x263238, mass: 1,  // PLACEHOLDER: 20 HP, faster than you walk
     contactDamage: 0, hitKnockback: 0, hitKnockbackMs: 0, contactPushback: 0, contactPushbackMs: 0
   }
 });
@@ -106,17 +106,7 @@ Object.assign(ENEMY_AI, {
       if (!p.alive) continue;
       const dx = p.sprite.x - e.x, dy = p.sprite.y - e.y, r = e.def.size / 2 + p.stats.size / 2 + 4;
       if (dx * dx + dy * dy > r * r) continue;
-      const wd = p.weapon && p.weapon.def;
-      if (wd && wd.class === 'melee' && p.reflectMs > 0 && p.input.attack) {       // PARRY
-        const ax = p.input.aimX, ay = p.input.aimY, len = Math.sqrt(ax * ax + ay * ay) || 1;
-        e.setVelocity(ax / len * H.parrySpeed, ay / len * H.parrySpeed);
-        e.parriedBy = p;
-        m.setState(e, 'flung', H.parryMs);
-        e.clearTint();
-        if (sc.hud) { sc.hud.floatText(e.x, e.y - 30, 'Parry!', '#ffd54f'); sc.hud.addFx(e.x, e.y, 30, 0xffd54f, 220); }
-        sc.cameras.main.shake(80, 0.005);
-        return;
-      }
+      if (MechBomb.canParry(p)) { MechBomb.parry(m, e, p); return; }            // PARRY
       MechBomb.explodeHead(m, e, false);
       return;
     }
@@ -125,10 +115,20 @@ Object.assign(ENEMY_AI, {
 });
 
 const MechBomb = {
+  canParry(p) { const wd = p.weapon && p.weapon.def; return !!(p.alive && wd && wd.class === 'melee' && p.reflectMs > 0 && p.input.attack); },
+  parry(m, e, p) {
+    const H = MECH_RULES.head, sc = m.scene, ax = p.input.aimX, ay = p.input.aimY, len = Math.sqrt(ax * ax + ay * ay) || 1;
+    e.setVelocity(ax / len * H.parrySpeed, ay / len * H.parrySpeed);
+    e.parriedBy = p;
+    m.setState(e, 'flung', H.parryMs);
+    e.clearTint();
+    if (sc.hud) { sc.hud.floatText(e.x, e.y - 30, 'Parry!', '#ffd54f'); sc.hud.addFx(e.x, e.y, 30, 0xffd54f, 220); }
+    sc.cameras.main.shake(80, 0.005);
+  },
   // parried = it hurts enemies (not you); otherwise it hurts players
   explodeHead(m, e, parried) {
     const H = MECH_RULES.head, sc = m.scene, x = e.x, y = e.y;
-    e.clearTint(); e.setScale(1);
+    e.state = 'boom';                                                    // (not "defused")
     m.kill(e);
     if (sc.hud) sc.hud.addFx(x, y, H.radius, 0xff7043, 320);
     sc.cameras.main.shake(130, 0.005);
@@ -190,11 +190,29 @@ const MechBomb = {
     die.call(this, e);
     if (head) this.spawn(head, x, y);
   };
-  // the head can't be hurt (only parried)
+  // a melee DASH-ATTACK that hits the head = the parry (not damage); any other hit hurts it
   const damage = EnemyManager.prototype.damage;
   EnemyManager.prototype.damage = function (e, amount, dirX, dirY, kb, kbMs) {
-    if (e.def && e.def.bombHead) { e.flashMs = 70; return false; }
+    if (e.def && e.def.bombHead) {
+      if (e.state === 'flung') return false;
+      const ps = this.scene ? this.scene.players : [];
+      for (const p of ps) {
+        if (!MechBomb.canParry(p)) continue;
+        const dx = p.sprite.x - e.x, dy = p.sprite.y - e.y;
+        if (dx * dx + dy * dy < 120 * 120) { MechBomb.parry(this, e, p); return false; }
+      }
+    }
     return damage.call(this, e, amount, dirX, dirY, kb, kbMs);
+  };
+  // destroying the head defuses it: a harmless puff of smoke (no coins: def.coins [0, 0])
+  const kill = EnemyManager.prototype.kill;
+  EnemyManager.prototype.kill = function (e) {
+    if (e.def && e.def.bombHead && e.state !== 'boom' && e.active && e.hp <= 0 && this.scene && this.scene.hud) {
+      this.scene.hud.addFx(e.x, e.y, 26, 0x9e9e9e, 260);
+      this.scene.hud.floatText(e.x, e.y - 24, 'Defused', '#9e9e9e');
+    }
+    if (e.def && e.def.bombHead) { e.clearTint(); e.setScale(1); }
+    return kill.call(this, e);
   };
   // elite fire: bombs with def.fire leave a fire where they explode
   const hzInit = HazardManager.prototype.clear;
