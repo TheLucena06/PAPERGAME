@@ -20,6 +20,32 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.6.7 – Castle guards (owner's designs) – js/castleguard.js
+- Not in any stage yet (the Castle isn't built): Test Dungeon only. All numbers are placeholders.
+- Spear Guard: 110 HP, speed 95. Walks up until it's closer than its spear needs (65% of its 125 px reach), so it keeps
+  stabbing when you step back. Stabs every 0.9 s: 0.35 s pull-back + red line, then a 125 px thrust (14, 22 px wide).
+- Desert Guard (Test Dungeon only): 140 HP, speed 120, sword-staff, no touch damage. Curse of the Sands (owner): for 0.7 s
+  after each of its hits, its next hits ignore your i-frames (dashing still dodges), so the combo really lands. Within 230 px: dash warning (0.38 s, orange line),
+  spear-dash (620 px/s, 12 on contact), wide slash (0.2 s warning, 150°, 95 px, 16). If the dash or slash hit you: it
+  dashes again at once (0.11 s warning) and slashes twice; the last slash (20, darker red warning) knocks you back hard
+  and stuns you 0.5 s. Then 0.7 s recovery, 1.5 s cooldown.
+- Captain of the Guard (Castle mid-boss idea; Test Dungeon "Bosses"): 2,200 HP, no touch damage, a DOUBLE-SIDED greatsword
+  (a blade on both ends of the grip). Normal-sized room (15x10).
+  - Dashes in (760 px/s) if you're more than 120 px away, then a 4-hit combo: swing, swing, LUNGE, swing. Swings: 0.26 s
+    warning (orange arc), 130°, 92 px, 16. Lunge: 0.38 s warning with a short "!" flash, 190 px thrust (36 wide), 30,
+    he steps in 110 px; parryable (dash into it).
+  - Charged dash: 0.9 s charge (red line + glowing ring, aim locks 0.25 s before), dash 1,050 px/s (owner: was too easy), 32 + knocked back.
+    Knocked into a wall: +18, stunned 0.9 s, 40% slower for 2 s.
+  - Sword throw (0.5 s warning, sword spinning over his head), half the time each: boomerang (540 px/s, 430 px out,
+    then flies back to him) or a fast spin (720 px/s) that bounces off walls 3 times (or 3 s) and comes back. 20 per
+    hit. Until he catches it he's unarmed: no attacks, walks at 55% speed.
+  - Leap (owner): 0.45 s crouch while the landing spot (shadow + red ring) follows you, then a 0.38 s jump (up to
+    520 px) that keeps following you until 0.12 s before landing. Direct hit (38 px) = 40; the crash hits everyone
+    else within 130 px for 16.
+  - Sword block (owner): holds the sword across like a shield for 1.4 s (after taking 3 hits within 1.5 s, or
+    sometimes as you walk up to him; 4 s cooldown). Front hits (150°) are blocked; blasts get through; a melee
+    dash-attack knocks it aside (normal shield rules).
+- NEW: player stun (can't move, attack, dash or use skills/items; yellow stars over your head).
 ## v3.6.6 – Test Dungeon: enemy list pages
 - The Spawn tab's enemy list was cut off when there were too many (Bone Thrower, Dead Rat, Wind Monk... couldn't be
   spawned from "All enemies"). It now has pages (◀ ▶ next to "Enemies (n) · page 1/2"). Secret enemies stay hidden.
