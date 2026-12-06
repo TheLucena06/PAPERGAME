@@ -20,6 +20,25 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.6.7 – Castle guards (owner's designs) – js/castleguard.js
+- Not in any stage yet (the Castle isn't built): Test Dungeon only. All numbers are placeholders.
+- Spear Guard: 110 HP, speed 95. Walks up until it's closer than its spear needs (65% of its 125 px reach), so it keeps
+  stabbing when you step back. Stabs every 0.9 s: 0.35 s pull-back + red line, then a 125 px thrust (14, 22 px wide).
+- Desert Guard (Test Dungeon only): 140 HP, speed 120, sword-staff. Within 230 px: dash warning (0.38 s, orange line),
+  spear-dash (620 px/s, 12 on contact), wide slash (0.2 s warning, 150°, 95 px, 16). If the dash or slash hit you: it
+  dashes again at once (0.11 s warning) and slashes twice; the last slash (20, darker red warning) knocks you back hard
+  and stuns you 0.5 s. Then 0.7 s recovery, 1.5 s cooldown.
+- Captain of the Guard (Castle mid-boss idea; Test Dungeon "Bosses"): 2,200 HP, big double-edged greatsword.
+  - Dashes in if you're more than 120 px away, then a 4-hit combo: swing, swing, LUNGE, swing. Swings: 0.26 s
+    warning (orange arc), 130°, 92 px, 16. Lunge: 0.38 s warning with a short "!" flash, 190 px thrust (36 wide), 30,
+    he steps in 110 px; parryable (dash into it).
+  - Charged dash: 0.9 s charge (red line + glowing ring, aim locks 0.25 s before), dash 680 px/s, 32 + knocked back.
+    Knocked into a wall: +18, stunned 0.9 s, 40% slower for 2 s.
+  - Sword throw (0.5 s warning, sword spinning over his head), half the time each: boomerang (540 px/s, 430 px out,
+    then flies back to him) or a fast spin (720 px/s) that bounces off walls 3 times (or 3 s) and comes back. 20 per
+    hit. Until he catches it he's unarmed: no attacks, walks at 55% speed.
+- NEW: player stun (can't move, attack, dash or use skills/items; yellow stars over your head).
+
 ## v3.6.2 – Chess Board: harder, piece roles (Test Dungeon)
 - Owner: too easy. The board now has the full set: per colour 1 King, 1 Queen, 2 Rooks, 2 Bishops, 2 Knights, 4 Pawns
   (24 pieces), still scattered.
