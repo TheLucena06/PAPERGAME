@@ -20,6 +20,10 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.6.6 – Test Dungeon: enemy list pages
+- The Spawn tab's enemy list was cut off when there were too many (Bone Thrower, Dead Rat, Wind Monk... couldn't be
+  spawned from "All enemies"). It now has pages (◀ ▶ next to "Enemies (n) · page 1/2"). Secret enemies stay hidden.
+
 ## v3.6.2 – Chess Board: harder, piece roles (Test Dungeon)
 - Owner: too easy. The board now has the full set: per colour 1 King, 1 Queen, 2 Rooks, 2 Bishops, 2 Knights, 4 Pawns
   (24 pieces), still scattered.
