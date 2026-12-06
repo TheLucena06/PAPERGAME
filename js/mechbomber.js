@@ -4,7 +4,7 @@
      throw is 4 bombs.
    - When either one is destroyed, its bomb head pops off and chases you very fast, exploding on impact (no fire).
      Melee dash-attack into it (attack during / right after a dash, melee weapon) = parry: the head is batted far away
-     toward your aim and explodes there. Or destroy it (20 HP): it fizzles out harmlessly (owner, v3.6.5b).
+     toward your aim and explodes there. Or destroy it (40 HP): it still explodes where it dies (owner, v3.6.5c).
    Not in any stage yet (where they spawn is up to the owner): spawn them from the Test Dungeon.
    No main.js hooks: enemy fire lives on the HazardManager (update / clear / HUD drawing are wrapped here).
    Numbers marked PLACEHOLDER are for the owner to tune. */
@@ -44,7 +44,7 @@ Object.assign(ENEMY_TYPES, {
   bombHead: {
     name: 'Bomb Head', ai: 'bombHead', bombHead: true,
     cost: 0, minLevel: 1, weight: 0, coins: [0, 0],
-    maxHp: 20, speed: 270, speedVariance: 0, size: 22, color: 0x263238, mass: 1,  // PLACEHOLDER: 20 HP, faster than you walk
+    maxHp: 40, speed: 270, speedVariance: 0, size: 22, color: 0x263238, mass: 1,  // PLACEHOLDER: 20 HP, faster than you walk
     contactDamage: 0, hitKnockback: 0, hitKnockbackMs: 0, contactPushback: 0, contactPushbackMs: 0
   }
 });
@@ -204,14 +204,13 @@ const MechBomb = {
     }
     return damage.call(this, e, amount, dirX, dirY, kb, kbMs);
   };
-  // destroying the head defuses it: a harmless puff of smoke (no coins: def.coins [0, 0])
+  // destroying the head: it still explodes where it dies (hurts players around it; no coins: def.coins [0, 0])
   const kill = EnemyManager.prototype.kill;
   EnemyManager.prototype.kill = function (e) {
-    if (e.def && e.def.bombHead && e.state !== 'boom' && e.active && e.hp <= 0 && this.scene && this.scene.hud) {
-      this.scene.hud.addFx(e.x, e.y, 26, 0x9e9e9e, 260);
-      this.scene.hud.floatText(e.x, e.y - 24, 'Defused', '#9e9e9e');
+    if (e.def && e.def.bombHead) {
+      e.clearTint(); e.setScale(1);
+      if (e.state !== 'boom' && e.active && e.hp <= 0) { MechBomb.explodeHead(this, e, false); return; }
     }
-    if (e.def && e.def.bombHead) { e.clearTint(); e.setScale(1); }
     return kill.call(this, e);
   };
   // elite fire: bombs with def.fire leave a fire where they explode
