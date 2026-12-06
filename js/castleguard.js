@@ -64,7 +64,7 @@ Object.assign(ENEMY_TYPES, {
     maxHp: 2200, speed: 120, speedVariance: 0, size: 40, color: 0x37474f, mass: 30,
     contactDamage: 0,                                                // no touch damage: his attacks are the threat (and touch
                                                                      // damage would eat the charge's hit via i-frames)
-    shield: { arcDeg: 150, blockMul: 0 },                            // the sword block (only while e.faceAng is set)
+    shield: { arcDeg: 150, blockMul: 0, ownSprite: true },           // the sword block (only while e.faceAng is set; he draws his sword)
     hitKnockback: 0, hitKnockbackMs: 0, contactPushback: 220, contactPushbackMs: 160
   }
 });
