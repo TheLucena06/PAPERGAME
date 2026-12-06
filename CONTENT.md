@@ -28,7 +28,7 @@
   spear-dash (620 px/s, 12 on contact), wide slash (0.2 s warning, 150°, 95 px, 16). If the dash or slash hit you: it
   dashes again at once (0.11 s warning) and slashes twice; the last slash (20, darker red warning) knocks you back hard
   and stuns you 0.5 s. Then 0.7 s recovery, 1.5 s cooldown.
-- Captain of the Guard (Castle mid-boss idea; Test Dungeon "Bosses"): 2,200 HP, big double-edged greatsword.
+- Captain of the Guard (Castle mid-boss idea; Test Dungeon "Bosses"): 2,200 HP, big double-edged greatsword, no touch damage.
   - Dashes in if you're more than 120 px away, then a 4-hit combo: swing, swing, LUNGE, swing. Swings: 0.26 s
     warning (orange arc), 130°, 92 px, 16. Lunge: 0.38 s warning with a short "!" flash, 190 px thrust (36 wide), 30,
     he steps in 110 px; parryable (dash into it).
