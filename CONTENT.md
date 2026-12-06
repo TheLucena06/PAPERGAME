@@ -23,6 +23,7 @@
 ## v3.6.8 – Plans (ROADMAP)
 - Chess Board is no longer a mid-boss: it becomes a rare Castle room in 18% of Castle levels (when the Castle exists).
 - Captain of the Guard joins the Castle mid-boss pool. Reminder noted: a melee armor that greatly cuts the dash cooldown.
+  And: later Berserker weapons should feel very heavy and impactful (like Dead Cells' Flint / heavy hammers).
 
 ## v3.6.2 – Chess Board: harder, piece roles (Test Dungeon)
 - Owner: too easy. The board now has the full set: per colour 1 King, 1 Queen, 2 Rooks, 2 Bishops, 2 Knights, 4 Pawns

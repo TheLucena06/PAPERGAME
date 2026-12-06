@@ -175,6 +175,8 @@ Naming: the stage-2 Castle path (Market Town + Prison) is now called **"The Town
 
 ### Owner reminders
 - **Add a melee armor that drastically reduces the dodge (dash) wait time** (owner asked to be reminded, Dec 2026).
+- **Later Berserker weapons should feel genuinely HEAVY and impactful**, like Dead Cells' Flint or heavy hammers
+  (owner, Dec 2026): big wind-ups, huge hits, screen shake / hit-stop, real weight.
 - Castle enemies so far: Spear Guard, Captain of the Guard (mid-boss), Mechanical Bomber + Elite (stage TBD),
   Desert Guard (Test Dungeon only).
 
