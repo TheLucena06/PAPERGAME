@@ -20,6 +20,9 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.6.6 – Test Dungeon: enemy list pages
+- The Spawn tab's enemy list was cut off when there were too many (Bone Thrower, Dead Rat, Wind Monk... couldn't be
+  spawned from "All enemies"). It now has pages (◀ ▶ next to "Enemies (n) · page 1/2"). Secret enemies stay hidden.
 ## v3.6.5 – Mechanical Bomber + Elite Mechanical Bomber (owner's design) – js/mechbomber.js
 - Not in any stage yet (spawn them in the Test Dungeon, "All enemies"). Numbers are placeholders.
 - Mechanical Bomber: steampunk boiler on piston legs with a bomb for a head. 90 HP, speed 75, keeps its distance like
