@@ -86,7 +86,7 @@ Object.assign(ENEMY_TYPES, {
     cost: 3, minLevel: 1, postBoss: 1, weight: 0, coins: [2, 3],
     maxHp: 80, speed: 110, speedVariance: 0.05, size: 26, color: 0x212121, mass: 2,
     contactDamage: 6, hitKnockback: 90, hitKnockbackMs: 50, contactPushback: 200, contactPushbackMs: 160,
-    shield: { arcDeg: 130, blockMul: 0 }                     // the platter (gone after he throws it)
+    shield: { arcDeg: 130, blockMul: 0, ownSprite: true }    // the platter (drawn by chef.js; gone after he throws it)
   }
 });
 

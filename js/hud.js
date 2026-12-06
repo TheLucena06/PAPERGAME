@@ -749,7 +749,7 @@ class Hud {
       if (e.champion) {   // champions: gold ring
         g.lineStyle(3, 0xffc107, 0.7); g.strokeCircle(e.x, e.y, d.size * e.scaleX * 0.5 + 6);
       }
-      if (d.shield) {     // Shield Guard: the shield in front
+      if (d.shield && !d.shield.ownSprite) {     // Shield Guard: the shield in front (others draw their own)
         const a = e.faceAng, half = d.shield.arcDeg * Math.PI / 360, r = d.size / 2 + 7;
         g.lineStyle(6, 0x90a4ae, 1); g.beginPath(); g.arc(e.x, e.y, r, a - half * 0.8, a + half * 0.8); g.strokePath();
         g.lineStyle(2, 0x37474f, 1); g.beginPath(); g.arc(e.x, e.y, r + 3, a - half * 0.8, a + half * 0.8); g.strokePath();
