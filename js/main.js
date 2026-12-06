@@ -519,6 +519,7 @@ class GameScene extends Phaser.Scene {
     this.setupChef();                            // the Royal Chef fight (chef.js)
     this.setupTown();
     this.setupKnight();
+    this.setupGuards();                          // Castle guards: spear, desert, captain (castleguard.js)
     this.setupCatacomb();                        // Bone Throwers, Rat, Wind Monk, catacomb rooms (catacombs.js)                          // Buckler guard, Brigade restrain, gargoyle tells (knightgear.js)                            // Castle path: market town carts, prison guards (castletown.js)
     this.setupHunter();                          // traps, hawks, marks (hunter.js)                         // potions on the floor (pickups.js)                            // darkness, torches, burning floors, the Dead Titan (lighting.js, necrotery.js, titan.js)
     this.setupCrumble();                         // crumbling floors, holes, the rope climb (crumble.js)
@@ -1316,6 +1317,7 @@ class GameScene extends Phaser.Scene {
     this.updateChef(dt);
     this.updateTown(dt);
     this.updateKnight(dt);
+    this.updateGuards(dt);
     this.updateCatacomb(dt);
     this.updateCrumble(dt);
     this.lighting.update(dt);
@@ -1800,3 +1802,5 @@ if (typeof Phaser === 'undefined') {
 }
 
 Object.assign(GameScene.prototype, CrumbleMixin);   // crumble.js
+
+Object.assign(GameScene.prototype, GuardMixin);   // castleguard.js

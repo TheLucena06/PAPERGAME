@@ -121,6 +121,11 @@ Naming: the stage-2 Castle path (Market Town + Prison) is now called **"The Town
     - Waiter: blocks attacks with a silver platter; sometimes throws it at you (it does NOT come back), and after the
       throw he is vulnerable.
     - Runner-like assistants that get near you, stop, then swing a knife.
+  - **Captain of the Guard** (owner, Dec 2026): a 1v1 duelist with a big double-edged greatsword: dash-in combos with
+    a parryable lunge in the middle, a charged dash that slams you into walls (stun + slow), a boomerang / wall-bouncing
+    sword throw. Built for the Test Dungeon (PR: lucena/castle-guards).
+  - ~~Chess Board~~ → **no longer a mid-boss** (owner, Dec 2026): it's a **rare Castle room, in 18% of Castle levels**
+    (CHESS_RULES.castleLevelChance; hook it up when the Castle stage is built). Original design kept below:
   - **Chess Board**: you are dropped in the middle of a scrambled chess match. Pieces follow real chess rules and move
     about 3 at a time; every piece aims for you (they don't fight each other). The squares a piece will land on light
     up first. Win by defeating all the pieces.
@@ -167,6 +172,13 @@ Naming: the stage-2 Castle path (Market Town + Prison) is now called **"The Town
 - Bullet-hell pattern tools (Geta's beams and spirals, the Cult Queen, the finale).
 - Photo-based boss support (the Hand).
 - The ★★★★ gear tier (after the Dead Titan) for the endgame.
+
+### Owner reminders
+- **Add a melee armor that drastically reduces the dodge (dash) wait time** (owner asked to be reminded, Dec 2026).
+- **Later Berserker weapons should feel genuinely HEAVY and impactful**, like Dead Cells' Flint or heavy hammers
+  (owner, Dec 2026): big wind-ups, huge hits, screen shake / hit-stop, real weight.
+- Castle enemies so far: Spear Guard, Captain of the Guard (mid-boss), Mechanical Bomber + Elite (stage TBD),
+  Desert Guard (Test Dungeon only).
 
 ### Open questions (owner)
 - Castle wings besides the kitchen; Castle enemies.

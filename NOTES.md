@@ -190,6 +190,16 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
   anger (chef.anger) and all drawing. chefOnHit (called in hitEnemy) = the pan block + its parry.
   ChefHit.daze sets stunnedMs directly (EnemyManager.stun caps bosses at 0.25 s). Waiter's platter = def.shield.
   PlayerStun is shared with castleguard.js (var, installed once). The hook pull uses the castletown shove.
+## v3.6.7 tech: Castle guards (js/castleguard.js)
+- GuardMixin (setupGuards / updateGuards) draws spears, the sword-staff, the Captain's greatsword + warnings, and moves
+  the Captain's thrown sword (e.cSword). GuardHit: arc / line / near hit helpers (parry-aware), knock (uses the
+  castletown shove), stun (p.stunMs: Player.update is wrapped to blank the inputs) and slow (p.guardSlowMs).
+  castletown's wall slam calls p.onShoveWall(p) if set (the Captain's stun + slow).
+## v3.6.5 tech: Mechanical Bombers (js/mechbomber.js)
+- No main.js hooks. EnemyManager.die is wrapped (def.head -> spawn the head), EnemyManager.damage too (def.bombHead
+  takes no damage). Elite floor fire = HazardManager.efires (explode / update / clear and Hud.drawHazards wrapped);
+  it burns players (p.applyBurn), unlike lighting.addFire which only burns enemies. Parry = the usual melee
+  dash-attack check (weapon class melee, p.reflectMs > 0, p.input.attack) on contact.
 
 ## v3.6 tech: the Chess Board (js/chess.js)
 - room.chess (ChessGen.layout: 10x10 room = 8x8 board). startRoomFight -> startChess places pieces (enemies

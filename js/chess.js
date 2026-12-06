@@ -14,6 +14,7 @@
    All numbers in CHESS_RULES / CHESS_PIECES are PLACEHOLDERS for the owner to tune. */
 
 const CHESS_RULES = {
+  castleLevelChance: 0.18, // owner: a rare Castle ROOM (not a boss) in 18% of Castle levels (Castle stage not built yet)
   movers: 3,              // owner: "about 3 at a time"
   firstTurnMs: 1200,      // PLACEHOLDER: before the first move
   telegraphMs: 550,       // PLACEHOLDER: squares lit before the pieces move (owner: "WAY less reaction time")
