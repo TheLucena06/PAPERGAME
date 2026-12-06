@@ -32,6 +32,14 @@
   It has 40 HP; destroying it makes it explode where it dies (owner). Parry: a melee dash-attack into it
   (touching it or hitting it) bats it toward your aim (760 px/s); it explodes on a wall, an enemy or after 0.65 s,
   hurting enemies (28) instead of you. No fire from the head.
+## v3.6.4 – Bomber buff (owner)
+- Bombers throw more often: 1.9 s between throws (was 2.6 s, ±20% as before).
+- Bombs fly faster: 0.6 s in the air (was 0.8 s).
+- Missed bombs explode sooner: 1.4 s fuse on the floor (was 2.2 s). Damage unchanged (16 direct + 20 blast).
+## v3.6.3 – Mega spells lock your other skill
+- Casting any mega spell also starts your OTHER skill's full cooldown (as if you had just used it; a longer cooldown it
+  already had is kept). All 11: Starfall, Thunderstorm, Inferno, Snowgrave, Army of the Dead, Soul Harvest, Wild Growth,
+  Toil and Trouble, Aura Dragon, Titan's Wrath, Mine Train. Using a normal skill doesn't lock a mega.
 
 ## v3.6.2 – Chess Board: harder, piece roles (Test Dungeon)
 - Owner: too easy. The board now has the full set: per colour 1 King, 1 Queen, 2 Rooks, 2 Bishops, 2 Knights, 4 Pawns
