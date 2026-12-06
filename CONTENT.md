@@ -20,6 +20,18 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.6.5 – Mechanical Bomber + Elite Mechanical Bomber (owner's design) – js/mechbomber.js
+- Not in any stage yet (spawn them in the Test Dungeon, "All enemies"). Numbers are placeholders.
+- Mechanical Bomber: steampunk boiler on piston legs with a bomb for a head. 90 HP, speed 75, keeps its distance like
+  the Bomber. Throws 2 bombs at once (one at you, one 85 px away where you're heading), every 2.2 s (±20%).
+  Bombs = the Bomber's (16 direct + 20 blast, 0.6 s flight, 1.4 s fuse). Coins 5-6.
+- Elite Mechanical Bomber (★, one per room): 200 HP. Every bomb leaves fire on the ground (55 px, 4 s; standing in
+  it burns you: 3 per tick for 2.5 s). Every third throw is 4 bombs (one at you + 3 around). Coins 9-11.
+- The bomb head: when either one is destroyed, its head pops off (0.45 s), then chases you at 270 (faster than you
+  walk), blinking faster near the end, and explodes on impact: 28 in 75 px. After 5 s it explodes wherever it is.
+  It can't be damaged. Parry: a melee dash-attack into it bats it toward your aim (760 px/s); it explodes on a wall,
+  an enemy or after 0.65 s, hurting enemies (28) instead of you. No fire from the head.
+
 ## v3.6.2 – Chess Board: harder, piece roles (Test Dungeon)
 - Owner: too easy. The board now has the full set: per colour 1 King, 1 Queen, 2 Rooks, 2 Bishops, 2 Knights, 4 Pawns
   (24 pieces), still scattered.
