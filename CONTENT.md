@@ -20,6 +20,10 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.6.4 – Bomber buff (owner)
+- Bombers throw more often: 1.9 s between throws (was 2.6 s, ±20% as before).
+- Bombs fly faster: 0.6 s in the air (was 0.8 s).
+- Missed bombs explode sooner: 1.4 s fuse on the floor (was 2.2 s). Damage unchanged (16 direct + 20 blast).
 ## v3.6.3 – Mega spells lock your other skill
 - Casting any mega spell also starts your OTHER skill's full cooldown (as if you had just used it; a longer cooldown it
   already had is kept). All 11: Starfall, Thunderstorm, Inferno, Snowgrave, Army of the Dead, Soul Harvest, Wild Growth,
