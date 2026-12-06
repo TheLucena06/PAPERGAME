@@ -540,8 +540,19 @@ const GuardMixin = {
   }
 };
 
-// castle guard textures
+// castle guard textures (+ reset the guards' per-enemy fields when a pooled sprite is reused: other files use
+// some of the same names, e.g. the Royal Chef's cAng)
 (function () {
+  const spawn = EnemyManager.prototype.spawn;
+  EnemyManager.prototype.spawn = function (typeId, x, y) {
+    const e = spawn.call(this, typeId, x, y);
+    if (e) {
+      e.spAng = undefined; e.dAng = undefined; e.cAng = undefined; e.cSword = null; e.cHits = undefined; e.leapTo = null;
+      e.cFx = null; e.slashFx = null; e.stabMs = 0; e.sandCurse = 0;
+      if (e.def && e.def.ai === 'guardCaptain') e.faceAng = NaN;
+    }
+    return e;
+  };
   const foe = FoeTextures.make;
   FoeTextures.make = function (scene, id, def) {
     const W = (k, w, h, fn) => { TextureFactory.withGraphics(scene, k, w, h, fn); return true; };
