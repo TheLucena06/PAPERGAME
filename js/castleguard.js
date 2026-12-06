@@ -103,17 +103,14 @@ const GuardHit = {
     const dx = p.sprite.x - fromX, dy = p.sprite.y - fromY, len = Math.sqrt(dx * dx + dy * dy) || 1;
     p.shoveX = dx / len; p.shoveY = dy / len; p.shoveSpeed = speed; p.shoveMs = ms; p.shoveWall = wall || 0;
   },
-  stun(p, ms, sc) {
-    p.stunMs = Math.max(p.stunMs || 0, ms);
-    p.rootMs = Math.max(p.rootMs || 0, ms);
-    if (sc && sc.hud) sc.hud.floatText(p.sprite.x, p.sprite.y - 44, 'Stunned!', '#ffd54f');
-  },
+  stun(p, ms, sc) { PlayerStun.stun(p, ms, sc); },
   slow(p, ms, pct) { p.guardSlowMs = Math.max(p.guardSlowMs || 0, ms); p.guardSlowPct = pct; },
   turn(a, b, max) { let d = b - a; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2; return a + Math.max(-max, Math.min(max, d)); }
 };
 
-// Player stun: no moving, attacking, dashing, skills or items while p.stunMs > 0.
-(function () {
+// Player stun: no moving, attacking, dashing, skills or items while p.stunMs > 0; stars spin over your head.
+// Shared with chef.js (whichever file loads first installs it once).
+var PlayerStun = window.PlayerStun || (function () {
   const update = Player.prototype.update;
   Player.prototype.update = function (dt, ctx) {
     if (this.stunMs > 0) {
@@ -121,8 +118,22 @@ const GuardHit = {
       const i = this.input;
       i.moveX = 0; i.moveY = 0; i.attack = false; i.attackPressed = false; i.dash = false;
       i.swap = false; i.skill1 = false; i.skill2 = false; i.consumable = false;
-    }
+      PlayerStun.stars(this, this.stunMs > 0);
+    } else if (this.stunStars) PlayerStun.stars(this, false);
     return update.call(this, dt, ctx);
+  };
+  return {
+    stun(p, ms, sc) {
+      p.stunMs = Math.max(p.stunMs || 0, ms);
+      p.rootMs = Math.max(p.rootMs || 0, ms);
+      if (sc && sc.hud) sc.hud.floatText(p.sprite.x, p.sprite.y - 44, 'Stunned!', '#ffd54f');
+    },
+    stars(p, on) {
+      if (!on || !p.alive) { if (p.stunStars) { for (const st of p.stunStars) st.destroy(); p.stunStars = null; } return; }
+      const sc = p.sprite.scene, now = sc.time.now;
+      if (!p.stunStars) p.stunStars = [0, 1, 2].map(() => sc.add.circle(0, 0, 3.5, 0xffd54f).setDepth(90));
+      p.stunStars.forEach((st, k) => { const a = now / 180 + k * 2.09; st.setPosition(p.sprite.x + Math.cos(a) * 16, p.sprite.y - 30 + Math.sin(a) * 5); });
+    }
   };
 })();
 
@@ -302,12 +313,6 @@ const GuardMixin = {
     for (const p of this.players) {
       if (p.guardSlowMs > 0) { if (playing) p.guardSlowMs -= dt; p.extraSlow += p.guardSlowPct || 0; }
       if (!(p.shoveMs > 0)) p.onShoveWall = null;
-      if (p.stunMs > 0 && p.alive) {                                    // stars over your head
-        for (let k = 0; k < 3; k++) {
-          const a = now / 180 + k * 2.09, x = p.sprite.x + Math.cos(a) * 16, y = p.sprite.y - 30 + Math.sin(a) * 5;
-          g.fillStyle(0xffd54f, 1); g.fillCircle(x, y, 3.5);
-        }
-      }
     }
     const list = this.enemies.group.getChildren();
     for (let i = 0; i < list.length; i++) {
