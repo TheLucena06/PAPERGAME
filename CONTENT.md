@@ -39,6 +39,12 @@
   - Sword throw (0.5 s warning, sword spinning over his head), half the time each: boomerang (540 px/s, 430 px out,
     then flies back to him) or a fast spin (720 px/s) that bounces off walls 3 times (or 3 s) and comes back. 20 per
     hit. Until he catches it he's unarmed: no attacks, walks at 55% speed.
+  - Leap (owner): 0.45 s crouch while the landing spot (shadow + red ring) follows you, then a 0.38 s jump (up to
+    520 px) that keeps following you until 0.12 s before landing. Direct hit (38 px) = 40; the crash hits everyone
+    else within 130 px for 16.
+  - Sword block (owner): holds the sword across like a shield for 1.4 s (after taking 3 hits within 1.5 s, or
+    sometimes as you walk up to him; 4 s cooldown). Front hits (150°) are blocked; blasts get through; a melee
+    dash-attack knocks it aside (normal shield rules).
 - NEW: player stun (can't move, attack, dash or use skills/items; yellow stars over your head).
 
 ## v3.6.2 – Chess Board: harder, piece roles (Test Dungeon)

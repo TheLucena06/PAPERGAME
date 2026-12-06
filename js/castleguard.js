@@ -11,6 +11,11 @@
          stunned and slowed.
        * Sword throw: a spinning boomerang at you that comes back, or a faster spin that bounces off the walls. He's
          unarmed (and slow) until he catches it.
+       * Leap (owner): crouches, then jumps onto you, faster than a dash and following you until just before he lands.
+         A direct hit hurts a lot; the crash also hurts everyone around.
+       * Sword block (owner): holds his sword up like a shield and blocks hits from the front (after taking a few hits
+         quickly, or as you walk up to him). Uses the normal shield rules: blasts get through, a melee dash-attack
+         knocks it aside.
    Not in any stage yet: the Castle isn't built. Player stun (can't move / attack / dash) is new here: p.stunMs.
    Numbers marked PLACEHOLDER are for the owner to tune. */
 
@@ -29,6 +34,8 @@ const GUARD_RULES = {
     combo: ['swing', 'swing', 'lunge', 'swing'], gapMs: 130, dashInRange: 120, dashMs: 160, dashSpeed: 760,   // owner: faster dashes
     charge: { chargeMs: 900, lockMs: 250, speed: 1050, maxMs: 430, damage: 32, knockSpeed: 560, knockMs: 320,     // was 680 px/s
               wallDamage: 18, wallStunMs: 900, wallSlowMs: 2000, wallSlowPct: 0.4 },
+    leap: { tellMs: 450, ms: 380, lockMs: 120, maxDist: 520, direct: 38, directDamage: 40, area: 130, areaDamage: 16, recoverMs: 700 },
+    block: { ms: 1400, hits: 3, windowMs: 1500, nearChance: 0.25, cdMs: 4000 },
     toss: { tellMs: 500, damage: 20, hitCdMs: 450,
             boomerang: { speed: 540, maxDist: 430, back: 600 },
             bounce: { speed: 720, bounces: 3, maxMs: 3000, back: 650 } },
@@ -57,6 +64,7 @@ Object.assign(ENEMY_TYPES, {
     maxHp: 2200, speed: 120, speedVariance: 0, size: 40, color: 0x37474f, mass: 30,
     contactDamage: 0,                                                // no touch damage: his attacks are the threat (and touch
                                                                      // damage would eat the charge's hit via i-frames)
+    shield: { arcDeg: 150, blockMul: 0 },                            // the sword block (only while e.faceAng is set)
     hitKnockback: 0, hitKnockbackMs: 0, contactPushback: 220, contactPushbackMs: 160
   }
 });
@@ -217,13 +225,21 @@ Object.assign(ENEMY_AI, {
 
   guardCaptain(m, e, t, dt, ctx) {
     const C = GUARD_RULES.captain, aim = Math.atan2(e.tdy, e.tdx), sc = m.scene;
-    if (e.cAng === undefined) { e.cAng = aim; e.cAttacks = 0; }
+    if (e.cAng === undefined) { e.cAng = aim; e.cAttacks = 0; e.cHits = []; e.cPrevHp = e.hp; e.blockCd = 0; }
     const armed = !e.cSword;
+    e.faceAng = e.state === 'cblock' ? e.cAng : NaN;                    // the sword only blocks while he holds it up
+    e.blockCd -= dt;
+    if (e.hp < e.cPrevHp) e.cHits.push(sc.time.now);                     // remember recent hits (to block a beating)
+    e.cPrevHp = e.hp;
+    while (e.cHits.length && sc.time.now - e.cHits[0] > C.block.windowMs) e.cHits.shift();
+    const canBlock = armed && e.blockCd <= 0 && (e.state === 'move' || e.state === 'cgap' || e.state === 'recover');
+    if (canBlock && e.cHits.length >= C.block.hits) { e.cHits.length = 0; e.setVelocity(0, 0); m.setState(e, 'cblock', C.block.ms); return; }
     const pick = () => {
       e.cAttacks++;
       const far = e.tdist > 300, r = Math.random();
-      if (far ? r < 0.5 : r < 0.2) { m.setState(e, 'charge', C.charge.chargeMs); e.chargeHit = false; return; }
-      if (far || r < 0.4) { m.setState(e, 'toss', C.toss.tellMs); e.cTossKind = Math.random() < 0.5 ? 'boomerang' : 'bounce'; return; }
+      if (e.tdist > 140 && e.tdist < C.leap.maxDist && (far ? r < 0.35 : r < 0.2)) { e.leapTo = { x: t.sprite.x, y: t.sprite.y }; m.setState(e, 'leapTell', C.leap.tellMs); return; }
+      if (far ? r < 0.7 : r < 0.35) { m.setState(e, 'charge', C.charge.chargeMs); e.chargeHit = false; return; }
+      if (far || r < 0.5) { m.setState(e, 'toss', C.toss.tellMs); e.cTossKind = Math.random() < 0.5 ? 'boomerang' : 'bounce'; return; }
       e.cCombo = 0;
       if (e.tdist > C.dashInRange) m.setState(e, 'dashIn', C.dashMs); else m.setState(e, 'ctell', CaptainFx.tellOf(e));
     };
@@ -232,8 +248,43 @@ Object.assign(ENEMY_AI, {
         e.cAng = GuardHit.turn(e.cAng, aim, 7 * dt / 1000);
         if (!armed) { m.steer(e, t, e.spd * C.unarmedSpeed, ctx.rooms); return; }   // unarmed: walks after you slowly
         if (e.tdist > 110 || !e.hasLos) m.steer(e, t, e.spd, ctx.rooms); else e.setVelocity(0, 0);
+        if (e.blockCd <= 0 && e.tdist < 160 && e.hasLos && Math.random() < C.block.nearChance * dt / 1000 * 4) { e.setVelocity(0, 0); m.setState(e, 'cblock', C.block.ms); return; }
         if (e.hasLos && e.attackCdMs <= 0) pick();
         return;
+      case 'cblock':                                                    // sword up like a shield, turning to face you
+        e.setVelocity(0, 0);
+        e.cAng = GuardHit.turn(e.cAng, aim, 6 * dt / 1000);
+        e.faceAng = e.cAng;
+        if (e.stateMs <= 0) { e.blockCd = C.block.cdMs; m.setState(e, 'move', 0); }
+        return;
+      case 'leapTell':                                                  // crouches; the landing spot follows you
+        e.setVelocity(0, 0);
+        e.leapTo.x = t.sprite.x; e.leapTo.y = t.sprite.y;
+        if (e.stateMs <= 0) { e.leapFrom = { x: e.x, y: e.y }; m.setState(e, 'leap', C.leap.ms); }
+        return;
+      case 'leap': {                                                    // in the air: faster than a dash, still homing
+        const L = C.leap, k = 1 - Math.max(0, e.stateMs) / L.ms;
+        if (e.stateMs > L.lockMs) { e.leapTo.x = t.sprite.x; e.leapTo.y = t.sprite.y; }
+        const dx = e.leapTo.x - e.leapFrom.x, dy = e.leapTo.y - e.leapFrom.y, d = Math.sqrt(dx * dx + dy * dy);
+        if (d > L.maxDist) { e.leapTo.x = e.leapFrom.x + dx / d * L.maxDist; e.leapTo.y = e.leapFrom.y + dy / d * L.maxDist; }
+        e.body.reset(e.leapFrom.x + (e.leapTo.x - e.leapFrom.x) * k, e.leapFrom.y + (e.leapTo.y - e.leapFrom.y) * k);
+        e.setScale(1 + 0.45 * Math.sin(Math.PI * k));
+        e.setDepth(6);
+        if (e.stateMs <= 0) {                                           // CRASH
+          e.setScale(1); e.setDepth(0);
+          if (sc.rooms.solidAt(e.x, e.y)) e.body.reset(e.leapFrom.x, e.leapFrom.y);
+          for (const p of ctx.players) {
+            if (!p.alive) continue;
+            const pdx = p.sprite.x - e.x, pdy = p.sprite.y - e.y, pd = Math.sqrt(pdx * pdx + pdy * pdy);
+            if (pd <= L.direct + p.stats.size / 2) GuardHit.hurt(m, e, p, L.directDamage);
+            else if (pd <= L.area + p.stats.size / 2) GuardHit.hurt(m, e, p, L.areaDamage);
+          }
+          e.cFx = { kind: 'crash', ms: 300, ang: e.cAng };
+          sc.cameras.main.shake(180, 0.01);
+          m.setState(e, 'recover', L.recoverMs); e.attackCdMs = C.cooldownMs;
+        }
+        return;
+      }
       case 'dashIn':
         e.cAng = GuardHit.turn(e.cAng, aim, 10 * dt / 1000);
         e.setVelocity(Math.cos(e.cAng) * C.dashSpeed, Math.sin(e.cAng) * C.dashSpeed);
@@ -417,11 +468,28 @@ const GuardMixin = {
     } else if (st === 'toss') {
       this.drawCaptainSword(g, e.x, e.y - 30, this.time.now / 50, 1);
       return;
+    } else if ((st === 'leapTell' || st === 'leap') && e.leapTo) {     // where he'll land: shadow + red rings
+      const L = C.leap, k = st === 'leapTell' ? 1 - Math.max(0, e.stateMs) / L.tellMs : 1;
+      g.fillStyle(0x000000, 0.15 + 0.2 * k); g.fillEllipse(e.leapTo.x, e.leapTo.y + 6, L.direct * 2.2, L.direct * 1.2);
+      g.lineStyle(3, 0xd50000, 0.4 + 0.5 * k); g.strokeCircle(e.leapTo.x, e.leapTo.y, L.direct);
+      g.lineStyle(2, 0xff6d00, 0.25 + 0.4 * k); g.strokeCircle(e.leapTo.x, e.leapTo.y, L.area);
+      if (st === 'leapTell') { g.lineStyle(3, 0xffd54f, 0.6); g.strokeEllipse(e.x, e.y + 18, 50 - 14 * k, 14); }   // crouch
+      this.drawCaptainSword(g, e.x, e.y - 34, -0.2, 1);                  // sword raised overhead
+      return;
+    } else if (st === 'cblock') {                                       // sword held across, like a shield
+      const a = e.cAng, px = e.x + Math.cos(a) * 26, py = e.y + Math.sin(a) * 26;
+      this.drawCaptainSword(g, px, py, a + Math.PI / 2, 1);
+      g.lineStyle(3, 0xcfd8dc, 0.35 + 0.2 * Math.sin(this.time.now / 80)); g.beginPath(); g.arc(e.x, e.y, 40, a - 1.3, a + 1.3, false); g.strokePath();
+      return;
+    }
+    if (e.cFx && e.cFx.kind === 'crash' && e.cFx.ms > 0) {
+      const k = 1 - e.cFx.ms / 300;
+      g.lineStyle(6, 0xffb74d, 0.8 * (1 - k)); g.strokeCircle(e.x, e.y, 30 + C.leap.area * k);
     }
     if (e.cSword) return;                                                // unarmed
     let ang = e.cAng + 0.9, off = 26;
     if (st === 'ctell') ang = e.cAng + (C.combo[e.cCombo] === 'lunge' ? Math.PI : 1.6 * ((e.cCombo % 2) ? -1 : 1));
-    if (e.cFx && e.cFx.ms > 0) {
+    if (e.cFx && e.cFx.ms > 0 && e.cFx.kind !== 'crash') {
       const k = 1 - e.cFx.ms / (e.cFx.kind === 'lunge' ? 200 : 150);
       if (e.cFx.kind === 'lunge') { ang = e.cFx.ang; off = 26 + 60 * Math.sin(Math.PI * k); }
       else ang = e.cFx.ang + e.cFx.dir * (1.1 - 2.2 * k);
