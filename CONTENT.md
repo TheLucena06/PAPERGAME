@@ -46,6 +46,29 @@
     sometimes as you walk up to him; 4 s cooldown). Front hits (150°) are blocked; blasts get through; a melee
     dash-attack knocks it aside (normal shield rules).
 - NEW: player stun (can't move, attack, dash or use skills/items; yellow stars over your head).
+## v3.6.6 – Test Dungeon: enemy list pages
+- The Spawn tab's enemy list was cut off when there were too many (Bone Thrower, Dead Rat, Wind Monk... couldn't be
+  spawned from "All enemies"). It now has pages (◀ ▶ next to "Enemies (n) · page 1/2"). Secret enemies stay hidden.
+## v3.6.5 – Mechanical Bomber + Elite Mechanical Bomber (owner's design) – js/mechbomber.js
+- Not in any stage yet (spawn them in the Test Dungeon, "All enemies"). Numbers are placeholders.
+- Mechanical Bomber: steampunk boiler on piston legs with a bomb for a head. 90 HP, speed 75, keeps its distance like
+  the Bomber. Throws 2 bombs at once (one at you, one 85 px away where you're heading), every 2.2 s (±20%).
+  Bombs = the Bomber's (16 direct + 20 blast, 0.6 s flight, 1.4 s fuse). Coins 5-6.
+- Elite Mechanical Bomber (★, one per room): 200 HP. Every bomb leaves fire on the ground (55 px, 4 s; standing in
+  it burns you: 3 per tick for 2.5 s). Every third throw is 4 bombs (one at you + 3 around). Coins 9-11.
+- The bomb head: when either one is destroyed, its head pops off (0.45 s), then chases you at 270 (faster than you
+  walk), blinking faster near the end, and explodes on impact: 28 in 75 px. After 5 s it explodes wherever it is.
+  It has 40 HP; destroying it makes it explode where it dies (owner). Parry: a melee dash-attack into it
+  (touching it or hitting it) bats it toward your aim (760 px/s); it explodes on a wall, an enemy or after 0.65 s,
+  hurting enemies (28) instead of you. No fire from the head.
+## v3.6.4 – Bomber buff (owner)
+- Bombers throw more often: 1.9 s between throws (was 2.6 s, ±20% as before).
+- Bombs fly faster: 0.6 s in the air (was 0.8 s).
+- Missed bombs explode sooner: 1.4 s fuse on the floor (was 2.2 s). Damage unchanged (16 direct + 20 blast).
+## v3.6.3 – Mega spells lock your other skill
+- Casting any mega spell also starts your OTHER skill's full cooldown (as if you had just used it; a longer cooldown it
+  already had is kept). All 11: Starfall, Thunderstorm, Inferno, Snowgrave, Army of the Dead, Soul Harvest, Wild Growth,
+  Toil and Trouble, Aura Dragon, Titan's Wrath, Mine Train. Using a normal skill doesn't lock a mega.
 
 ## v3.6.2 – Chess Board: harder, piece roles (Test Dungeon)
 - Owner: too easy. The board now has the full set: per colour 1 King, 1 Queen, 2 Rooks, 2 Bishops, 2 Knights, 4 Pawns

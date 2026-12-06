@@ -227,7 +227,7 @@ class TestPanel {
   buildSpawn(y) {
     const sc = this.scene, x = this.x, C = DEBUG_COLORS, B = this.B;
     // filter + how many
-    B(x + 8, y, this.filter === 'section' ? 'This section' : 'All enemies', () => { this.filter = this.filter === 'section' ? 'all' : 'section'; this.build(); }, '#4a148c', 104);
+    B(x + 8, y, this.filter === 'section' ? 'This section' : 'All enemies', () => { this.filter = this.filter === 'section' ? 'all' : 'section'; this.enemyPage = 0; this.build(); }, '#4a148c', 104);
     B(x + 118, y, '×' + this.count, () => { this.count = this.count === 1 ? 3 : this.count === 3 ? 5 : 1; this.build(); }, '#6d4c41', 44);
     B(x + 168, y, 'Clear', () => this.clear(), '#37474f', 50);
     y += 26;
@@ -237,21 +237,28 @@ class TestPanel {
     for (const id in ENEMY_TYPES) {
       const def = ENEMY_TYPES[id];
       if (!def.ai && !def.pair && !def.worm) continue;
-      if (def.boss || def.bossPart || def.miniBoss) continue;
+      if (def.boss || def.bossPart || def.miniBoss || def.secret) continue;   // secrets stay secret
       if (id === 'prisoner') continue;
       if (this.filter === 'section' && pool.indexOf(id) === -1 && !(id === 'prisoners' && pool.indexOf('prisoners') !== -1)) continue;
       ids.push(id);
     }
-    y = this.head(y, 'Enemies (' + ids.length + ')');
+    // pages: as many rows as fit above the bosses
+    const perPage = Math.max(2, Math.floor((470 - (y + 18)) / 21) * 2), pages = Math.max(1, Math.ceil(ids.length / perPage));
+    this.enemyPage = Math.min(this.enemyPage || 0, pages - 1);
+    y = this.head(y, 'Enemies (' + ids.length + ')' + (pages > 1 ? ' · page ' + (this.enemyPage + 1) + '/' + pages : ''));
+    if (pages > 1) {
+      B(x + this.w - 66, y - 19, '◀', () => { this.enemyPage = (this.enemyPage + pages - 1) % pages; this.build(); }, '#4a148c', 28, 11);
+      B(x + this.w - 34, y - 19, '▶', () => { this.enemyPage = (this.enemyPage + 1) % pages; this.build(); }, '#4a148c', 28, 11);
+    }
     let col = 0;
-    for (let i = 0; i < ids.length; i++) {
+    const from = this.enemyPage * perPage;
+    for (let i = from; i < Math.min(ids.length, from + perPage); i++) {
       const id = ids[i], def = ENEMY_TYPES[id];
       let label = (def.elite ? '★ ' : '') + (def.pair ? 'Prisoners (2)' : def.name);
       if (label.length > 17) label = label.slice(0, 16) + '.';
       B(x + 8 + col * 106, y, label, () => this.spawn(id), def.postBoss ? '#5d4037' : C.btn, 102, 11);
       col++;
       if (col === 2) { col = 0; y += 21; }
-      if (y > 470) { this.T(x + 10, y + 2, '…more under "All enemies" / other sections', 10, C.quiet, false); y += 16; break; }
     }
     if (col) y += 21;
     y += 6;
