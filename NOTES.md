@@ -181,6 +181,10 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## v3.8.3 tech: per-level room bonus
+- STAGE_TYPES[x].roomsBonus can be a list, one entry per level of the stage (the index = 'level' steps already done
+  in this stage; the last entry repeats). Notebook: [-2, -1]. Room count never goes below 2 (start + exit).
+
 ## v3.6.9 tech: the Royal Chef (js/chef.js)
 - The kitchen: def.boss.setupRoom (new hook in startEnemyBoss, specials.js) sets room.layoutRows (CHEF_RULES.layout)
   and room.chefKitchen. The tables aren't '#' tiles (they're 2.6 tiles tall): chefTables() adds sized static

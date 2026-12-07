@@ -20,6 +20,12 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.8.3 – shorter Notebook + Market Town (owner: faster gameplay loop)
+- The Notebook: level 1 has 2 rooms fewer (4 fights → 2: one room + the exit room), level 2 has 1 fewer (4 → 3).
+  Special rooms (shrines, merchant...) still come on top.
+- Market Town: 1 room fewer (7 fights → 6). The Prison is unchanged (7).
+- Side effect: a bit fewer coins before the first shop / boss (about 2-3 fewer rooms of drops).
+
 ## v3.6.9 – The Royal Chef (Castle mid-boss, owner's design + arena sketch) – js/chef.js
 - Test Dungeon → Bosses → "Royal Chef" (the Castle isn't built yet). All numbers are placeholders.
 - The room is the most dangerous part (normal-sized room, 15x10):

@@ -942,7 +942,13 @@ class GameScene extends Phaser.Scene {
     if (!this.testMode) { SaveData.reachedLevel(n); SaveData.flush(); }
     this.minorWorms.startMinor('smallWorm', this.enemies.hpMul, this.enemies.dmgMul, this.players.length, this.wormCallbacks());
     const st = this.run ? this.stage() : STAGE_TYPES.notebook;
-    const roomCount = Math.min(lv.roomsMax + (st.roomsBonus || 0), lv.roomsBase + Math.floor((n - 1) / lv.extraRoomEvery) + (st.roomsBonus || 0));
+    // roomsBonus: a number, or a list with one entry per level of the stage (Notebook: [-2, -1])
+    let bonus = st.roomsBonus || 0;
+    if (Array.isArray(bonus)) {
+      const done = this.run ? this.runSteps().slice(0, this.run.step).filter((x) => x === 'level').length : 0;
+      bonus = bonus[Math.min(done, bonus.length - 1)] || 0;
+    }
+    const roomCount = Math.max(2, Math.min(lv.roomsMax + bonus, lv.roomsBase + Math.floor((n - 1) / lv.extraRoomEvery) + bonus));
     const theme = st.themes[Math.floor(Math.random() * st.themes.length)];
     this.map = LevelGenerator.generate(n, roomCount, lv.gridSize, { specials: true, theme: theme, merchant: this.merchantHere === 'sell' || this.merchantHere === 'deliver' });
     if (st.look && st.look.dark) NecroRooms.shape(this.map);        // halls, galleries, crypts
