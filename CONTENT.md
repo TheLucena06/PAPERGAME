@@ -20,6 +20,10 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.8.1 – fix: storm mega spells don't waste strikes on bone piles
+- Starfall, Thunderstorm and Toil and Trouble strike random enemies: they now skip Dark Skeletons lying as a pile
+  of bones (about to get back up). Piles only get struck when nothing else is left in the room.
+
 ## v3.6.9 – The Royal Chef (Castle mid-boss, owner's design + arena sketch) – js/chef.js
 - Test Dungeon → Bosses → "Royal Chef" (the Castle isn't built yet). All numbers are placeholders.
 - The room is the most dangerous part (normal-sized room, 15x10):
