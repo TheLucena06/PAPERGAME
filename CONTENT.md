@@ -20,6 +20,17 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.7 – The Irradiated + Rotten Irradiated (owner's designs) – js/irradiated.js
+- Not in any stage yet (Test Dungeon → Spawn → All enemies). All numbers are placeholders.
+- The Irradiated: 70 HP, speed 70, a glowing shambling zombie. Leap (110-360 px away, every ~2.6 s): a long 1 s
+  charge (shakes and glows green; a red ring + shadow show the landing spot and follow you until 0.25 s before it
+  jumps), then a 0.42 s leap: 18 if you're in the 36 px ring, then 0.65 s recovery. Up close (60 px): 0.35 s red arc,
+  claw slash (120°, 64 px, 12). No touch damage. Coins 3-4.
+- Rotten Irradiated: 90 HP, speed 65, rotting skin with bubbles that swell and pop. Same attacks. When it dies it
+  bursts ("*BLORP*") into a HUGE gas cloud (150 px, grows in 0.5 s, lasts 6 s): standing in it poisons you. Coins 4-5.
+- NEW: Poison on the player: 3 damage every 0.5 s (reduced by armor) for 3 s after you leave the gas; green bubbles
+  rise over you.
+
 ## v3.6.9 – The Royal Chef (Castle mid-boss, owner's design + arena sketch) – js/chef.js
 - Test Dungeon → Bosses → "Royal Chef" (the Castle isn't built yet). All numbers are placeholders.
 - The room is the most dangerous part (normal-sized room, 15x10):
