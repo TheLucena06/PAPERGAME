@@ -181,6 +181,10 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## v3.8.2 tech: Demonic Gargoyle lock
+- graveyard.js awakenStatue: room.fightStarted stays false until the delayed spawn (checkRoomState needs it to clear
+  a room). graveRoom turns a left-behind 'awake' room back into 'statue' + cleared.
+
 ## v3.6.9 tech: the Royal Chef (js/chef.js)
 - The kitchen: def.boss.setupRoom (new hook in startEnemyBoss, specials.js) sets room.layoutRows (CHEF_RULES.layout)
   and room.chefKitchen. The tables aren't '#' tiles (they're 2.6 tiles tall): chefTables() adds sized static

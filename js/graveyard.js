@@ -408,6 +408,7 @@ const GraveMixin = {
       b.tomb = true; b.tombHp = GRAVE_RULES.tombHits;
       this.tombsInRoom = true;
     }
+    if (room.gargoyle === 'awake') { room.gargoyle = 'statue'; room.cleared = true; }   // left before it died: it waits again
     if (room.gargoyle === 'statue') {
       const sy = room.type === 'test' ? this.rooms.T * 2.6 : this.rooms.H / 2;     // Test Dungeon: you start in the middle
       this.statue = this.add.image(this.rooms.W / 2, sy, 'gargoyleStatue').setDepth(5);
@@ -503,7 +504,9 @@ const GraveMixin = {
   awakenStatue(room) {
     if (!this.statue) return;
     const x = this.statue.x, y = this.statue.y;
-    room.gargoyle = 'awake'; room.cleared = false; room.fightStarted = true;
+    // the fight only counts once the Gargoyle is there: with fightStarted on and no enemy yet, the room would
+    // "clear" during the wake-up and open the doors (owner bug report: you could walk out and lose the boss)
+    room.gargoyle = 'awake'; room.cleared = false; room.fightStarted = false;
     if (this.room && this.room.type !== 'test') this.rooms.closeDoors();
     this.bolts.push({ x: x, y: y - 10, at: this.time.now, warn: 1, r: 0, dmg: 0, hit: false, fade: 0, seed: 7, big: true });
     this.cameras.main.flash(160, 225, 215, 255);
@@ -513,7 +516,9 @@ const GraveMixin = {
     this.statue = null;
     this.time.delayedCall(380, () => {
       st.destroy();
+      if (this.room !== room) return;
       const e = this.enemies.spawn('demonGargoyle', x, y);
+      room.fightStarted = true;
       if (!e) return;
       e.maxHp = Math.round(e.maxHp * (1 + 0.6 * (this.players.length - 1))); e.hp = e.maxHp;
       this.enemies.setState(e, 'roar', e.def.roarMs); e.attackCdMs = 600;

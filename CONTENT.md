@@ -20,6 +20,11 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.8.2 – fix: you can't walk out on the Demonic Gargoyle
+- The Demonic Gargoyle's room counted as "cleared" during its 0.4 s wake-up (no enemy existed yet), so the doors
+  opened again and you could leave; coming back, the boss was gone (and its loot with it). The doors now stay shut
+  until it dies. Safety net: if the room is ever left while it lives, its statue is back when you return.
+
 ## v3.6.9 – The Royal Chef (Castle mid-boss, owner's design + arena sketch) – js/chef.js
 - Test Dungeon → Bosses → "Royal Chef" (the Castle isn't built yet). All numbers are placeholders.
 - The room is the most dangerous part (normal-sized room, 15x10):
