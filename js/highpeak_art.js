@@ -529,6 +529,45 @@ const HPArt = {
     return flames;
   },
 
+  // doorways: stone columns + a gold arch (halls), a tiled frame (kitchen), heavy timber (armory)
+  doorFrames(g, W, H, T, room, style) {
+    const C = HP_COL, d = (room && room.doors) || {}, mc = Math.floor(W / T / 2), mr = Math.floor(H / T / 2);
+    const post = (x, y, vert) => {
+      if (style === 'armory') { g.fillStyle(C.plankD, 1); g.fillRect(x - 7, y - 7, 14, 14); g.fillStyle(C.ironD, 1); g.fillCircle(x, y, 3); return; }
+      if (style === 'royalKitchen') { g.fillStyle(0xd6cdbd, 1); g.fillRect(x - 8, y - 8, 16, 16); g.lineStyle(1.5, 0xa89f8e, 1); g.strokeRect(x - 8, y - 8, 16, 16); return; }
+      g.fillStyle(C.shadow, 0.4); g.fillCircle(x + 2, y + 2, 11);
+      g.fillStyle(C.stone3, 1); g.fillCircle(x, y, 11); g.lineStyle(3, C.gold, 1); g.strokeCircle(x, y, 11); g.fillStyle(0xffffff, 0.5); g.fillCircle(x - 3, y - 3, 4);
+    };
+    const beam = (x1, y1, x2, y2) => {
+      const col = style === 'armory' ? C.plank : style === 'royalKitchen' ? 0xd6cdbd : C.goldD;
+      g.lineStyle(style === 'highpeak' ? 4 : 6, col, 1); g.lineBetween(x1, y1, x2, y2);
+      if (style === 'highpeak') { g.lineStyle(1.5, C.goldL, 1); g.lineBetween(x1, y1, x2, y2); }
+    };
+    if (d.up)    { const x0 = (mc - 1) * T, x1 = (mc + 2) * T; beam(x0, 6, x1, 6); post(x0, T - 6); post(x1, T - 6); }
+    if (d.down)  { const x0 = (mc - 1) * T, x1 = (mc + 2) * T; beam(x0, H - 6, x1, H - 6); post(x0, H - T + 6); post(x1, H - T + 6); }
+    if (d.left)  { const y0 = (mr - 1) * T, y1 = (mr + 1) * T; beam(6, y0, 6, y1); post(T - 6, y0); post(T - 6, y1); }
+    if (d.right) { const y0 = (mr - 1) * T, y1 = (mr + 1) * T; beam(W - 6, y0, W - 6, y1); post(W - T + 6, y0); post(W - T + 6, y1); }
+  },
+
+  // per frame: dust motes in the light shafts, steam over the ranges, sparks from the forge
+  drawAnim(g, A, now) {
+    if (!A) return;
+    const T = 64;
+    for (const wx of A.shafts) for (let k = 0; k < 9; k++) {
+      const ph = ((now / 9000) + k * 0.113 + (wx % 97) / 97) % 1, depth = (k * 37 % 10) / 10;
+      const y = T + 10 + ph * T * 3.2, x = wx + (y - T) * 0.38 + Math.sin(now / 1300 + k) * 10 - 10 + depth * 20;
+      g.fillStyle(0xfff8e1, 0.55 * Math.sin(ph * Math.PI)); g.fillCircle(x, y, 1.2 + depth);
+    }
+    for (const st of A.steam) for (let k = 0; k < 3; k++) {
+      const ph = ((now / 1800) + k / 3 + st.seed) % 1;
+      g.fillStyle(0xffffff, 0.35 * (1 - ph)); g.fillCircle(st.x + Math.sin(now / 400 + k + st.seed * 6) * 5, st.y - ph * 34, 5 + ph * 9);
+    }
+    for (const f of A.sparks) for (let k = 0; k < 6; k++) {
+      const ph = ((now / 700) + k / 6 + f.seed) % 1, a = -Math.PI / 2 + (k - 2.5) * 0.35;
+      g.fillStyle(k % 2 ? 0xffd180 : 0xff6d00, 1 - ph); g.fillCircle(f.x + Math.cos(a) * ph * 30, f.y + Math.sin(a) * ph * 34 + ph * ph * 16, 1.8);
+    }
+  },
+
   // per frame: flames flicker
   drawFlames(g, flames, now) {
     for (let i = 0; i < flames.length; i++) {

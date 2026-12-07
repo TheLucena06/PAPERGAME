@@ -44,6 +44,8 @@
 - Halls' enemies (PLACEHOLDERS until the owner designs the Castle's own): Spear Guards, guards, Mace / Brigade
   Guards, bombers, Mechanical Bombers (+ elite), warlocks.
 - The boss arenas match: the Royal Chef fights in the royal kitchen look, the Captain in the armory look.
+- Doorways get frames (gold-capped columns in halls, tiled frames in the kitchen, timber in the armory). Ambient
+  motion: dust motes drifting in the window light, steam over kitchen ranges and hearths, sparks from armory forges.
 - Stage difficulty: enemy HP x1.4, damage x1.3, +20% enemies (PLACEHOLDER: same as the Necrotery).
 - Test Dungeon → Room tab → Shape: "Castle hall", "Castle banquet hall", "Castle gallery (big)", "Castle study",
   "Royal kitchen room", "Armory room", "Armory room (big)". Debug menu: start at "The Castle".

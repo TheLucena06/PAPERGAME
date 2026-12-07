@@ -220,7 +220,7 @@ const CastleMixin = {
   // after a room is built: castle walls + obstacles, wall decorations
   castleRoom(room) {
     this.castleDecoG.clear(); this.castleTopG.clear(); this.castleFxG.clear(); this.castleTopFxG.clear();
-    this.castleFlames = [];
+    this.castleFlames = []; this.castleAnim = null;
     const style = this.castleStyle();
     if (!style) return;
     const T = this.rooms.T, W = this.rooms.W, H = this.rooms.H;
@@ -238,6 +238,15 @@ const CastleMixin = {
     }
     const deco = style === 'royalKitchen' ? HPArt.kitchenDeco : style === 'armory' ? HPArt.armoryDeco : HPArt.hallDeco;
     this.castleFlames = deco(this.castleDecoG, this.castleTopG, W, H, T, room);
+    HPArt.doorFrames(this.castleDecoG, W, H, T, room, style);
+    // animated bits: dust motes in the window light, steam over the ranges, forge sparks
+    const A = this.castleAnim = { shafts: style === 'highpeak' && !room.chess ? HPArt.windowXs(W, T, room) : [], steam: [], sparks: [] };
+    for (let i = 0; i < list.length; i++) {
+      const k = list[i].texture.key, x = list[i].x, y = list[i].y;
+      if (k === 'kt_stove') A.steam.push({ x: x + 12, y: y - 18, seed: (x * 7 + y) % 13 / 13 });
+      if (k === 'ar_forge') A.sparks.push({ x: x, y: y - 4, seed: (x * 3 + y) % 11 / 11 });
+    }
+    if (style === 'royalKitchen') for (const hx of HPArt.hearthXs(W, T, room)) A.steam.push({ x: hx, y: T - 20, seed: 0.3 });
     // the forges glow
     for (let i = 0; i < list.length; i++) if (list[i].texture.key === 'ar_forge') this.castleFlames.push({ x: list[i].x - 4, y: list[i].y, s: 1.5 }, { x: list[i].x + 7, y: list[i].y + 4, s: 1.2 });
   },
@@ -252,6 +261,7 @@ const CastleMixin = {
   updateCastle(dt) {
     const f = this.castleFlames;
     this.castleFxG.clear(); this.castleTopFxG.clear();
+    if (this.castleAnim) HPArt.drawAnim(this.castleFxG, this.castleAnim, this.time.now);
     if (!f || !f.length) return;
     const now = this.time.now, low = [], high = [];
     for (let i = 0; i < f.length; i++) (f[i].top ? high : low).push(f[i]);
