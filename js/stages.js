@@ -26,7 +26,8 @@ const STAGE_TYPES = {
     enemies: ['runner', 'shooter', 'charger', 'tank', 'gnome'],
     boss: 'bookworm',
     themes: ['wormNest', 'paperTigers', 'tankWall', 'crossfire'],
-    champions: ['charger', 'tank', 'shooter']
+    champions: ['charger', 'tank', 'shooter'],
+    roomsBonus: [-2, -1]          // shorter levels for a faster start (owner): level 1 has 2 fights, level 2 has 3
   },
   sewer: {
     name: 'The Ink Sewers', tagline: 'Wet, dark, and full of things that split.',

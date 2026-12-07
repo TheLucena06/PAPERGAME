@@ -33,7 +33,7 @@ Object.assign(STAGE_TYPES, {
     boss: 'warden',
     themes: ['marketRiot', 'siege', 'pyreRitual'],
     champions: ['guard', 'charger', 'tank'],
-    roomsBonus: 2,                                         // a longer level than the others
+    roomsBonus: 1,                                         // a longer level than the others (was 2; owner: 1 room less)
     brawl: 'market'
   },
   prison: {
