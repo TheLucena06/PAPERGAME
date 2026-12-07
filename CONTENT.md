@@ -20,6 +20,34 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.8 – THE CASTLE, level 1 (stage 4, after the Necrotery) – js/highpeak.js + js/highpeak_art.js
+- Runs now go Notebook → Sewer / The Town → Necrotery → THE CASTLE. The Castle (for now) = one level, then the
+  boss of its wing; beating it wins the run (level 2 + the King come later, owner).
+- The level: castle halls, then a WING on the rooms right before the end: 4-5 rooms, always less than half of the
+  level's fights (incl. the end room). The wing is random: the ROYAL KITCHEN (boss: the Royal Chef) or the ARMORY
+  (boss: the Captain of the Guard). The end room is the wing's own fight: "Serving Rush" (kitchen crew, 3 waves) or
+  "The Armory" (guards + Mechanical Bombers, 3 waves). 18% of Castle levels have the Chess Board as a room.
+- Castle halls (look: Dead Cells' High Peak Castle): cream ashlar walls, polished marble floors with gold inlays,
+  crimson carpets with gold trim through the doors and a crown crest in the middle, tall arched windows throwing
+  light shafts, crimson + gold banners, pilasters, small tapestries, candle sconces and chandeliers (flames flicker).
+  Layouts: pillar hall, banquet hall (long laid tables), gallery (marble knight statues), study (bookcases + reading
+  tables); the start room is a foyer. 30% of halls are big (20x13, the camera scrolls).
+- Royal kitchen rooms (Buckingham Palace's kitchen): cream / slate checker floor, white glazed walls, copper pans
+  hanging from a rail along the whole top wall, an arched hearth with a steel range, shelves of copper pots and jars,
+  a clock, hanging lamps. Obstacles: steel-topped oak islands (chopping boards, copper pots, bread), iron ranges,
+  copper shelves, flour sacks, apple barrels, butcher blocks. Enemies: the Royal Chef's crew (Knife Throwers, Sous
+  Chefs, Waiters).
+- Armory rooms (Dead Cells-like, less luxurious): rough grey stone, plank walkways, mounted shields + crossed swords,
+  plain navy banners, torches, hanging chains. Obstacles: sword and spear racks, armour stands, training dummies,
+  crates, arrow barrels, piles of shields, a forge (glowing) + anvil. Enemies: guards, Spear / Mace / Brigade
+  Guards, Mechanical Bombers (+ elite). 25% of armory rooms are big.
+- Halls' enemies (PLACEHOLDERS until the owner designs the Castle's own): Spear Guards, guards, Mace / Brigade
+  Guards, bombers, Mechanical Bombers (+ elite), warlocks.
+- The boss arenas match: the Royal Chef fights in the royal kitchen look, the Captain in the armory look.
+- Stage difficulty: enemy HP x1.4, damage x1.3, +20% enemies (PLACEHOLDER: same as the Necrotery).
+- Test Dungeon → Room tab → Shape: "Castle hall", "Castle banquet hall", "Castle gallery (big)", "Castle study",
+  "Royal kitchen room", "Armory room", "Armory room (big)". Debug menu: start at "The Castle".
+
 ## v3.6.9 – The Royal Chef (Castle mid-boss, owner's design + arena sketch) – js/chef.js
 - Test Dungeon → Bosses → "Royal Chef" (the Castle isn't built yet). All numbers are placeholders.
 - The room is the most dangerous part (normal-sized room, 15x10):

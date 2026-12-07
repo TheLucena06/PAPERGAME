@@ -521,6 +521,7 @@ class GameScene extends Phaser.Scene {
     this.setupKnight();
     this.setupGuards();                          // Castle guards: spear, desert, captain (castleguard.js)
     this.setupCatacomb();                        // Bone Throwers, Rat, Wind Monk, catacomb rooms (catacombs.js)                          // Buckler guard, Brigade restrain, gargoyle tells (knightgear.js)                            // Castle path: market town carts, prison guards (castletown.js)
+    this.setupCastle();                          // The Castle's looks (highpeak.js)
     this.setupHunter();                          // traps, hawks, marks (hunter.js)                         // potions on the floor (pickups.js)                            // darkness, torches, burning floors, the Dead Titan (lighting.js, necrotery.js, titan.js)
     this.setupCrumble();                         // crumbling floors, holes, the rope climb (crumble.js)
     this.zones = new ZoneManager(this);          // lasting spell areas (Hurricane, Fire Pillar, storms...)
@@ -681,6 +682,8 @@ class GameScene extends Phaser.Scene {
       this.drawTownFloor(g, W, H, look);
     } else if (look.style === 'prison') {
       this.drawPrisonFloor(g, W, H, look);
+    } else if (look.style === 'highpeak' || look.style === 'royalKitchen' || look.style === 'armory') {
+      this.drawCastleFloor(g, W, H, look);                                    // The Castle (highpeak.js)
     } else if (look.style === 'castle') {
       g.lineStyle(1, look.line, 0.8);
       for (let y = 0, row = 0; y < H; y += 48, row++) {
@@ -949,6 +952,7 @@ class GameScene extends Phaser.Scene {
     if (this.run) this.assignSections(this.map, st);                // graveyard rooms etc. (graveyard.js)
     if (this.run) this.townAssign(this.map, st);                    // town / prison rooms + the brawl room (castletown.js)
     if (this.run) this.catacombAssign(this.map, st);                // small catacomb rooms + the Bone Catacomb (catacombs.js)
+    if (this.run) this.castleAssign(this.map, st);                  // The Castle: halls + the kitchen / armory wing (highpeak.js)
     if (this.merchantHere === 'deliver') {               // he waits for you: his room is on the map from the start
       const mr = this.map.rooms.find((r) => r.type === 'merchant');
       if (mr) mr.revealed = true;
@@ -1010,6 +1014,7 @@ class GameScene extends Phaser.Scene {
     this.chessRoom(room);
     this.graveRoom(room);
     this.townRoom(room);
+    this.castleRoom(room);
     this.catacombRoom(room);
     this.crumbleRoom(room);
     this.hunterRoom();
@@ -1320,6 +1325,7 @@ class GameScene extends Phaser.Scene {
     this.updateGuards(dt);
     this.updateCatacomb(dt);
     this.updateCrumble(dt);
+    this.updateCastle(dt);
     this.lighting.update(dt);
     this.hud.drawBoss(dt);
     this.hud.updatePanel(this.players, this.team, this.level, this.elapsedMs);
@@ -1703,6 +1709,7 @@ class GameScene extends Phaser.Scene {
   }
 }
 
+Object.assign(GameScene.prototype, CastleMixin);   // highpeak.js
 Object.assign(GameScene.prototype, ChefMixin);   // chef.js
 Object.assign(GameScene.prototype, ChessMixin);   // chess.js
 

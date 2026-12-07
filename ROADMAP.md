@@ -107,6 +107,10 @@ Naming: the stage-2 Castle path (Market Town + Prison) is now called **"The Town
      loading image files. A stop-motion set of photos is fine; real video would make the phone file huge.
 
 ### The Castle (endgame stage)
+**Level 1 BUILT (v3.8, Dec 2026):** castle halls + a random wing on the last 4-5 rooms (Royal Kitchen → Royal Chef,
+Armory → Captain of the Guard), High Peak look, Buckingham-style kitchen, Dead Cells-style armory, chess room in 18%
+of levels. Placeholder enemies until the owner designs the Castle's own. **Level 2 (not built):** many wings, then the
+King. Until then the run ends after the level-1 boss.
 - Very detailed, Dead Cells style: tons of room, enemy and boss variety; "wings" with their own look (a kitchen wing
   with the Chef's crew is decided; other wings TBD).
 - **Mid-boss: one per run, drawn at random from:**
@@ -174,6 +178,10 @@ Naming: the stage-2 Castle path (Market Town + Prison) is now called **"The Town
 - The ★★★★ gear tier (after the Dead Titan) for the endgame.
 
 ### Owner reminders
+- **Add a "Captain's bedroom" or "Royal Chef's bedroom" room for lore reasons** (owner, Dec 2026).
+- **Much later: SEWER DEPTHS**, an unlockable harder version of the Sewer that replaces the sewer level (level 4 of a
+  run): way harder and less "clean", huge water-dumping areas with big falls (like in the movies) and some really
+  nasty stuff (owner, Dec 2026).
 - **Add a melee armor that drastically reduces the dodge (dash) wait time** (owner asked to be reminded, Dec 2026).
 - **Later Berserker weapons should feel genuinely HEAVY and impactful**, like Dead Cells' Flint or heavy hammers
   (owner, Dec 2026): big wind-ups, huge hits, screen shake / hit-stop, real weight.

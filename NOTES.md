@@ -181,6 +181,18 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## v3.8 tech: The Castle (js/highpeak.js, js/highpeak_art.js)
+- RUN_PLAN gets a 4th stage, STAGE_TYPES.royalCastle (look.style 'highpeak', steps ['level', 'boss']). Its `boss` is
+  rewritten for every level by CastleGen.assign (the wing's boss); run.castleWing remembers which.
+- Sections castleKitchen / castleArmory (and castleHall for the Test Dungeon) are SECTION_TYPES with chance 0 (never
+  auto-assigned): CastleGen.assign walks the start → exit path and gives the last rooms the wing.
+- A look can carry `castlePool` ({ enemyId: weight }): EnemyManager.buildWave is wrapped to use it (weights swapped
+  for that one call), so wing rooms fight with the wing's enemies. Not used in the Test Dungeon.
+- Layouts = TownGen helpers (lanes / corridor / fillPockets); obstacles are '#' tiles + room.castleTiles (texture per
+  tile), retextured in castleRoom (walls too: hp_wall / hpk_wall / hpa_wall). Floors: drawCastleFloor (main.js
+  drawFloor branch). Wall decorations: HPArt.hallDeco / kitchenDeco / armoryDeco return flame spots that
+  updateCastle flickers. Boss arenas: royalChef / guardCaptain boss.setupRoom set the wing section.
+
 ## v3.6.9 tech: the Royal Chef (js/chef.js)
 - The kitchen: def.boss.setupRoom (new hook in startEnemyBoss, specials.js) sets room.layoutRows (CHEF_RULES.layout)
   and room.chefKitchen. The tables aren't '#' tiles (they're 2.6 tiles tall): chefTables() adds sized static
