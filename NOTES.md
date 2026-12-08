@@ -192,6 +192,11 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
   tile), retextured in castleRoom (walls too: hp_wall / hpk_wall / hpa_wall). Floors: drawCastleFloor (main.js
   drawFloor branch). Wall decorations: HPArt.hallDeco / kitchenDeco / armoryDeco return flame spots that
   updateCastle flickers. Boss arenas: royalChef / guardCaptain boss.setupRoom set the wing section.
+## v3.7 tech: the Irradiated (js/irradiated.js)
+- ENEMY_AI.irradiated (both kinds): move → leapCharge (e.leapTo follows the player until lockMs) → leap → recover;
+  slashTell when close. IrradMixin (setupIrradiated / updateIrradiated): gas clouds (this.gasClouds, added by the
+  wrapped EnemyManager.die for def.gasOnDeath), player poison (p.poisonMs / poisonTick / poisonTickMs, dotHit every
+  0.5 s, armor applies) via scene.poisonPlayer(p, ms, tick), and all the warnings / bubbles.
 
 ## v3.6.9 tech: the Royal Chef (js/chef.js)
 - The kitchen: def.boss.setupRoom (new hook in startEnemyBoss, specials.js) sets room.layoutRows (CHEF_RULES.layout)
