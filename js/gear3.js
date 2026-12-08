@@ -441,8 +441,14 @@ class ZoneManager {
         s.strikeMs -= dt;
         if (s.strikeMs <= 0) {
           s.strikeMs += z.everyMs;
-          const list = sc.enemies.targets(), alive = [];
-          for (let k = 0; k < list.length; k++) if (list[k].active) alive.push(list[k]);
+          // piles of bones (Necrotery skeletons that will get back up) only get struck when nothing else is left
+          const list = sc.enemies.targets(), alive = [], piles = [];
+          for (let k = 0; k < list.length; k++) {
+            const t = list[k];
+            if (!t.active) continue;
+            if (t.state === 'bones' || t.state === 'dust' || t.hp <= 0) piles.push(t); else alive.push(t);
+          }
+          if (!alive.length) for (let k = 0; k < piles.length; k++) if (piles[k].state === 'bones') alive.push(piles[k]);
           if (alive.length) {
             const e = alive[Math.floor(Math.random() * alive.length)];
             GearFx.burst(sc, s.owner, e.x, e.y, z.radius, z);

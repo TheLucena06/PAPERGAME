@@ -20,6 +20,9 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.8.1 – fix: storm mega spells don't waste strikes on bone piles
+- Starfall, Thunderstorm and Toil and Trouble strike random enemies: they now skip Dark Skeletons lying as a pile
+  of bones (about to get back up). Piles only get struck when nothing else is left in the room.
 ## v3.8 – THE CASTLE, level 1 (stage 4, after the Necrotery) – js/highpeak.js + js/highpeak_art.js
 - Runs now go Notebook → Sewer / The Town → Necrotery → THE CASTLE. The Castle (for now) = one level, then the
   boss of its wing; beating it wins the run (level 2 + the King come later, owner).
