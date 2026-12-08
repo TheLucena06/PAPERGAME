@@ -181,6 +181,12 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## v3.7 tech: the Irradiated (js/irradiated.js)
+- ENEMY_AI.irradiated (both kinds): move → leapCharge (e.leapTo follows the player until lockMs) → leap → recover;
+  slashTell when close. IrradMixin (setupIrradiated / updateIrradiated): gas clouds (this.gasClouds, added by the
+  wrapped EnemyManager.die for def.gasOnDeath), player poison (p.poisonMs / poisonTick / poisonTickMs, dotHit every
+  0.5 s, armor applies) via scene.poisonPlayer(p, ms, tick), and all the warnings / bubbles.
+
 ## v3.6.9 tech: the Royal Chef (js/chef.js)
 - The kitchen: def.boss.setupRoom (new hook in startEnemyBoss, specials.js) sets room.layoutRows (CHEF_RULES.layout)
   and room.chefKitchen. The tables aren't '#' tiles (they're 2.6 tiles tall): chefTables() adds sized static
