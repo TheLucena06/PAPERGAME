@@ -181,6 +181,17 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## v3.9 tech: ★★★★ Berserker gear (js/berserker4.js)
+- Boulder Armor: armor field `slowBonus`; Stats.build is wrapped and adds the bonus to damageMul from the held
+  weapon's attack time (Berserker4.attackMs: cooldownMs, else fullChargeMs / chargeMs / loadMs; a thrown Boulder
+  = its punch). recalcStats already runs on every swap / pick-up, so it follows the weapon.
+- Incandescent Boulder: a copy of WEAPON_TYPES.boulder + rollIgnite + fireTrail. BoulderManager hitEnemies / update /
+  draw / recallAll are wrapped; trail patches live in scene.boulderFires (NOT the lighting fire pool, which only has 14).
+- Large Sword: plain melee with heavyEvery 2 (the heavy = the downward slash) + `slamFx` (WEAPON_BEHAVIORS.melee is
+  wrapped to add a small quake at the tip). Visual style 'greatsword' in hud.js.
+- Crashdown: a 'leap' mode of p.skillDash (vulnerable: false = i-frames); SkillSystem.updateDash is wrapped. The
+  player sprite is scaled up mid-air (reset if the leap is cut short). Quakes / shadow / landing mark: Berserker4Mixin.
+
 ## v3.8.2 tech: Demonic Gargoyle lock
 - graveyard.js awakenStatue: room.fightStarted stays false until the delayed spawn (checkRoomState needs it to clear
   a room). graveRoom turns a left-behind 'awake' room back into 'statue' + cleared.
