@@ -23,6 +23,45 @@
 ## v3.8.1 – fix: storm mega spells don't waste strikes on bone piles
 - Starfall, Thunderstorm and Toil and Trouble strike random enemies: they now skip Dark Skeletons lying as a pile
   of bones (about to get back up). Piles only get struck when nothing else is left in the room.
+## v3.8 – THE CASTLE, level 1 (stage 4, after the Necrotery) – js/highpeak.js + js/highpeak_art.js
+- Runs now go Notebook → Sewer / The Town → Necrotery → THE CASTLE. The Castle (for now) = one level, then the
+  boss of its wing; beating it wins the run (level 2 + the King come later, owner).
+- The level: castle halls, then a WING on the rooms right before the end: 4-5 rooms, always less than half of the
+  level's fights (incl. the end room). The wing is random: the ROYAL KITCHEN (boss: the Royal Chef) or the ARMORY
+  (boss: the Captain of the Guard). The end room is the wing's own fight: "Serving Rush" (kitchen crew, 3 waves) or
+  "The Armory" (guards + Mechanical Bombers, 3 waves). 18% of Castle levels have the Chess Board as a room.
+- Castle halls (look: Dead Cells' High Peak Castle): cream ashlar walls, polished marble floors with gold inlays,
+  crimson carpets with gold trim through the doors and a crown crest in the middle, tall arched windows throwing
+  light shafts, crimson + gold banners, pilasters, small tapestries, candle sconces and chandeliers (flames flicker).
+  Layouts: pillar hall, banquet hall (long laid tables), gallery (marble knight statues), study (bookcases + reading
+  tables); the start room is a foyer. 30% of halls are big (20x13, the camera scrolls).
+- Royal kitchen rooms (Buckingham Palace's kitchen): cream / slate checker floor, white glazed walls, copper pans
+  hanging from a rail along the whole top wall, an arched hearth with a steel range, shelves of copper pots and jars,
+  a clock, hanging lamps. Obstacles: steel-topped oak islands (chopping boards, copper pots, bread), iron ranges,
+  copper shelves, flour sacks, apple barrels, butcher blocks. Enemies: the Royal Chef's crew (Knife Throwers, Sous
+  Chefs, Waiters).
+- Armory rooms (Dead Cells-like, less luxurious): rough grey stone, plank walkways, mounted shields + crossed swords,
+  plain navy banners, torches, hanging chains. Obstacles: sword and spear racks, armour stands, training dummies,
+  crates, arrow barrels, piles of shields, a forge (glowing) + anvil. Enemies: guards, Spear / Mace / Brigade
+  Guards, Mechanical Bombers (+ elite). 25% of armory rooms are big.
+- Halls' enemies (PLACEHOLDERS until the owner designs the Castle's own): Spear Guards, guards, Mace / Brigade
+  Guards, bombers, Mechanical Bombers (+ elite), warlocks.
+- The boss arenas match: the Royal Chef fights in the royal kitchen look, the Captain in the armory look.
+- Doorways get frames (gold-capped columns in halls, tiled frames in the kitchen, timber in the armory). Ambient
+  motion: dust motes drifting in the window light, steam over kitchen ranges and hearths, sparks from armory forges.
+- Stage difficulty: enemy HP x1.4, damage x1.3, +20% enemies (PLACEHOLDER: same as the Necrotery).
+- Test Dungeon → Room tab → Shape: "Castle hall", "Castle banquet hall", "Castle gallery (big)", "Castle study",
+  "Royal kitchen room", "Armory room", "Armory room (big)". Debug menu: start at "The Castle".
+## v3.7 – The Irradiated + Rotten Irradiated (owner's designs) – js/irradiated.js
+- Not in any stage yet (Test Dungeon → Spawn → All enemies). All numbers are placeholders.
+- The Irradiated: 70 HP, speed 70, a glowing shambling zombie. Leap (110-360 px away, every ~2.6 s): a long 1 s
+  charge (shakes and glows green; a red ring + shadow show the landing spot and follow you until 0.25 s before it
+  jumps), then a 0.42 s leap: 18 if you're in the 36 px ring, then 0.65 s recovery. Up close (60 px): 0.35 s red arc,
+  claw slash (120°, 64 px, 12). No touch damage. Coins 3-4.
+- Rotten Irradiated: 90 HP, speed 65, rotting skin with bubbles that swell and pop. Same attacks. When it dies it
+  bursts ("*BLORP*") into a HUGE gas cloud (150 px, grows in 0.5 s, lasts 6 s): standing in it poisons you. Coins 4-5.
+- NEW: Poison on the player: 3 damage every 0.5 s (reduced by armor) for 3 s after you leave the gas; green bubbles
+  rise over you.
 
 ## v3.6.9 – The Royal Chef (Castle mid-boss, owner's design + arena sketch) – js/chef.js
 - Test Dungeon → Bosses → "Royal Chef" (the Castle isn't built yet). All numbers are placeholders.

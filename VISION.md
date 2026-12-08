@@ -23,6 +23,7 @@ Built:
 - [x] Heavy merged into Berserker (owner's call): Tower Shield, Boulder, Earthbreaker hammer, Earthsplitter rock line,
       Thorn Armor, Brotherhood Armor. Low-HP damage boost stays on the axes only.
 - [x] Cupid (Arcane, designed by Nicolas): Harp, Heart Wand, Cupid's Bow, Wing Flap, Cupid's Flight, Cupid's Book
+- [x] Stage 4 The Castle, level 1 (High Peak-style halls + a Royal Kitchen or Armory wing → Royal Chef / Captain of the Guard)
 
 Not built yet:
 - [ ] Paladin (melee, mana, divine, support/healing, satisfying sword projectiles)
@@ -36,7 +37,7 @@ Not built yet:
 - [ ] More Precision subclasses in general (only Archer and Hunter so far; Arcane has 5, Melee 4)
 - [ ] Mage potions; Druid creature summons and more animal forms; more Monk wind abilities
 - [~] ★★★★ gear tier: exists (Hot Coal Lump is the first item); needs stage 4 to show up in shops
-- [ ] Run length: ~5 stages (have 3), a path choice after every boss, a final level full of mini-bosses, a final boss
+- [ ] Run length: ~5 stages (have 4: the Castle's level 2 + the King still to come), a path choice after every boss, a final level full of mini-bosses, a final boss
 - [ ] More original bosses (Deltarune / Terraria flavour, no spoilers)
 
 ## The original message
