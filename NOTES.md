@@ -386,7 +386,7 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 ## Save data (js/save.js)
 - localStorage key 'papergame.save.v1': { version 1, kits: {id: true}, bestiary: {id: {seen, kills}}, stats: {runs, bestLevel} }. Works on file:// (Chrome/Edge) but only in that browser on that PC → main menu has Export save (downloads papergame-save.json) / Import save (file picker). All offline.
 - Writes: right away for new kits / new bestiary pages; kill counts every ~2 s, on room clear, boss, game over, and when the tab is closed/hidden. Test Dungeon never records anything.
-- Starter kits (KIT_TYPES): Knight = Blacksmith's First Sword + Knight Armor · Monk = 1st Martial Arts Scroll + Monk Vest · Archer = Short Bow + Training Archer Robes · Hunter = Hunter Knife + Apprentice Hunting Gear.
+- Starter kits (KIT_TYPES): Knight = Blacksmith's First Sword + Knight Armor · Monk = 1st Martial Arts Scroll + Monk Robe · Archer = Short Bow + Training Archer Robes · Hunter = Hunter Knife + Apprentice Hunting Gear.
 - Unlock (Kits.check, every 0.5 s in a run): every slot holds items of that sub class ("Any" items of the same main class count, e.g. Sharpening Stone for Knight/Monk). If the sub class has fewer items of a kind than slots (Hunter: 1 skill), only that many are needed and the other slot must be empty. Adding items later updates this automatically. Boss loot never counts.
 - Bestiary (js/bestiary.js): BESTIARY_ENTRIES in page order; known after first seen (spawn). Stats/abilities read from ENEMY_TYPES/BOSS_TYPES. Unknown = dark silhouette + "(unknown)".
 - Screens (js/menus.js): MainMenuScene → WeaponSelectScene ("Choose your start": one row. An unlocked kit REPLACES its basic starter (Short Bow → Archer, Sword → Knight); Monk/Hunter kits are added once unlocked; locked kits are not shown) → GameScene → GameOverScene (R = again, M = menu). PencilCaseScene, BestiaryScene (A/D turn pages).
@@ -424,7 +424,7 @@ Monk:
 - 2nd Martial Arts Scroll (post-boss, 80): 30 dmg, more reach; same target again = +8%/hit up to +80%. Spin kick 55.
 - 1st Aura Scroll (L3, 40): punches + 5 mana per punch for an aura fist (18, pierces 3, short range).
 - 2nd Aura Scroll (post-boss, 85): punches 28 + 6 mana per punch for a homing aura sphere (24).
-- Monk Vest (L2, 35): def 5%, +20% atk speed (+35% Monk), 15% dodge, +25 mana, +30% regen.
+- Monk Robe (was Monk Vest; L2, 35): def 5%, +20% atk speed (+35% Monk), 15% dodge, +25 mana, +30% regen.
 - Amulet Robe (post-boss, 95): def 15%, dodge 20%, +40 mana, +60% regen, +20% atk speed (+35% Monk), Monk +20% dmg. Dash → 3 s Amulet Rush (+20% speed, +15% dodge, +20% atk speed). Enemies that hit you get stunned: 800 ms × 35 / their max HP (0.15–1 s). TODO sound: special hit sound.
 - Aura Push (skill, L2, 30): 25 mana, 6 s. Radius ~2 tiles: 8 dmg, stun 1 s, huge knockback (tanks don't move).
 - Kaan Sai (skill, italic, L3, 40): 30 mana, 6 s. Dashes into every stunned enemy nearby (max 6), 30 each; none stunned = kick nearest.

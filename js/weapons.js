@@ -250,7 +250,7 @@ const WEAPON_TYPES = {
     visual: { style: 'fist', color: 0xfffde7, outline: 0xe65100, swing: 0xffd740, aura: 0xff6d00 }
   },
   ironKnuckles: {
-    name: 'Iron Knuckles', short: 'KNUK', kind: 'melee', class: 'melee', sub: 'Monk', type: 'fist',
+    name: 'Iron Straps', short: 'STRP', kind: 'melee', class: 'melee', sub: 'Monk', type: 'fist',
     price: 85, postBoss: POST_BOSS_1, blueprint: 'ironKnuckles',
     desc: 'Slow, heavy punches (38, up to 2 enemies)\nthat stun for 0.3 s. Double-tap: spin kick.',
     damage: 38, range: 50, arcDeg: 90, cooldownMs: 480, maxTargets: 2, stunMs: 300,
