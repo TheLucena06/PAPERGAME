@@ -20,6 +20,12 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.9.3 – Armor Shine (new ★★★ Knight skill, owner's design) – js/armorshine.js
+- Your armor flashes: every enemy within 4.5 tiles (288 px) of you is BLINDED. A blinded enemy can't see you and
+  forgets where you were: it wanders around and doesn't attack until it can see again.
+- How long: 1.5 s + 0.1 s per 1% of your defense (0% = 1.5 s, 25% = 4 s, 40% = 5.5 s, the 60% cap = 7.5 s).
+- Bosses and mini-bosses aren't blinded. 35 mana, 10 s cooldown, 140 coins (PLACEHOLDERS, like the duration rule).
+- Blinded enemies: a white glare over the eyes + sparkles over the head (they flicker just before it wears off).
 ## v3.9.5 – two ★★★ Monk items (owner's designs) – js/monkscrolls.js
 - Scroll of Aura Dashing (skill, 140 PH): for 20 s, every dash costs 10 mana and blasts off: a burst of aura
   around you (120 px, 16 damage, PH) that knocks back every enemy near you. Not enough mana = a normal dash.
