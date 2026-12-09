@@ -181,6 +181,12 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## v3.9.5 tech: Monk scrolls (js/monkscrolls.js)
+- Aura Dashing: p.auraDash = { until, def }. MonkScrollMixin.updateMonkScrolls watches each player's dashMs going
+  above 0 (a new dash) and, while the buff lasts, spends dashMana and calls MonkScrolls.blast.
+- Paper sheets: a melee hit def with `paperSheets` (one line in WeaponSystem.meleeArc) → MonkScrolls.sheets; they
+  live in scene.paperSheets (max 24) and hit on landing. Held look: hud.js style 'scrollClub'.
+
 ## v3.8.2 tech: Demonic Gargoyle lock
 - graveyard.js awakenStatue: room.fightStarted stays false until the delayed spawn (checkRoomState needs it to clear
   a room). graveRoom turns a left-behind 'awake' room back into 'statue' + cleared.

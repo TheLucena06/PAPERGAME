@@ -488,6 +488,21 @@ class Hud {
         g.fillStyle(k === (w.page || 0) ? v.glow : 0x8d6e63, k === (w.page || 0) ? 1 : 0.6);
         g.fillCircle(x - (pages - 1) * 4 + k * 8, y + half + 9, 2.5);
       }
+    } else if (v.style === 'scrollClub') {
+      // a rolled-up paper scroll held like a club: cream tube, rolled ends, scribbles, a red ribbon
+      const bx = x + ax * (half - 2) + nx * 8, by = y + ay * (half - 2) + ny * 8, L = 28, r = 5;
+      const swingK = w.swingFxMs > 0 && w.def.swingFxMs ? w.swingFxMs / w.def.swingFxMs : 0;
+      const sa = Math.atan2(ay, ax) + (swingK ? (swingK - 0.5) * 1.6 : 0), cx = Math.cos(sa), cy = Math.sin(sa);
+      const P = (f, s2) => ({ x: bx + cx * f - cy * s2, y: by + cy * f + cx * s2 });
+      const tube = [P(0, -r), P(L, -r), P(L, r), P(0, r)];
+      g.fillStyle(v.color, 1); g.fillPoints(tube, true);
+      g.fillStyle(v.shade, 1); g.fillPoints([P(0, r - 2), P(L, r - 2), P(L, r), P(0, r)], true);
+      g.lineStyle(1.5, v.ink, 0.9); g.strokePoints(tube, true);
+      for (let k = 0; k < 3; k++) { const a1 = P(7 + k * 6, -2), a2 = P(10 + k * 6, 1); g.lineBetween(a1.x, a1.y, a2.x, a2.y); }   // angry scribbles
+      g.fillStyle(v.shade, 1); g.fillCircle(P(0, 0).x, P(0, 0).y, r); g.fillCircle(P(L, 0).x, P(L, 0).y, r);
+      g.lineStyle(1, v.ink, 1); g.strokeCircle(P(0, 0).x, P(0, 0).y, r); g.strokeCircle(P(L, 0).x, P(L, 0).y, r);
+      g.strokeCircle(P(L, 0).x, P(L, 0).y, r * 0.45);
+      g.lineStyle(3, v.ribbon, 1); { const q1 = P(L * 0.35, -r - 1), q2 = P(L * 0.35, r + 1); g.lineBetween(q1.x, q1.y, q2.x, q2.y); }
     } else if (v.style === 'flail') {
       // handle in the hand, ball swinging around on its chain
       const hx = x + ax * (half - 2), hy = y + ay * (half - 2);
