@@ -173,6 +173,7 @@ Object.assign(WEAPON_TYPES, {
   /* ---- Knight: projectile swords (late) ---- */
   starfurySaber: {
     name: 'Starfury Saber', short: 'STAR', kind: 'melee', class: 'melee', sub: 'Knight', type: 'sword', price: 90, postBoss: POST_BOSS_1,
+    debugOnly: true,   // owner: overlaps the Enchanted Sword + Paper Crane Blade; Test Dungeon only for now
     desc: 'Slashes (38). Every swing also throws a\nhoming star (20). Parry: attack while dashing.',
     damage: 38, range: 92, arcDeg: 130, cooldownMs: 420, knockback: 220, knockbackMs: 100, swingFxMs: 120,
     dashParry: true, parryDamageMul: 2, reflectDamageMul: 1.5, reflectSpeed: 640, bossMul: 1.4,
