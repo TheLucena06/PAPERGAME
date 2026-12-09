@@ -185,6 +185,7 @@ King. Until then the run ends after the level-1 boss.
 - **Add a melee armor that drastically reduces the dodge (dash) wait time** (owner asked to be reminded, Dec 2026).
 - **Later Berserker weapons should feel genuinely HEAVY and impactful**, like Dead Cells' Flint or heavy hammers
   (owner, Dec 2026): big wind-ups, huge hits, screen shake / hit-stop, real weight.
+  (v3.9: the ★★★★ Unnecessarily Large Sword / Crashdown got screen shake + floor cracks; still to do: hit-stop, heavier wind-ups.)
 - Castle enemies so far: Spear Guard, Captain of the Guard (mid-boss), Mechanical Bomber + Elite (stage TBD),
   Desert Guard (Test Dungeon only).
 
