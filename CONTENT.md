@@ -20,6 +20,10 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.9.2 – Lunge: more i-frames (owner)
+- Lunge (Knight skill): after the dash you stay unhittable for 0.6 s (was 0.15 s, like every dash skill; PLACEHOLDER
+  value). You're still unhittable during the dash itself. Kaan Sai and the other dash skills are unchanged.
+
 ## v3.8.2 – fix: you can't walk out on the Demonic Gargoyle
 - The Demonic Gargoyle's room counted as "cleared" during its 0.4 s wake-up (no enemy existed yet), so the doors
   opened again and you could leave; coming back, the boss was gone (and its loot with it). The doors now stay shut
