@@ -20,6 +20,10 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.9.4 – renames (owner)
+- Iron Knuckles → Iron Straps (Monk weapon, blueprint too; HUD label STRP). Monk Vest → Monk Robe (Monk starter
+  armor; HUD label ROBE). Same items, same numbers; saves keep them.
+
 ## v3.8.2 – fix: you can't walk out on the Demonic Gargoyle
 - The Demonic Gargoyle's room counted as "cleared" during its 0.4 s wake-up (no enemy existed yet), so the doors
   opened again and you could leave; coming back, the boss was gone (and its loot with it). The doors now stay shut

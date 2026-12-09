@@ -90,7 +90,7 @@ const ARMOR_TYPES = {
   },
   /* ---- Monk ---- */
   monkVest: {
-    name: 'Monk Vest', short: 'VEST', class: 'melee', sub: 'Monk', price: 35, minLevel: 2,
+    name: 'Monk Robe', short: 'ROBE', class: 'melee', sub: 'Monk', price: 35, minLevel: 2,
     desc: 'Low defense (5%). +20% attack speed\n(+35% with Monk weapons). 15% dodge.\n+25 max mana, +30% mana regen.',
     mods: { defense: 0.05, attackSpeedMul: 0.20, dodgeChance: 0.15, maxMana: 25, manaRegenMul: 0.30 },
     classMods: [{ sub: 'Monk', mods: { attackSpeedMul: 0.15 } }]
