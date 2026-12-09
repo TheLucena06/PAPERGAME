@@ -20,6 +20,12 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.9.1 – Starfury Saber + Onslaught are Test Dungeon only (owner)
+- Starfury Saber (Knight weapon, ★★): overlaps the Enchanted Sword and the Paper Crane Blade → debug only for now.
+- Onslaught (Knight skill): unusable as it is → debug only for now. Both stay in the Test Dungeon; no shop, chest or
+  merchant offers them. A save that already has them keeps them.
+- Balance table: debug-only items are shown dimmed and are not counted (tab counts, "shown" count, subclass coverage).
+
 ## v3.8.2 – fix: you can't walk out on the Demonic Gargoyle
 - The Demonic Gargoyle's room counted as "cleared" during its 0.4 s wake-up (no enemy existed yet), so the doors
   opened again and you could leave; coming back, the boss was gone (and its loot with it). The doors now stay shut
