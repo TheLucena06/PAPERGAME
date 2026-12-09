@@ -20,6 +20,13 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.9.3 – Armor Shine (new ★★★ Knight skill, owner's design) – js/armorshine.js
+- Your armor flashes: every enemy within 4.5 tiles (288 px) of you is BLINDED. A blinded enemy can't see you and
+  forgets where you were: it wanders around and doesn't attack until it can see again.
+- How long: 1.5 s + 0.1 s per 1% of your defense (0% = 1.5 s, 25% = 4 s, 40% = 5.5 s, the 60% cap = 7.5 s).
+- Bosses and mini-bosses aren't blinded. 35 mana, 10 s cooldown, 140 coins (PLACEHOLDERS, like the duration rule).
+- Blinded enemies: a white glare over the eyes + sparkles over the head (they flicker just before it wears off).
+
 ## v3.8.2 – fix: you can't walk out on the Demonic Gargoyle
 - The Demonic Gargoyle's room counted as "cleared" during its 0.4 s wake-up (no enemy existed yet), so the doors
   opened again and you could leave; coming back, the boss was gone (and its loot with it). The doors now stay shut
