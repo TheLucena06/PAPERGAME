@@ -24,6 +24,7 @@ const SKILL_TYPES = {
   },
   onslaught: {
     name: 'Onslaught', short: 'ONSL', kind: 'flurry', class: 'melee', sub: 'Knight', price: 40, minLevel: 2,
+    debugOnly: true,   // owner: unusable as it is; Test Dungeon only for now
     desc: 'Plant your feet: 5 rapid slashes in front\n(0.6x your sword hit each), the last one with\nbig knockback. Take 30% less damage meanwhile.',
     manaCost: 20, cooldownMs: 5000,
     hits: 5, intervalMs: 160, swordMul: 0.6, fallbackDamage: 6,

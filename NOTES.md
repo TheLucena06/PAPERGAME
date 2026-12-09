@@ -181,6 +181,9 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## v3.9.1 tech: debug-only items
+- `debugOnly: true` keeps an item out of every shop / loot roll (ShopLogic.unlocked), but the Test Dungeon has it.
+  The balance page (tools/balance/index.html) leaves rows flagged "debug only" out of all its counts.
 ## v3.9 tech: ★★★★ Berserker gear (js/berserker4.js)
 - Boulder Armor: armor field `slowBonus`; Stats.build is wrapped and adds the bonus to damageMul from the held
   weapon's attack time (Berserker4.attackMs: cooldownMs, else fullChargeMs / chargeMs / loadMs; a thrown Boulder

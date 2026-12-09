@@ -53,6 +53,7 @@ td.num { text-align: right; font-family: var(--f-mono); white-space: nowrap; }
 td.desc { color: var(--ink-2); font-size: 0.85rem; min-width: 260px; max-width: 460px; }
 td.notes { font-size: 0.82rem; min-width: 180px; }
 tr.changed td:first-child { box-shadow: inset 4px 0 0 var(--new); }
+tr.dbg td { opacity: 0.55; }
 tr.changed { background: color-mix(in srgb, var(--hi) 55%, transparent); }
 .name { font-weight: 600; }
 .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
@@ -151,10 +152,14 @@ function changedMap() {
   return m;
 }
 
+// debug-only items (Test Dungeon only) are shown, dimmed, but never counted
+const isDbg = (r) => !!(r.flags && r.flags.includes('debug only'));
+const counted = (rows) => rows.filter((r) => !isDbg(r)).length;
+
 function renderTabs() {
   const nav = document.getElementById('tabs');
   nav.innerHTML = TABS.map((t) => {
-    const cnt = t.id === 'changes' ? (DATA.changes || []).length : (t.id === 'rules' || t.id === 'subclass') ? '' : (DATA.tabs[t.id] || []).length;
+    const cnt = t.id === 'changes' ? (DATA.changes || []).length : (t.id === 'rules' || t.id === 'subclass') ? '' : counted(DATA.tabs[t.id] || []);
     return '<button role="tab" id="tab-' + t.id + '" aria-selected="' + (state.tab === t.id) + '" data-tab="' + t.id + '">' + t.label + (cnt !== '' ? '<span class="n">' + cnt + '</span>' : '') + '</button>';
   }).join('');
   nav.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
@@ -172,7 +177,7 @@ function render() {
   if (t.id === 'subclass') return renderSubclass(el);
   const chg = changedMap();
   let rows = (DATA.tabs[t.id] || []).map((r) => Object.assign({}, r, { _chg: chg[t.id + ':' + r.id] }));
-  const all = rows.length;
+  const all = counted(rows);
   // filters
   let tools = '<div class="tools"><input type="search" id="q" placeholder="Search names and descriptions" value="' + esc(state.q) + '" aria-label="Search">';
   if (t.filters) {
@@ -193,9 +198,10 @@ function render() {
     rows.sort((a, b) => { const x = a[k], y = b[k]; if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
       return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y))) * state.dir; });
   }
-  tools += '<span class="count">' + rows.length + (rows.length !== all ? ' of ' + all : '') + ' shown · highlighted = changed since ' + esc(DATA.previous || 'the last build') + '</span></div>';
+  const shown = counted(rows), dbg = rows.length - shown;
+  tools += '<span class="count">' + shown + (shown !== all ? ' of ' + all : '') + ' shown' + (dbg ? ' (+' + dbg + ' debug only, not counted)' : '') + ' · highlighted = changed since ' + esc(DATA.previous || 'the last build') + '</span></div>';
   const head = '<tr>' + t.cols.map((c) => '<th>' + (c[1] ? '<button data-sort-key="' + c[1] + '" data-sort="' + (state.sort === c[1] ? (state.dir > 0 ? '▲' : '▼') : '') + '">' + c[0] + '</button>' : '<span style="display:block;padding:8px 10px">' + c[0] + '</span>') + '</th>').join('') + '</tr>';
-  const body = rows.map((r) => '<tr' + (r._chg ? ' class="changed"' : '') + '>' + t.cols.map((c) => '<td' + (c[3] ? ' class="' + c[3] + '"' : '') + '>' + c[2](r) + '</td>').join('') + '</tr>').join('');
+  const body = rows.map((r) => '<tr' + (r._chg || isDbg(r) ? ' class="' + (r._chg ? 'changed' : '') + (isDbg(r) ? ' dbg' : '') + '"' : '') + '>' + t.cols.map((c) => '<td' + (c[3] ? ' class="' + c[3] + '"' : '') + '>' + c[2](r) + '</td>').join('') + '</tr>').join('');
   el.innerHTML = tools + '<div class="wrap"><table><thead>' + head + '</thead><tbody>' + (body || '<tr><td colspan="' + t.cols.length + '" class="empty">Nothing matches.</td></tr>') + '</tbody></table></div>';
   const q = document.getElementById('q');
   q.addEventListener('input', () => { state.q = q.value; const pos = q.selectionStart; render(); const q2 = document.getElementById('q'); q2.focus(); q2.setSelectionRange(pos, pos); });
@@ -212,7 +218,7 @@ function renderSubclass(el) {
   const T = DATA.tabs, cats = [['weapons', 'Weapons'], ['armor', 'Armour'], ['skills', 'Skills']];
   const subs = {};
   const add = (r, cat) => {
-    if (!r.sub || r.sub === 'Any') return;
+    if (!r.sub || r.sub === 'Any' || isDbg(r)) return;   // debug-only items don't fill a subclass
     const k = r.sub, s = (subs[k] = subs[k] || { sub: k, cls: r.class || 'any', rows: [] });
     if (r.tier === 'boss') s.cls = 'boss';               // a boss's loot set (Bookworm, Warden...) isn't a class to fill
     s.rows.push(Object.assign({ _cat: cat }, r));
