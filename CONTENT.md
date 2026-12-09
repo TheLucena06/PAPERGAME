@@ -20,6 +20,9 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.9.2 – Lunge: more i-frames (owner)
+- Lunge (Knight skill): after the dash you stay unhittable for 0.6 s (was 0.15 s, like every dash skill; PLACEHOLDER
+  value). You're still unhittable during the dash itself. Kaan Sai and the other dash skills are unchanged.
 ## v3.9.1 – Starfury Saber + Onslaught are Test Dungeon only (owner)
 - Starfury Saber (Knight weapon, ★★): overlaps the Enchanted Sword and the Paper Crane Blade → debug only for now.
 - Onslaught (Knight skill): unusable as it is → debug only for now. Both stay in the Test Dungeon; no shop, chest or

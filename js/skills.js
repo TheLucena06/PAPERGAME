@@ -17,8 +17,9 @@ const SKILL_TYPES = {
   },
   lunge: {
     name: 'Lunge', short: 'LUNG', kind: 'homingDash', class: 'melee', sub: 'Knight', price: 40, minLevel: 3,
-    desc: 'Home through 2 + (your Knight items)\nenemies, piercing them. 2.5x your weapon\nhit with a Knight weapon, else 15.',
+    desc: 'Home through 2 + (your Knight items)\nenemies, piercing them. 2.5x your weapon\nhit with a Knight weapon, else 15.\nCan\'t be hit, and for 0.6 s after.',
     manaCost: 25, cooldownMs: 5000,
+    afterInvulnMs: 600,   // i-frames after the dash (owner: more i-frames; other dash skills: 150). PLACEHOLDER value
     baseTargets: 2, maxTargets: 6, range: 380, speed: 950,
     knightMul: 2.5, fallbackDamage: 15, knockback: 200, knockbackMs: 100
   },
@@ -199,7 +200,7 @@ const SKILL_BEHAVIORS = {
     }
     SkillSystem.startDash(p, { mode: 'targets', targets: targets, index: 0, speed: d.speed,
       damage: Math.round(dmg * p.stats.damageMul), knockback: d.knockback, knockbackMs: d.knockbackMs,
-      msLeft: 400, totalMs: 2500, hit: [] });
+      msLeft: 400, totalMs: 2500, hit: [], afterInvulnMs: d.afterInvulnMs });
     return true;
   },
 
@@ -454,8 +455,9 @@ const SkillSystem = {
   },
 
   endDash(p) {
+    const after = (p.skillDash && p.skillDash.afterInvulnMs) || 150;
     p.skillDash = null;
     p.sprite.setVelocity(0, 0);
-    p.invulnMs = Math.max(p.invulnMs, 150);
+    p.invulnMs = Math.max(p.invulnMs, after);
   }
 };

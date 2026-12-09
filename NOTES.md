@@ -181,6 +181,8 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## v3.9.2 tech: after-dash i-frames
+- A skill dash can carry `afterInvulnMs` (SkillSystem.endDash; default 150). Lunge passes its def's afterInvulnMs (600).
 ## v3.9.1 tech: debug-only items
 - `debugOnly: true` keeps an item out of every shop / loot roll (ShopLogic.unlocked), but the Test Dungeon has it.
   The balance page (tools/balance/index.html) leaves rows flagged "debug only" out of all its counts.
