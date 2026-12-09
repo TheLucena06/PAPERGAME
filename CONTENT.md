@@ -27,6 +27,32 @@
 - Scroll of Failed Anger Management (weapon, BLUEPRINT, 140 PH): a paper scroll used as a club. Swings 26, up to 3
   enemies, 400 ms (PH). Every hit sends 2 paper sheets flying off the enemy: they flutter down 45-95 px away and hit
   whatever they land on (12 each, 30 px, PH). Its blueprint drops from champions, mimics and bosses.
+## v3.9.4 – renames (owner)
+- Iron Knuckles → Iron Straps (Monk weapon, blueprint too; HUD label STRP). Monk Vest → Monk Robe (Monk starter
+  armor; HUD label ROBE). Same items, same numbers; saves keep them.
+## v3.9.2 – Lunge: more i-frames (owner)
+- Lunge (Knight skill): after the dash you stay unhittable for 0.6 s (was 0.15 s, like every dash skill; PLACEHOLDER
+  value). You're still unhittable during the dash itself. Kaan Sai and the other dash skills are unchanged.
+## v3.9.1 – Starfury Saber + Onslaught are Test Dungeon only (owner)
+- Starfury Saber (Knight weapon, ★★): overlaps the Enchanted Sword and the Paper Crane Blade → debug only for now.
+- Onslaught (Knight skill): unusable as it is → debug only for now. Both stay in the Test Dungeon; no shop, chest or
+  merchant offers them. A save that already has them keeps them.
+- Balance table: debug-only items are shown dimmed and are not counted (tab counts, "shown" count, subclass coverage).
+## v3.9 – ★★★★ Berserker gear (owner's designs) – js/berserker4.js
+- All four are ★★★★ (in shops after the 3rd boss, so from the Castle on). Prices and every number the design didn't
+  give are PLACEHOLDERS until the owner sets them (marked "PH").
+- Boulder Armor (200 PH): +30 max HP, defense 25%, -25% speed. The slower your held weapon attacks, the more damage
+  you deal: up to +30%, on an exponential curve (from 200 ms per attack = +0% to 1250 ms = +30%, curve PH):
+  Sword +1.9%, Battle Axe +5.8%, Unnecessarily Large Sword +10.6%, Earthbreaker +13.1%, Boulder +30%.
+  It follows the weapon in your hands (swapping changes it; a rolled-away Boulder's fast punches get almost nothing).
+- Incandescent Boulder (210 PH): a red-hot Boulder. Smashes 125 (PH, Boulder 95), rolling hits 95 (PH, 70), punches
+  18 (PH, 14). Rolling hits set enemies on fire (3 s, PH) and the rolling rock leaves a trail of fire: a patch every
+  24 px, each burns for 1.5 s and sets enemies standing in it on fire.
+- Unnecessarily Large Sword (210 PH): very long (reach 124). Combo: a wide slash (80, 170°), then a narrow downward
+  slash (175, 50°, reach 149) that cracks the floor, and again. 820 ms per swing, -15% speed while held (all PH).
+- Crashdown (skill, 200 PH): leap toward your aim (200 px, 0.56 s in the air, you can't be hit while in the air)
+  and crash down: an earthquake in a 210 px radius, 150% of your melee weapon's damage (other weapons: 24), stun 0.8 s,
+  big knockback. 40 mana, 9 s cooldown (all PH). The landing spot is marked while you're in the air.
 
 ## v3.8.2 – fix: you can't walk out on the Demonic Gargoyle
 - The Demonic Gargoyle's room counted as "cleared" during its 0.4 s wake-up (no enemy existed yet), so the doors

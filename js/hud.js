@@ -431,6 +431,23 @@ class Hud {
       if (w.def.heavyEvery && w.combo === w.def.heavyEvery - 1) {     // next swing is heavy
         g.lineStyle(2, v.heavySwing, 0.6 + 0.4 * Math.sin(now / 60)); g.strokeCircle(tx, ty, 5);
       }
+    } else if (v.style === 'greatsword') {
+      // a huge two-handed sword: long grip, wide guard, a broad blade with a dark fuller and a pale edge
+      if (swinging) return;                   // the swing effect replaces the blade
+      const bx = x + ax * (half - 4) + nx * 9, by = y + ay * (half - 4) + ny * 9;
+      const L = v.length, hw = v.width / 2;
+      const P = (f, s2) => ({ x: bx + ax * f + nx * s2, y: by + ay * f + ny * s2 });
+      g.lineStyle(5, v.grip, 1); g.lineBetween(bx - ax * 12, by - ay * 12, bx, by);
+      g.fillStyle(v.pommel, 1); g.fillCircle(bx - ax * 13, by - ay * 13, 3.5);
+      const blade = [P(2, -hw), P(L - 9, -hw), P(L, 0), P(L - 9, hw), P(2, hw)];
+      g.fillStyle(v.color, 1); g.fillPoints(blade, true);
+      g.fillStyle(v.edge, 0.9); g.fillPoints([P(2, hw - 3), P(L - 9, hw - 3), P(L, 0), P(L - 9, hw), P(2, hw)], true);
+      g.lineStyle(2, v.fuller, 0.9); g.lineBetween(P(6, -1).x, P(6, -1).y, P(L - 14, -1).x, P(L - 14, -1).y);
+      g.lineStyle(1.5, 0x263238, 0.9); g.strokePoints(blade, true);
+      g.lineStyle(5, v.guard, 1); g.lineBetween(P(0, -hw - 5).x, P(0, -hw - 5).y, P(0, hw + 5).x, P(0, hw + 5).y);
+      if (w.def.heavyEvery && w.combo === w.def.heavyEvery - 1) {     // next swing is the downward slash
+        const tp = P(L, 0); g.lineStyle(2, v.heavySwing, 0.6 + 0.4 * Math.sin(now / 60)); g.strokeCircle(tp.x, tp.y, 6);
+      }
     } else if (v.style === 'fist') {
       const fxTotal = (w.thrown && w.def.punch) ? w.def.punch.swingFxMs : (w.def.swingFxMs || 90);
       const reach = swinging && w.swingKind !== 'spin' ? Math.min(1, w.swingFxMs / fxTotal) : 0;
@@ -569,9 +586,11 @@ class Hud {
       // a big rock held out front; it swings forward on a smash
       const t = swinging ? Math.sin(Math.min(1, w.swingFxMs / (w.def.swingFxMs || 200)) * Math.PI) : 0;
       const rx = x + ax * (half + 9 + t * 16), ry = y + ay * (half + 9 + t * 16), r = 11;
+      if (v.glow) { g.fillStyle(v.glow, 0.25 + 0.12 * Math.sin(now / 90)); g.fillCircle(rx, ry, r + 5); }   // red-hot
       g.fillStyle(v.color, 1); g.fillCircle(rx, ry, r);
       g.fillStyle(v.light, 0.6); g.fillCircle(rx - 4, ry - 4, 4);
       g.lineStyle(2, v.dark, 1); g.strokeCircle(rx, ry, r);
+      if (v.glow) g.lineStyle(2, v.light, 0.95);
       g.lineBetween(rx - nx * 3, ry - ny * 3, rx + ax * 6, ry + ay * 6);
     } else if (v.style === 'lump') {
       // a lump of coal in your hand (glowing when hot)
@@ -632,7 +651,7 @@ class Hud {
     g.fillPath();
     g.lineStyle(kind === 'heavy' ? 5 : 3, line, 0.7 * k);
     g.beginPath(); g.arc(x, y, r, w.swingAngle - ha, w.swingAngle + ha); g.strokePath();
-    if (v.style === 'blade' && kind !== 'spin') {
+    if ((v.style === 'blade' || v.style === 'greatsword') && kind !== 'spin') {
       const ea = w.swingAngle + ha * (1 - 2 * k);   // the blade sweeping through the arc
       g.lineStyle(v.width || 4, v.color, 0.9);
       g.lineBetween(x + Math.cos(ea) * 14, y + Math.sin(ea) * 14, x + Math.cos(ea) * r, y + Math.sin(ea) * r);

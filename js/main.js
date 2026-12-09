@@ -523,6 +523,7 @@ class GameScene extends Phaser.Scene {
     this.setupGuards();                          // Castle guards: spear, desert, captain (castleguard.js)
     this.setupCatacomb();                        // Bone Throwers, Rat, Wind Monk, catacomb rooms (catacombs.js)                          // Buckler guard, Brigade restrain, gargoyle tells (knightgear.js)                            // Castle path: market town carts, prison guards (castletown.js)
     this.setupCastle();                          // The Castle's looks (highpeak.js)
+    this.setupBerserker4();                      // ★★★★ Berserker gear: fire trail, quakes (berserker4.js)
     this.setupHunter();                          // traps, hawks, marks (hunter.js)                         // potions on the floor (pickups.js)                            // darkness, torches, burning floors, the Dead Titan (lighting.js, necrotery.js, titan.js)
     this.setupCrumble();                         // crumbling floors, holes, the rope climb (crumble.js)
     this.setupMonkScrolls();                     // Aura Dashing blasts, paper sheets (monkscrolls.js)
@@ -1018,6 +1019,7 @@ class GameScene extends Phaser.Scene {
     this.graveRoom(room);
     this.townRoom(room);
     this.castleRoom(room);
+    this.berserker4Room(room);
     this.catacombRoom(room);
     this.crumbleRoom(room);
     this.hunterRoom();
@@ -1331,6 +1333,7 @@ class GameScene extends Phaser.Scene {
     this.updateCatacomb(dt);
     this.updateCrumble(dt);
     this.updateCastle(dt);
+    this.updateBerserker4(dt);
     this.lighting.update(dt);
     this.hud.drawBoss(dt);
     this.hud.updatePanel(this.players, this.team, this.level, this.elapsedMs);
@@ -1715,6 +1718,7 @@ class GameScene extends Phaser.Scene {
 }
 
 Object.assign(GameScene.prototype, CastleMixin);   // highpeak.js
+Object.assign(GameScene.prototype, Berserker4Mixin);   // berserker4.js
 Object.assign(GameScene.prototype, ChefMixin);   // chef.js
 Object.assign(GameScene.prototype, ChessMixin);   // chess.js
 
