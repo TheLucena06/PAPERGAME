@@ -26,6 +26,16 @@
 - How long: 1.5 s + 0.1 s per 1% of your defense (0% = 1.5 s, 25% = 4 s, 40% = 5.5 s, the 60% cap = 7.5 s).
 - Bosses and mini-bosses aren't blinded. 35 mana, 10 s cooldown, 140 coins (PLACEHOLDERS, like the duration rule).
 - Blinded enemies: a white glare over the eyes + sparkles over the head (they flicker just before it wears off).
+## v3.9.5 – two ★★★ Monk items (owner's designs) – js/monkscrolls.js
+- Scroll of Aura Dashing (skill, 140 PH): for 20 s, every dash costs 10 mana and blasts off: a burst of aura
+  around you (120 px, 16 damage, PH) that knocks back every enemy near you. Not enough mana = a normal dash.
+  30 mana, 30 s cooldown from the cast (PH). An aura circles you while it lasts (flickers in the last 2 s).
+- Scroll of Failed Anger Management (weapon, BLUEPRINT, 140 PH): a paper scroll used as a club. Swings 26, up to 3
+  enemies, 400 ms (PH). Every hit sends 2 paper sheets flying off the enemy: they flutter down 45-95 px away and hit
+  whatever they land on (12 each, 30 px, PH). Its blueprint drops from champions, mimics and bosses.
+## v3.9.4 – renames (owner)
+- Iron Knuckles → Iron Straps (Monk weapon, blueprint too; HUD label STRP). Monk Vest → Monk Robe (Monk starter
+  armor; HUD label ROBE). Same items, same numbers; saves keep them.
 ## v3.9.2 – Lunge: more i-frames (owner)
 - Lunge (Knight skill): after the dash you stay unhittable for 0.6 s (was 0.15 s, like every dash skill; PLACEHOLDER
   value). You're still unhittable during the dash itself. Kaan Sai and the other dash skills are unchanged.

@@ -250,7 +250,7 @@ const WEAPON_TYPES = {
     visual: { style: 'fist', color: 0xfffde7, outline: 0xe65100, swing: 0xffd740, aura: 0xff6d00 }
   },
   ironKnuckles: {
-    name: 'Iron Knuckles', short: 'KNUK', kind: 'melee', class: 'melee', sub: 'Monk', type: 'fist',
+    name: 'Iron Straps', short: 'STRP', kind: 'melee', class: 'melee', sub: 'Monk', type: 'fist',
     price: 85, postBoss: POST_BOSS_1, blueprint: 'ironKnuckles',
     desc: 'Slow, heavy punches (38, up to 2 enemies)\nthat stun for 0.3 s. Double-tap: spin kick.',
     damage: 38, range: 50, arcDeg: 90, cooldownMs: 480, maxTargets: 2, stunMs: 300,
@@ -805,6 +805,7 @@ const WeaponSystem = {
       if (h.slowHit && e.active) ctx.enemies.slow(e, h.slowHit.ms, h.slowHit.pct);   // Boulder: every hit slows
       if (h.hex && e.active) GearFx.hex(ctx.enemies, e, h.hex, p);                  // Gargoyle Claw: every hit hexes
       if (h.wallStun && e.active && ctx.enemies.wallStun) ctx.enemies.wallStun(e, (h.knockbackMs || 140) + 60, h.wallStun);   // knocked into a wall = stunned
+      if (h.paperSheets && typeof MonkScrolls !== 'undefined') MonkScrolls.sheets(ctx, e, p, h.paperSheets);         // Scroll of Failed Anger Management
       // Hunter Knife: chance to Injure (bleed + slow)
       if (h.injure && e.active && !e.isBossPart && Math.random() < h.injure.chance) {
         const inj = h.injure;
