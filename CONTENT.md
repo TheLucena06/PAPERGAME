@@ -20,6 +20,13 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.9.5 – two ★★★ Monk items (owner's designs) – js/monkscrolls.js
+- Scroll of Aura Dashing (skill, 140 PH): for 20 s, every dash costs 10 mana and blasts off: a burst of aura
+  around you (120 px, 16 damage, PH) that knocks back every enemy near you. Not enough mana = a normal dash.
+  30 mana, 30 s cooldown from the cast (PH). An aura circles you while it lasts (flickers in the last 2 s).
+- Scroll of Failed Anger Management (weapon, BLUEPRINT, 140 PH): a paper scroll used as a club. Swings 26, up to 3
+  enemies, 400 ms (PH). Every hit sends 2 paper sheets flying off the enemy: they flutter down 45-95 px away and hit
+  whatever they land on (12 each, 30 px, PH). Its blueprint drops from champions, mimics and bosses.
 ## v3.9.4 – renames (owner)
 - Iron Knuckles → Iron Straps (Monk weapon, blueprint too; HUD label STRP). Monk Vest → Monk Robe (Monk starter
   armor; HUD label ROBE). Same items, same numbers; saves keep them.
