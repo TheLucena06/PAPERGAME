@@ -20,6 +20,13 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.10.1 – 4th Martial Arts Scroll (new Monk weapon, owner's design) – js/martial4.js
+- Hold attack: a barrage of very quick close-range punches (12 each, one every 80 ms = 150 per second before attack
+  speed, up to 3 enemies, reach 54). A ring around you fills while you keep it up.
+- Kept it up for 2.5 s (the ring glows)? Let go: a kick in front of you (120, up to 6 enemies, huge knockback,
+  stun 1.6 s). Let go earlier: nothing.
+- ★★★★, 200 coins; all numbers but the 2.5 s are PLACEHOLDERS.
+
 ## v3.9.3 – Armor Shine (new ★★★ Knight skill, owner's design) – js/armorshine.js
 - Your armor flashes: every enemy within 4.5 tiles (288 px) of you is BLINDED. A blinded enemy can't see you and
   forgets where you were: it wanders around and doesn't attack until it can see again.

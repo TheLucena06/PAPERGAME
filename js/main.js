@@ -523,6 +523,7 @@ class GameScene extends Phaser.Scene {
     this.setupKnight();
     this.setupGuards();                          // Castle guards: spear, desert, captain (castleguard.js)
     this.setupCatacomb();                        // Bone Throwers, Rat, Wind Monk, catacomb rooms (catacombs.js)                          // Buckler guard, Brigade restrain, gargoyle tells (knightgear.js)                            // Castle path: market town carts, prison guards (castletown.js)
+    this.setupMartial4();                        // 4th Martial Arts Scroll: charge ring, punch flashes (martial4.js)
     this.setupCastle();                          // The Castle's looks (highpeak.js)
     this.setupBerserker4();                      // ★★★★ Berserker gear: fire trail, quakes (berserker4.js)
     this.setupHunter();                          // traps, hawks, marks (hunter.js)                         // potions on the floor (pickups.js)                            // darkness, torches, burning floors, the Dead Titan (lighting.js, necrotery.js, titan.js)
@@ -1017,6 +1018,7 @@ class GameScene extends Phaser.Scene {
     this.necroRoom(room);
     this.monkScrollsRoom(room);
     this.chessRoom(room);
+    this.martial4Room(room);
     this.graveRoom(room);
     this.townRoom(room);
     this.castleRoom(room);
@@ -1334,6 +1336,7 @@ class GameScene extends Phaser.Scene {
     this.updateGuards(dt);
     this.updateCatacomb(dt);
     this.updateCrumble(dt);
+    this.updateMartial4(dt);
     this.updateCastle(dt);
     this.updateBerserker4(dt);
     this.lighting.update(dt);
@@ -1723,6 +1726,7 @@ Object.assign(GameScene.prototype, CastleMixin);   // highpeak.js
 Object.assign(GameScene.prototype, Berserker4Mixin);   // berserker4.js
 Object.assign(GameScene.prototype, ChefMixin);   // chef.js
 Object.assign(GameScene.prototype, ChessMixin);   // chess.js
+Object.assign(GameScene.prototype, Martial4Mixin);   // martial4.js
 
 /* ---------- Game Over ---------- */
 // merchant / treasure / shrine / themed rooms / arena / enemy bosses (specials.js)
