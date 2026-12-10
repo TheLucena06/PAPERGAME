@@ -184,6 +184,24 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 ## v3.10.4 tech: hover allies
 - ALLY_TYPES[x].hover (Aura Dragon): with no target the goal is a point behind the owner (opposite their aim) with a
   slow bob, and speed scales down near the goal (min ×0.08 idle, ×0.45 near a target). allies.js.
+## v3.10.3 tech: Monk interrupt
+- WeaponSystem.meleeArc → MonkScrolls.interrupt for weapons with type 'fist': enemy state matching
+  MonkScrolls.CHARGE_UP (windup / cast / summon / charge / *Wind / *Tell) → enemies.stun(e, 200) (drops the attack) +
+  attackCdMs ≥ 700. Bosses, boss parts and mini-bosses are skipped.
+## v3.10.2 tech: 4th Aura Scroll (js/aurasphere.js, id auraScroll4)
+- Weapon kind 'auraSphere': w.sphere = { x, y, holdMs, tickMs, owner } while attack is held (also in
+  scene.auraSpheres for drawing); AuraSphere.target = mouse world point (controller.pointer.positionToCamera) for
+  mouse players, else player + aim × padDist. Release or out of mana (sphere.manaPerSec) → AuraSphere.pop.
+## v3.10.1 tech: barrage (js/martial4.js)
+- A melee def with `barrage` takes Martial4.update instead of WEAPON_BEHAVIORS.melee (wrapped): w.holdMs counts the
+  hold; each punch is a WeaponSystem.meleeArc with the def; on release after barrage.finisherMs, meleeArc with the
+  finisher (stunMs goes through ctx.stunEnemy). Visuals: Martial4Mixin.
+## v3.10 tech: knots (js/roperobe.js)
+- Knot.add(scene, e, knotDef): e.knots, e.knotUntil, e.knotCdMul (EnemyManager.update: attackCdMs ticks × it),
+  e.knotSpdMul (e.spd × it); damage = e.dmgMul scaled in place (undone by Knot.clear). RopeMixin.updateRope clears
+  expired knots and draws them.
+- onPlayerHit: knotDodgeCheck runs first (the extra dodge vs a knotted attacker: Player.takeHit is wrapped to save
+  hp/burn before the hit, so a "dodge" gives them back), then knotHitCheck adds a knot. The stun = stats.stunOnHit.
 
 ## v3.9.3 tech: blind (js/armorshine.js)
 - `e.blindUntil` (scene time): EnemyManager.findNearestAlive is wrapped to return null for a blinded enemy, so it
