@@ -20,6 +20,13 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.10.4 – Aura Dragon + Aura Dashing: spectral light blue, calmer dragon (owner)
+- Aura Dragon: now a pale light-blue spectral dragon (was fiery orange), and WAY slower: 280 speed (was 540), turns
+  about half as fast. When there's nothing to hunt it hovers behind your shoulder, drifting gently up and down and
+  looking where you look (it used to circle you at full speed). It also eases off near enemies instead of looping
+  around them. Same bites (30 + the small burn), same duration. Mega-spell flash: light blue.
+- Scroll of Aura Dashing: its aura, flames and dash blasts are spectral light blue too. The Aura Scrolls keep their
+  yellow / orange.
 ## v3.10.3 – Monk close-range pass (owner)
 - Monk punches CANCEL charge-ups: hitting a regular enemy with a Monk fist weapon while it winds up / telegraphs / casts
   an attack stuns it 0.2 s (the attack is lost) and it can't attack again for 0.7 s ("Interrupted"). Not bosses or
