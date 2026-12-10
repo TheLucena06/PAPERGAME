@@ -185,6 +185,12 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - A melee def with `barrage` takes Martial4.update instead of WEAPON_BEHAVIORS.melee (wrapped): w.holdMs counts the
   hold; each punch is a WeaponSystem.meleeArc with the def; on release after barrage.finisherMs, meleeArc with the
   finisher (stunMs goes through ctx.stunEnemy). Visuals: Martial4Mixin.
+## v3.10 tech: knots (js/roperobe.js)
+- Knot.add(scene, e, knotDef): e.knots, e.knotUntil, e.knotCdMul (EnemyManager.update: attackCdMs ticks × it),
+  e.knotSpdMul (e.spd × it); damage = e.dmgMul scaled in place (undone by Knot.clear). RopeMixin.updateRope clears
+  expired knots and draws them.
+- onPlayerHit: knotDodgeCheck runs first (the extra dodge vs a knotted attacker: Player.takeHit is wrapped to save
+  hp/burn before the hit, so a "dodge" gives them back), then knotHitCheck adds a knot. The stun = stats.stunOnHit.
 
 ## v3.9.3 tech: blind (js/armorshine.js)
 - `e.blindUntil` (scene time): EnemyManager.findNearestAlive is wrapped to return null for a blinded enemy, so it

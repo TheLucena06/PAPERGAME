@@ -511,6 +511,7 @@ class GameScene extends Phaser.Scene {
     this.necroInit();
     this.setupPickups();
     this.setupChess();                           // the Chess Board fight (chess.js)
+    this.setupRope();                            // Rope Robe knots (roperobe.js)
     this.setupBoulder();                         // the rolling Boulder (boulder.js)
     this.setupBerserker();                       // Earthsplitter rock lines (berserker.js)
     this.setupCupid();                           // Lovestruck, Cupid's Flight trails (cupid.js)
@@ -1334,6 +1335,7 @@ class GameScene extends Phaser.Scene {
     this.updateShine(dt);
     this.updateKnight(dt);
     this.updateGuards(dt);
+    this.updateRope(dt);
     this.updateCatacomb(dt);
     this.updateCrumble(dt);
     this.updateMartial4(dt);
@@ -1481,6 +1483,8 @@ class GameScene extends Phaser.Scene {
   onPlayerHit(p, res, attacker) {
     this.knightHitCheck(p, res, attacker);            // Buckler: dash into an attack = reflect (res is 'none' then)
     if (res === 'none' || res === 'parry') return;
+    res = this.knotDodgeCheck(p, res, attacker);      // Rope Robe: knotted enemies miss you more often
+    this.knotHitCheck(p, res, attacker);              // Rope Robe: whoever hits you gets a knot
     this.ribTrapCheck(p, res, attacker);              // Titan Ribcage armor
     this.thornsCheck(p, res, attacker);               // Thorn Armor
     this.hexCheck(p, res, attacker);                  // gargoyles hex you
@@ -1827,5 +1831,6 @@ Object.assign(GameScene.prototype, CrumbleMixin);   // crumble.js
 Object.assign(GameScene.prototype, MonkScrollMixin);   // monkscrolls.js
 
 Object.assign(GameScene.prototype, GuardMixin);   // castleguard.js
+Object.assign(GameScene.prototype, RopeMixin);   // roperobe.js
 Object.assign(GameScene.prototype, IrradMixin);   // irradiated.js
 Object.assign(GameScene.prototype, ShineMixin);   // armorshine.js
