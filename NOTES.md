@@ -181,6 +181,11 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## v3.10.6 tech: Deflecting Scroll
+- p.deflect = { until, stored[], ready }. main.js onEnemyBulletHitsPlayer → this.deflectAbsorb(player, bullet) before
+  takeHit. DeflectMixin.updateDeflect: after `until` → ready; the next attack press (rising edge) → deflectRelease
+  (player bullets with texture 'reflect', marked reflected).
+
 ## v3.9.3 tech: blind (js/armorshine.js)
 - `e.blindUntil` (scene time): EnemyManager.findNearestAlive is wrapped to return null for a blinded enemy, so it
   takes the "nobody to chase" path (ENEMY_AI.idle). The skill also sets e.seen = false so it doesn't walk to your

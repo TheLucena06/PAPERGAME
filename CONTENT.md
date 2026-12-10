@@ -20,6 +20,12 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.10.6 – Deflecting Scroll (new ★★ Monk skill, owner's design) – js/deflect.js
+- For 5 s you CATCH every enemy shot that reaches you: no damage (burning shots don't burn either). A paper seal spins
+  around you; the caught shots circle you. When the 5 s are up, your next attack throws them all back into the
+  enemies (shared out among the nearest, x1.5 damage each, PLACEHOLDER). Caught nothing = nothing happens.
+- 50 mana, 18 s cooldown (owner). Up to 30 shots, 80 coins (PLACEHOLDERS).
+
 ## v3.9.3 – Armor Shine (new ★★★ Knight skill, owner's design) – js/armorshine.js
 - Your armor flashes: every enemy within 4.5 tiles (288 px) of you is BLINDED. A blinded enemy can't see you and
   forgets where you were: it wanders around and doesn't attack until it can see again.
