@@ -20,6 +20,13 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.10.2 – Aura Sphere Scroll (new Monk weapon, owner's design) – js/aurasphere.js
+- Hold attack: an aura sphere floats where you aim (the mouse cursor; gamepad / phone: 170 px along your aim) and
+  hits every enemy it touches (8 every 0.2 s). Let go: it POPS, an area hit that grows the longer you held: from
+  20 damage / 60 px to 130 / 140 px at 3 s (a ring on the sphere fills up; full = it glows). It grows while charging.
+- ★★★, 140 coins, no mana cost; all numbers PLACEHOLDERS. Swapping weapons or leaving the room drops the sphere
+  without a pop.
+
 ## v3.9.3 – Armor Shine (new ★★★ Knight skill, owner's design) – js/armorshine.js
 - Your armor flashes: every enemy within 4.5 tiles (288 px) of you is BLINDED. A blinded enemy can't see you and
   forgets where you were: it wanders around and doesn't attack until it can see again.
