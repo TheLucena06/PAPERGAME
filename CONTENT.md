@@ -26,6 +26,19 @@
   20 damage / 60 px to 130 / 140 px at 3 s (a ring on the sphere fills up; full = it glows). It grows while charging.
 - It lives on mana: 15 mana a second while held; out of mana = it pops. ★★★★, 200 coins; all numbers but the tier
   PLACEHOLDERS. Swapping weapons or leaving the room drops the sphere without a pop.
+## v3.10.1 – 4th Martial Arts Scroll (new Monk weapon, owner's design) – js/martial4.js
+- Hold attack: a barrage of very quick close-range punches (12 each, one every 80 ms = 150 per second before attack
+  speed, up to 3 enemies, reach 54). A ring around you fills while you keep it up.
+- Kept it up for 2.5 s (the ring glows)? Let go: a kick in front of you (120, up to 6 enemies, huge knockback,
+  stun 1.6 s). Let go earlier: nothing.
+- ★★★★, 200 coins; all numbers but the 2.5 s are PLACEHOLDERS.
+## v3.10 – Rope Robe (new ★★★ Monk armor, owner's design) – js/roperobe.js
+- Def 15%, dodge 20%, +20 max mana, +40% mana regen, +20% attack speed (Monk weapons: +40% and +30% damage).
+- Enemies that hit you get stunned (like the Amulet Robe) and KNOTTED: a stack, up to 6, lasting 40 s (each new knot
+  refreshes it). Per knot (PLACEHOLDER values; at 6 knots in brackets): the enemy attacks slower (attack cooldowns
+  tick 12% slower per knot [x0.58]), deals 5% less damage [-30%], moves 3% slower [-18%], and you dodge ITS hits 4%
+  more often [+24%, on top of your dodge]. Knots show as a rope around the enemy + one little knot each.
+- 140 coins (PLACEHOLDER). Not on bosses' body parts.
 
 ## v3.9.3 – Armor Shine (new ★★★ Knight skill, owner's design) – js/armorshine.js
 - Your armor flashes: every enemy within 4.5 tiles (288 px) of you is BLINDED. A blinded enemy can't see you and
