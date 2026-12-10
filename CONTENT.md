@@ -20,6 +20,11 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.10.5 – Bamboo Staff (new ★ Monk weapon, owner's design)
+- A long bamboo pole: 18 per hit, up to 2 enemies, medium reach (92 px; fists reach 46-62), 420 ms. Like the Monk's
+  punches, hitting an enemy that is winding up / telegraphing an attack cancels it (0.2 s stun, 0.7 s before it may
+  attack again; not bosses). 40 coins. All numbers PLACEHOLDERS ("medium range, mediocre damage").
+
 ## v3.10.3 – Monk close-range pass (owner)
 - Monk punches CANCEL charge-ups: hitting a regular enemy with a Monk fist weapon while it winds up / telegraphs / casts
   an attack stuns it 0.2 s (the attack is lost) and it can't attack again for 0.7 s ("Interrupted"). Not bosses or

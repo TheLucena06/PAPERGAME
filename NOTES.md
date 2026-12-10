@@ -181,6 +181,9 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## v3.10.5 tech: Bamboo Staff
+- Any melee def with `interrupts: true` gets MonkScrolls.interrupt on hit (like type 'fist'). Held look: hud style 'bamboo'.
+
 ## v3.10.3 tech: Monk interrupt
 - WeaponSystem.meleeArc → MonkScrolls.interrupt for weapons with type 'fist': enemy state matching
   MonkScrolls.CHARGE_UP (windup / cast / summon / charge / *Wind / *Tell) → enemies.stun(e, 200) (drops the attack) +
