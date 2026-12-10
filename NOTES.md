@@ -181,6 +181,11 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## v3.10.6 tech: Deflecting Scroll
+- p.deflect = { until, stored[], ready }. main.js onEnemyBulletHitsPlayer → this.deflectAbsorb(player, bullet) before
+  takeHit; every other projectile is caught by deflectCatchOthers each frame (hazards 'lob'/'bomb', chefKnives /
+  chefPlatters / chefHooks with a one-frame lookahead, the Captain's e.cSword via its hitCd). After `until` → ready; the next attack press (rising edge) → deflectRelease
+  (player bullets with texture 'reflect', marked reflected).
 ## v3.10.5 tech: Bamboo Staff
 - Any melee def with `interrupts: true` gets MonkScrolls.interrupt on hit (like type 'fist'). Held look: hud style 'bamboo'.
 

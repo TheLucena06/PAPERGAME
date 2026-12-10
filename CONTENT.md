@@ -20,6 +20,13 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.10.6 – Deflecting Scroll (new ★★ Monk skill, owner's design) – js/deflect.js
+- For 5 s you CATCH every enemy projectile that reaches you, with no damage: shots of every kind (burning ones
+  don't burn), Bomber / Mechanical Bomber bombs (in the air or on the floor next to you), the Chef crew's knives,
+  platters and hooks, and the Captain's thrown sword (it still flies back to him, it just can't cut you). A paper seal spins
+  around you; the caught shots circle you. When the 5 s are up, your next attack throws them all back into the
+  enemies (shared out among the nearest, x1.5 damage each, PLACEHOLDER). Caught nothing = nothing happens.
+- 50 mana, 18 s cooldown (owner). Up to 30 shots, 80 coins (PLACEHOLDERS).
 ## v3.10.5 – Bamboo Staff (new ★ Monk weapon, owner's design)
 - A long bamboo pole: 18 per hit, up to 2 enemies, medium reach (92 px; fists reach 46-62), 420 ms. Like the Monk's
   punches, hitting an enemy that is winding up / telegraphing an attack cancels it (0.2 s stun, 0.7 s before it may

@@ -521,6 +521,7 @@ class GameScene extends Phaser.Scene {
     this.setupTown();
     this.setupIrradiated();                      // the Irradiated: gas clouds, poison (irradiated.js)
     this.setupShine();                           // Armor Shine: flash + blinded enemies (armorshine.js)
+    this.setupDeflect();                         // Deflecting Scroll (deflect.js)
     this.setupKnight();
     this.setupGuards();                          // Castle guards: spear, desert, captain (castleguard.js)
     this.setupCatacomb();                        // Bone Throwers, Rat, Wind Monk, catacomb rooms (catacombs.js)                          // Buckler guard, Brigade restrain, gargoyle tells (knightgear.js)                            // Castle path: market town carts, prison guards (castletown.js)
@@ -1335,6 +1336,7 @@ class GameScene extends Phaser.Scene {
     this.updateTown(dt);
     this.updateIrradiated(dt);
     this.updateShine(dt);
+    this.updateDeflect(dt);
     this.updateKnight(dt);
     this.updateGuards(dt);
     this.updateRope(dt);
@@ -1673,6 +1675,7 @@ class GameScene extends Phaser.Scene {
     const player = pSprite.player;
     if (!bullet.active || !player || !player.alive) return;
     if (player.isDashing()) return; // dash goes through bullets
+    if (this.deflectAbsorb(player, bullet)) return;   // Deflecting Scroll: caught, no damage
     const res = player.takeHit(bullet.damage, bullet.x, bullet.y);
     const owner = bullet.owner;
     if (bullet.burnMs > 0 && (res === 'hit' || res === 'block')) player.applyBurn(bullet.burnMs, bullet.burnTick);
@@ -1838,3 +1841,4 @@ Object.assign(GameScene.prototype, GuardMixin);   // castleguard.js
 Object.assign(GameScene.prototype, RopeMixin);   // roperobe.js
 Object.assign(GameScene.prototype, IrradMixin);   // irradiated.js
 Object.assign(GameScene.prototype, ShineMixin);   // armorshine.js
+Object.assign(GameScene.prototype, DeflectMixin);   // deflect.js
