@@ -1,17 +1,17 @@
 /* aurasphere.js
-   Aura Sphere Scroll (Monk weapon, owner's design, Dec 2026). Numbers the design didn't give are PLACEHOLDERS.
+   4th Aura Scroll (★★★★ Monk weapon, owner's design, Dec 2026; was "Aura Sphere Scroll"). Numbers the design didn't give are PLACEHOLDERS.
 
    While you hold attack, an aura sphere floats where you aim (the mouse cursor; on a gamepad / phone, a set
    distance along your aim) and hurts every enemy it touches. Let go and it POPS: an area hit that gets bigger and
    stronger the longer you held. (Like Isaac's Ludovico Technique, but only while attacking.)
    Weapon kind 'auraSphere'. Sphere + pops drawn by AuraSphereMixin. */
 
-WEAPON_TYPES.auraSphereScroll = {
-  name: 'Aura Sphere Scroll', short: 'ASPH', kind: 'auraSphere', class: 'melee', sub: 'Monk', type: 'fist',
-  price: 140, postBoss: POST_BOSS_2,                                                                // tier + price: PLACEHOLDER
-  desc: 'Hold attack: an aura sphere floats where\nyou aim, hurting what it touches (8 every\n0.2 s). Let go: it pops, an area hit that\ngrows the longer you held (20-130,\nfull after 3 s).',
+WEAPON_TYPES.auraScroll4 = {
+  name: '4th Aura Scroll', short: 'AUR4', kind: 'auraSphere', class: 'melee', sub: 'Monk', type: 'fist',
+  price: 200, postBoss: POST_BOSS_3,                                                                // ★★★★ (owner); price: PLACEHOLDER
+  desc: 'Hold attack: an aura sphere floats where\nyou aim, hurting what it touches (8 every\n0.2 s). Drains 15 mana a second. Let go\n(or run out of mana): it pops, an area hit\nthat grows the longer you held (20-130,\nfull after 3 s).',
   // all numbers PLACEHOLDER
-  sphere: { speed: 620, padDist: 170, radius: 16, radiusMax: 28, contactDamage: 8, tickMs: 200,
+  sphere: { manaPerSec: 15, speed: 620, padDist: 170, radius: 16, radiusMax: 28, contactDamage: 8, tickMs: 200,
             popDamage: 20, popDamageMax: 130, popRadius: 60, popRadiusMax: 140, fullMs: 3000, knockback: 380, knockbackMs: 180 },
   damage: 8, cooldownMs: 200,                                                                       // for the balance table (contact hits)
   visual: { style: 'fist', color: 0xfff3e0, outline: 0xe65100, swing: 0xffb74d, aura: 0xffa726 }
@@ -50,6 +50,13 @@ const AuraSphere = {
 WEAPON_BEHAVIORS.auraSphere = function (p, w, dt, ctx) {
   const s = w.def.sphere, sc = ctx.scene;
   if (!p.input.attack) { if (w.sphere) AuraSphere.pop(p, w, ctx); return; }
+  // it lives on mana: drains while held; out of mana = it pops (and a new one needs some mana to start)
+  if (!w.sphere && p.mana < s.manaPerSec * 0.2) return;
+  if (w.sphere) {
+    const cost = s.manaPerSec * dt / 1000;
+    if (p.mana < cost) { AuraSphere.pop(p, w, ctx); return; }
+    p.mana -= cost; p.manaIdleMs = 0;
+  }
   if (!w.sphere) {
     w.sphere = { x: p.sprite.x + p.input.aimX * 24, y: p.sprite.y + p.input.aimY * 24, holdMs: 0, tickMs: 0, owner: p };
     if (sc.auraSpheres) sc.auraSpheres.push(w.sphere);
