@@ -19,7 +19,7 @@ SKILL_TYPES.auraDashing = {
 
 SKILL_BEHAVIORS.auraDashing = function (p, d, ctx) {
   p.auraDash = { until: ctx.scene.time.now + d.durationMs, def: d };
-  ctx.fx(p.sprite.x, p.sprite.y, 50, 0xffb74d, 260);
+  ctx.fx(p.sprite.x, p.sprite.y, 50, 0x4fc3f7, 260);   // spectral light blue (owner)
   return true;
 };
 
@@ -108,10 +108,10 @@ const MonkScrollMixin = {
       p.wasDashing = dashing;
       if (p.auraDash && p.alive !== false) {                     // the aura while it lasts (flickers in the last 2 s)
         const left = p.auraDash.until - now, a = left < 2000 ? 0.5 + 0.5 * Math.sin(now / 60) : 1;
-        top.lineStyle(2, 0xffb74d, 0.55 * a); top.strokeCircle(p.sprite.x, p.sprite.y, 20 + 2 * Math.sin(now / 120));
+        top.lineStyle(2, 0x4fc3f7, 0.6 * a); top.strokeCircle(p.sprite.x, p.sprite.y, 20 + 2 * Math.sin(now / 120));
         for (let k = 0; k < 4; k++) {
           const ang = now / 300 + k * Math.PI / 2, fx = p.sprite.x + Math.cos(ang) * 20, fy = p.sprite.y + Math.sin(ang) * 20;
-          top.fillStyle(0xffcc80, 0.8 * a); top.fillTriangle(fx - 3, fy + 2, fx + 3, fy + 2, fx, fy - 7);
+          top.fillStyle(0xb3e5fc, 0.8 * a); top.fillTriangle(fx - 3, fy + 2, fx + 3, fy + 2, fx, fy - 7);
         }
       }
     }
@@ -121,12 +121,12 @@ const MonkScrollMixin = {
       const b = B[i], t = (now - b.born) / 380;
       if (t >= 1) { B.splice(i, 1); continue; }
       const rr = b.r * (0.3 + 0.7 * t);
-      g.fillStyle(0xffb74d, 0.22 * (1 - t)); g.fillCircle(b.x, b.y, rr);
-      top.lineStyle(5, 0xffa726, 0.85 * (1 - t)); top.strokeCircle(b.x, b.y, rr);
-      top.lineStyle(2, 0xfff3e0, 0.9 * (1 - t)); top.strokeCircle(b.x, b.y, rr * 0.8);
+      g.fillStyle(0x80d8ff, 0.22 * (1 - t)); g.fillCircle(b.x, b.y, rr);
+      top.lineStyle(5, 0x4fc3f7, 0.85 * (1 - t)); top.strokeCircle(b.x, b.y, rr);
+      top.lineStyle(2, 0xe1f5fe, 0.9 * (1 - t)); top.strokeCircle(b.x, b.y, rr * 0.8);
       for (let k = 0; k < 8; k++) {
         const ang = k * Math.PI / 4 + 0.2, r0 = rr * 0.55, r1 = rr * 1.05;
-        top.lineStyle(2, 0xffcc80, 0.8 * (1 - t));
+        top.lineStyle(2, 0xb3e5fc, 0.8 * (1 - t));
         top.lineBetween(b.x + Math.cos(ang) * r0, b.y + Math.sin(ang) * r0, b.x + Math.cos(ang) * r1, b.y + Math.sin(ang) * r1);
       }
     }

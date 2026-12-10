@@ -125,18 +125,31 @@ class AllyManager {
       let gx, gy;
       if (d.still) { gx = a.x; gy = a.y; }
       else if (a.target) { gx = a.target.x; gy = a.target.y; }
-      else if (a.owner && a.owner.alive) {
+      else if (a.owner && a.owner.alive && d.hover) {
+        // hover: wait just behind your shoulder, drifting slowly up and down (instead of circling you)
+        a.orbit += sec;
+        const inp = a.owner.input || { aimX: 1, aimY: 0 };
+        gx = a.owner.sprite.x - inp.aimX * 62 + Math.cos(a.orbit * 0.7) * 10;
+        gy = a.owner.sprite.y - inp.aimY * 62 - 18 + Math.sin(a.orbit * 1.3) * 8;
+      } else if (a.owner && a.owner.alive) {
         a.orbit += sec * 2.5;
         gx = a.owner.sprite.x + Math.cos(a.orbit) * 50; gy = a.owner.sprite.y + Math.sin(a.orbit) * 50;
       } else { gx = a.x; gy = a.y; }
-      const want = Math.atan2(gy - a.y, gx - a.x);
+      let want = Math.atan2(gy - a.y, gx - a.x);
+      // hover allies ease off near where they're going (no frantic loops around the spot or the enemy)
+      let spdMul = 1;
+      if (d.hover) {
+        const gd = Math.sqrt((gx - a.x) * (gx - a.x) + (gy - a.y) * (gy - a.y));
+        spdMul = a.target ? Math.max(0.45, Math.min(1, gd / 60)) : Math.max(0.08, Math.min(1, gd / 90));
+        if (!a.target && gd < 14 && a.owner && a.owner.input) want = Math.atan2(a.owner.input.aimY, a.owner.input.aimX);   // settled: look where you look
+      }
       let diff = want - a.ang;
       while (diff > Math.PI) diff -= Math.PI * 2;
       while (diff < -Math.PI) diff += Math.PI * 2;
       const mt = d.turn * sec;
       a.ang += Math.max(-mt, Math.min(mt, diff));
-      a.x = Phaser.Math.Clamp(a.x + Math.cos(a.ang) * d.speed * sec, 70, ctx.rooms.W - 70);
-      a.y = Phaser.Math.Clamp(a.y + Math.sin(a.ang) * d.speed * sec, 70, ctx.rooms.H - 70);
+      a.x = Phaser.Math.Clamp(a.x + Math.cos(a.ang) * d.speed * spdMul * sec, 70, ctx.rooms.W - 70);
+      a.y = Phaser.Math.Clamp(a.y + Math.sin(a.ang) * d.speed * spdMul * sec, 70, ctx.rooms.H - 70);
 
       // bite
       if (a.target && a.biteCdMs <= 0) {
