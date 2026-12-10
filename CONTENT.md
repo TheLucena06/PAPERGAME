@@ -20,6 +20,12 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.10.1 – 4th Martial Arts Scroll (new Monk weapon, owner's design) – js/martial4.js
+- Hold attack: a barrage of very quick close-range punches (12 each, one every 80 ms = 150 per second before attack
+  speed, up to 3 enemies, reach 54). A ring around you fills while you keep it up.
+- Kept it up for 2.5 s (the ring glows)? Let go: a kick in front of you (120, up to 6 enemies, huge knockback,
+  stun 1.6 s). Let go earlier: nothing.
+- ★★★★, 200 coins; all numbers but the 2.5 s are PLACEHOLDERS.
 ## v3.10 – Rope Robe (new ★★★ Monk armor, owner's design) – js/roperobe.js
 - Def 15%, dodge 20%, +20 max mana, +40% mana regen, +20% attack speed (Monk weapons: +40% and +30% damage).
 - Enemies that hit you get stunned (like the Amulet Robe) and KNOTTED: a stack, up to 6, lasting 40 s (each new knot
