@@ -181,6 +181,11 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## v3.10.3 tech: Monk interrupt
+- WeaponSystem.meleeArc → MonkScrolls.interrupt for weapons with type 'fist': enemy state matching
+  MonkScrolls.CHARGE_UP (windup / cast / summon / charge / *Wind / *Tell) → enemies.stun(e, 200) (drops the attack) +
+  attackCdMs ≥ 700. Bosses, boss parts and mini-bosses are skipped.
+
 ## v3.9.3 tech: blind (js/armorshine.js)
 - `e.blindUntil` (scene time): EnemyManager.findNearestAlive is wrapped to return null for a blinded enemy, so it
   takes the "nobody to chase" path (ENEMY_AI.idle). The skill also sets e.seen = false so it doesn't walk to your
