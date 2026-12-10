@@ -758,7 +758,7 @@ class EnemyManager {
       // statuses
       if (e.slowMs > 0) { e.slowMs -= dt; if (e.slowMs <= 0) e.slowPct = 0; }
       e.slowMul = 1 - e.slowPct;
-      e.spd = e.speed * e.slowMul;
+      e.spd = e.speed * e.slowMul * (e.knotSpdMul || 1);                  // knotted (Rope Robe): a bit slower
       if (e.markMs > 0) e.markMs -= dt;
       if (e.bleedMs > 0) {
         e.bleedMs -= dt;
@@ -794,7 +794,7 @@ class EnemyManager {
       }
       // slowed enemies also attack slower
       e.stateMs -= dt * e.slowMul;
-      if (e.attackCdMs > 0) e.attackCdMs -= dt * e.slowMul;
+      if (e.attackCdMs > 0) e.attackCdMs -= dt * e.slowMul * (e.knotCdMul || 1);   // knotted: attacks less often
       if (e.dashGraceMs > 0) e.dashGraceMs -= dt;
       if (e.stunMs > 0) {
         e.stunMs -= dt;
