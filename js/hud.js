@@ -520,6 +520,15 @@ class Hud {
       g.lineStyle(1, v.ink, 1); g.strokeCircle(P(0, 0).x, P(0, 0).y, r); g.strokeCircle(P(L, 0).x, P(L, 0).y, r);
       g.strokeCircle(P(L, 0).x, P(L, 0).y, r * 0.45);
       g.lineStyle(3, v.ribbon, 1); { const q1 = P(L * 0.35, -r - 1), q2 = P(L * 0.35, r + 1); g.lineBetween(q1.x, q1.y, q2.x, q2.y); }
+    } else if (v.style === 'bamboo') {
+      // a long bamboo pole held in both hands: green, darker edge, joints every few px; it sweeps with the swing
+      const swingK = w.swingFxMs > 0 && w.def.swingFxMs ? w.swingFxMs / w.def.swingFxMs : 0;
+      const sa = Math.atan2(ay, ax) + (swingK ? (swingK - 0.5) * 1.4 : 0), cx = Math.cos(sa), cy = Math.sin(sa);
+      const bx = x - cx * 10 + nx * 6, by = y - cy * 10 + ny * 6, L = v.length;
+      g.lineStyle(5, v.dark, 1); g.lineBetween(bx, by, bx + cx * L, by + cy * L);
+      g.lineStyle(3, v.color, 1); g.lineBetween(bx, by, bx + cx * L, by + cy * L);
+      g.lineStyle(2, v.node, 1);
+      for (let k = 8; k < L; k += 11) { const jx = bx + cx * k, jy = by + cy * k; g.lineBetween(jx - cy * 3, jy + cx * 3, jx + cy * 3, jy - cx * 3); }
     } else if (v.style === 'flail') {
       // handle in the hand, ball swinging around on its chain
       const hx = x + ax * (half - 2), hy = y + ay * (half - 2);
