@@ -20,6 +20,12 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.10.2 – 4th Aura Scroll (new ★★★★ Monk weapon, owner's design) – js/aurasphere.js
+- Hold attack: an aura sphere floats where you aim (the mouse cursor; gamepad / phone: 170 px along your aim) and
+  hits every enemy it touches (8 every 0.2 s). Let go: it POPS, an area hit that grows the longer you held: from
+  20 damage / 60 px to 130 / 140 px at 3 s (a ring on the sphere fills up; full = it glows). It grows while charging.
+- It lives on mana: 15 mana a second while held; out of mana = it pops. ★★★★, 200 coins; all numbers but the tier
+  PLACEHOLDERS. Swapping weapons or leaving the room drops the sphere without a pop.
 ## v3.10.1 – 4th Martial Arts Scroll (new Monk weapon, owner's design) – js/martial4.js
 - Hold attack: a barrage of very quick close-range punches (12 each, one every 80 ms = 150 per second before attack
   speed, up to 3 enemies, reach 54). A ring around you fills while you keep it up.
