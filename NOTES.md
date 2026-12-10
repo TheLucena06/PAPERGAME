@@ -181,6 +181,10 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## v3.10.8 tech: Incense
+- scene.incenses[{ x, y, def, owner, until }]. IncenseMixin: players inside get p.inIncense = def (Stats.build wrapped:
+  +dodge / +crit; recalcStats only when it changes); enemies inside get enemies.slow(e, 250, pct) every frame
+  (slowMul also slows their attack timers).
 ## v3.10.7 tech: ★★★★ Monk robes
 - armor.manaOnPunch: WeaponSystem.meleeArc is wrapped (ctx.hitEnemy swapped for the call to see if anything got hit).
 - armor.spiritBurst: MonkRobeMixin.updateMonkRobes counts every drop of p.mana (p.lastManaSeen) and bursts per 100.

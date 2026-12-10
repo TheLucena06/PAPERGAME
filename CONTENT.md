@@ -20,6 +20,11 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.10.8 – Incense (new ★★ Monk skill, owner's design) – js/incense.js
+- Light an incense stick where you stand: a circle of smoke (190 px, about 3 tiles) for 8 s. While you're inside:
+  +15% dodge and +10% crit chance. Enemies inside move AND attack 35% slower (easier to land punches). One incense
+  per player (a new one replaces the old). Bosses' body parts aren't slowed.
+- 30 mana, 14 s cooldown, 80 coins. Crit +10% is the owner's; everything else PLACEHOLDER.
 ## v3.10.7 – Spiritual Robe + Focus Robe (new ★★★★ Monk armors, owner's designs) – js/monkrobes.js
 - Spiritual Robe: def 20%, +40 max mana, +80% mana regen, skill cooldowns -25%. Every punch that lands with a Monk weapon
   gives 3 mana back (not the Aura Scrolls: they spend mana).

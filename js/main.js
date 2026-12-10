@@ -533,6 +533,7 @@ class GameScene extends Phaser.Scene {
     this.setupHunter();                          // traps, hawks, marks (hunter.js)                         // potions on the floor (pickups.js)                            // darkness, torches, burning floors, the Dead Titan (lighting.js, necrotery.js, titan.js)
     this.setupCrumble();                         // crumbling floors, holes, the rope climb (crumble.js)
     this.setupMonkScrolls();                     // Aura Dashing blasts, paper sheets (monkscrolls.js)
+    this.setupIncense();                         // Incense smoke circles (incense.js)
     this.zones = new ZoneManager(this);          // lasting spell areas (Hurricane, Fire Pillar, storms...)
     // Save data: bestiary pages + kit unlocks (not in the Test Dungeon)
     this._newKits = [];
@@ -1021,6 +1022,7 @@ class GameScene extends Phaser.Scene {
 
     this.necroRoom(room);
     this.monkScrollsRoom(room);
+    this.incenseRoom(room);
     this.chessRoom(room);
     this.martial4Room(room);
     this.graveRoom(room);
@@ -1330,6 +1332,7 @@ class GameScene extends Phaser.Scene {
     this.updateBoulder(dt);
     this.updateChess(dt);
     this.updateMonkScrolls(dt);
+    this.updateIncense(dt);
     this.updateBerserker(dt);
     this.updateCupid(dt);
     this.updateMiner(dt);
@@ -1841,6 +1844,7 @@ if (typeof Phaser === 'undefined') {
 
 Object.assign(GameScene.prototype, CrumbleMixin);   // crumble.js
 Object.assign(GameScene.prototype, MonkScrollMixin);   // monkscrolls.js
+Object.assign(GameScene.prototype, IncenseMixin);   // incense.js
 
 Object.assign(GameScene.prototype, GuardMixin);   // castleguard.js
 Object.assign(GameScene.prototype, RopeMixin);   // roperobe.js
