@@ -183,7 +183,8 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 
 ## v3.10.6 tech: Deflecting Scroll
 - p.deflect = { until, stored[], ready }. main.js onEnemyBulletHitsPlayer → this.deflectAbsorb(player, bullet) before
-  takeHit. DeflectMixin.updateDeflect: after `until` → ready; the next attack press (rising edge) → deflectRelease
+  takeHit; every other projectile is caught by deflectCatchOthers each frame (hazards 'lob'/'bomb', chefKnives /
+  chefPlatters / chefHooks with a one-frame lookahead, the Captain's e.cSword via its hitCd). After `until` → ready; the next attack press (rising edge) → deflectRelease
   (player bullets with texture 'reflect', marked reflected).
 
 ## v3.9.3 tech: blind (js/armorshine.js)

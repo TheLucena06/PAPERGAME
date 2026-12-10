@@ -1,12 +1,12 @@
 /* deflect.js
    Deflecting Scroll (★★ Monk skill, owner's design, Dec 2026).
-   For 5 s you absorb every enemy shot that reaches you (no damage). Then the shots you caught are released into the
-   enemies with your next attack. 50 mana, 18 s cooldown (owner). Other numbers: PLACEHOLDER (marked).
+   For 5 s you absorb every enemy projectile that reaches you (no damage): shots, bombs, the Chef crew's knives /
+   platters / hooks, the Captain's thrown sword. Then what you caught is released into the enemies with your next attack. 50 mana, 18 s cooldown (owner). Other numbers: PLACEHOLDER (marked).
    main.js onEnemyBulletHitsPlayer asks deflectAbsorb() first. Release + visuals: DeflectMixin. */
 
 SKILL_TYPES.deflectScroll = {
   name: 'Deflecting Scroll', short: 'DFLC', kind: 'deflect', class: 'melee', sub: 'Monk', price: 80, postBoss: POST_BOSS_1,   // price: PLACEHOLDER
-  desc: 'For 5 s you catch every enemy shot that\nreaches you (no damage). Then your next\nattack throws them all back into the\nenemies (x1.5 damage).',
+  desc: 'For 5 s you catch every enemy projectile\nthat reaches you (shots, bombs, knives...):\nno damage. Then your next attack throws\nthem all back into the enemies (x1.5).',
   manaCost: 50, cooldownMs: 18000, durationMs: 5000,          // owner
   maxStored: 30, releaseMul: 1.5, releaseSpeed: 660            // PLACEHOLDER (x1.5 like a parry reflect)
 };
@@ -30,6 +30,49 @@ const DeflectMixin = {
     this.hud.addFx(bullet.x, bullet.y, 12, 0xfff3c4, 140);
     return true;
   },
+  // every other kind of enemy projectile (owner: "every type"): bombs in the air or on the floor next to you, the
+  // Chef crew's knives / platters / hooks, the Captain's thrown sword. Bullets are caught in deflectAbsorb.
+  deflectCatchOthers(p) {
+    const df = p.deflect, x = p.sprite.x, y = p.sprite.y, R = p.stats.size / 2;
+    const keep = (dmg, fx, fy) => {
+      if (df.stored.length < df.def.maxStored) df.stored.push({ damage: Math.max(1, Math.round(dmg)), a: Math.random() * 6.28 });
+      this.hud.addFx(fx, fy, 14, 0xfff3c4, 160);
+    };
+    const near = (ox, oy, r) => { const dx = ox - x, dy = oy - y; return dx * dx + dy * dy <= (r + R) * (r + R); };
+    const H = this.hazards && this.hazards.list;
+    if (H) for (let i = 0; i < H.length; i++) {
+      const h = H[i];
+      if (!h.active || (h.kind !== 'lob' && h.kind !== 'bomb') || !h.def) continue;
+      if (!near(h.x, h.y, h.kind === 'lob' ? 30 : 40)) continue;
+      h.active = false;
+      keep((h.def.damage || 10) * (h.dmgMul || 1), h.x, h.y);
+    }
+    const lists = [['chefKnives', 12, (k) => (k.dmg || 10) * (k.mul || 1) * (k.owner && k.owner.dmgMul ? k.owner.dmgMul : 1)],
+                   ['chefPlatters', 22, (q) => CHEF_RULES.waiter.damage * (q.owner && q.owner.dmgMul ? q.owner.dmgMul : 1)],
+                   ['chefHooks', 16, () => 8]];
+    for (const [key, r, dmgOf] of lists) {
+      const L = this[key];
+      if (!L) continue;
+      for (let i = L.length - 1; i >= 0; i--) {
+        const o = L[i];
+        // fast things (knives): also catch the ones that will reach you next frame
+        if (!near(o.x, o.y, r) && !(o.vx !== undefined && near(o.x + o.vx * 0.06, o.y + o.vy * 0.06, r))) continue;
+        L.splice(i, 1);
+        keep(dmgOf(o), o.x, o.y);
+      }
+    }
+    // the Captain's sword has to fly back to him: it just can't cut you this pass (caught once per pass)
+    const es = this.enemies.targets();
+    for (let i = 0; i < es.length; i++) {
+      const e = es[i], sw = e.active && e.cSword;
+      if (!sw || !sw.hitCd || !near(sw.x, sw.y, 30)) continue;
+      const pi = this.players.indexOf(p);
+      if ((sw.hitCd[pi] || 0) > sw.ms + 60000) continue;
+      sw.hitCd[pi] = sw.ms + 1e9;
+      keep(GUARD_RULES.captain.toss.damage * e.dmgMul, sw.x, sw.y);
+    }
+  },
+
   // throw the caught shots at the enemies (nearest first, shared out), or along the aim if there are none
   deflectRelease(p) {
     const df = p.deflect, d = df.def, px = p.sprite.x, py = p.sprite.y;
@@ -65,6 +108,7 @@ const DeflectMixin = {
       }
       if (df.ready && atk && !p.deflectHeld && this.mode === 'play') { this.deflectRelease(p); p.deflectHeld = atk; continue; }
       p.deflectHeld = atk;
+      if (!df.ready && this.mode === 'play') this.deflectCatchOthers(p);
       const x = p.sprite.x, y = p.sprite.y;
       if (!df.ready) {
         // catching: a spinning paper seal around you
