@@ -1482,10 +1482,11 @@ class GameScene extends Phaser.Scene {
     this.thornsCheck(p, res, attacker);               // Thorn Armor
     this.hexCheck(p, res, attacker);                  // gargoyles hex you
     this.townHitCheck(p, res, attacker);              // Brigade Guards shove + restrain
-    if (res === 'dodge') this.hud.floatText(p.sprite.x, p.sprite.y - 26, 'Dodge', '#1565c0');
-    // Amulet Robe: whoever hits you gets stunned, shorter for tanky enemies
+    if (res === 'dodge') { this.hud.floatText(p.sprite.x, p.sprite.y - 26, 'Dodge', '#1565c0'); MonkRobes.onDodge(this, p); }   // Focus Robe: -4 s on skills
+    // Amulet Robe: whoever hits you gets stunned, shorter for tanky enemies (stunOnHit > 1 = longer: Focus Robe)
     if (p.stats.stunOnHit > 0 && attacker && attacker.active && attacker.isEnemy) {
-      const ms = Math.max(150, Math.min(1000, 800 * 35 / attacker.maxHp));
+      const k = Math.max(1, p.stats.stunOnHit);
+      const ms = Math.max(150 * k, Math.min(1000 * k, 800 * k * 35 / attacker.maxHp));
       this.enemies.stun(attacker, ms);
     }
   }

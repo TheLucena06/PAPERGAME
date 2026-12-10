@@ -20,6 +20,13 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.10.7 – Spiritual Robe + Focus Robe (new ★★★★ Monk armors, owner's designs) – js/monkrobes.js
+- Spiritual Robe: +40 max mana, +80% mana regen, skill cooldowns -25%. Every punch that lands with a Monk weapon
+  gives 3 mana back (not the Aura Scrolls: they spend mana).
+- Focus Robe: +15% speed, dodge 35%, +35% attack speed. Enemies that hit you are stunned like with the Amulet / Rope
+  Robe, but 60% longer. Every dodge takes 4 s off both skill cooldowns ("-4s").
+- 200 coins each; every number but the 4 s is a PLACEHOLDER.
+
 ## v3.9.3 – Armor Shine (new ★★★ Knight skill, owner's design) – js/armorshine.js
 - Your armor flashes: every enemy within 4.5 tiles (288 px) of you is BLINDED. A blinded enemy can't see you and
   forgets where you were: it wanders around and doesn't attack until it can see again.

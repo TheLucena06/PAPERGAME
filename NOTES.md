@@ -181,6 +181,11 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## v3.10.7 tech: ★★★★ Monk robes
+- armor.manaOnPunch: WeaponSystem.meleeArc is wrapped (ctx.hitEnemy swapped for the call to see if anything got hit).
+- armor.dodgeCdMs: main.js onPlayerHit → MonkRobes.onDodge on 'dodge'. stats.stunOnHit above 1 multiplies the
+  stun-on-hit time (Focus Robe 1.6).
+
 ## v3.9.3 tech: blind (js/armorshine.js)
 - `e.blindUntil` (scene time): EnemyManager.findNearestAlive is wrapped to return null for a blinded enemy, so it
   takes the "nobody to chase" path (ENEMY_AI.idle). The skill also sets e.seen = false so it doesn't walk to your
