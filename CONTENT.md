@@ -20,6 +20,11 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.10.5 – Bamboo Staff (new ★ Monk weapon, owner's design)
+- A long bamboo pole: 18 per hit, up to 2 enemies, medium reach (92 px; fists reach 46-62), 420 ms. Like the Monk's
+  punches, hitting an enemy that is winding up / telegraphing an attack cancels it (0.2 s stun, 0.7 s before it may
+  attack again; not bosses). 40 coins. All numbers PLACEHOLDERS ("medium range, mediocre damage").
+
 ## v3.10.4 – Aura Dragon + Aura Dashing: spectral light blue, calmer dragon (owner)
 - Aura Dragon: now a pale light-blue spectral dragon (was fiery orange), and WAY slower: 280 speed (was 540), turns
   about half as fast. When there's nothing to hunt it hovers behind your shoulder, drifting gently up and down and

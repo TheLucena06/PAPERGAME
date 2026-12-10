@@ -34,6 +34,16 @@ WEAPON_TYPES.angerScroll = {
 };
 BLUEPRINT_TYPES.angerScroll = { name: 'Scroll of Failed Anger Management', from: ['champion', 'mimic', 'boss'] };
 
+// Bamboo Staff (★ Monk weapon, owner's design, Dec 2026): medium reach, mediocre damage, and it cancels enemy
+// charge-ups like the Monk's punches (`interrupts`). Numbers: PLACEHOLDER.
+WEAPON_TYPES.bambooStaff = {
+  name: 'Bamboo Staff', short: 'BMBO', kind: 'melee', class: 'melee', sub: 'Monk', type: 'staff', price: 40,      // price: PLACEHOLDER
+  desc: 'A long bamboo pole (18, up to 2 enemies,\nmedium reach). Hitting an enemy that is\nwinding up an attack cancels it.',
+  damage: 18, range: 92, arcDeg: 70, cooldownMs: 420, maxTargets: 2, knockback: 170, knockbackMs: 110, swingFxMs: 140,
+  interrupts: true,
+  visual: { style: 'bamboo', length: 54, color: 0x9ccc65, dark: 0x558b2f, node: 0x33691e, swing: 0xc5e1a5 }
+};
+
 const MonkScrolls = {
   // a melee hit with a paperSheets weapon: sheets pop off the enemy and flutter down around it
   sheets(ctx, e, p, ps) {

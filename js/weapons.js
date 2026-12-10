@@ -806,7 +806,7 @@ const WeaponSystem = {
       if (h.hex && e.active) GearFx.hex(ctx.enemies, e, h.hex, p);                  // Gargoyle Claw: every hit hexes
       if (h.wallStun && e.active && ctx.enemies.wallStun) ctx.enemies.wallStun(e, (h.knockbackMs || 140) + 60, h.wallStun);   // knocked into a wall = stunned
       if (h.paperSheets && typeof MonkScrolls !== 'undefined') MonkScrolls.sheets(ctx, e, p, h.paperSheets);         // Scroll of Failed Anger Management
-      if (wd && wd.type === 'fist' && e.active && typeof MonkScrolls !== 'undefined') MonkScrolls.interrupt(ctx, e, p);  // Monk punches cancel charge-ups
+      if (wd && (wd.type === 'fist' || wd.interrupts) && e.active && typeof MonkScrolls !== 'undefined') MonkScrolls.interrupt(ctx, e, p);  // Monk punches (+ Bamboo Staff) cancel charge-ups
       // Hunter Knife: chance to Injure (bleed + slow)
       if (h.injure && e.active && !e.isBossPart && Math.random() < h.injure.chance) {
         const inj = h.injure;
