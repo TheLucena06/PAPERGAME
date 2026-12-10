@@ -20,6 +20,14 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.10.4 – Aura Dragon + Aura Dashing: spectral light blue, calmer dragon (owner)
+- Aura Dragon: now a pale light-blue spectral dragon (was fiery orange), and WAY slower: 280 speed (was 540), turns
+  about half as fast. When there's nothing to hunt it hovers behind your shoulder, drifting gently up and down and
+  looking where you look (it used to circle you at full speed). It also eases off near enemies instead of looping
+  around them. Same bites (30 + the small burn), same duration. Mega-spell flash: light blue.
+- Scroll of Aura Dashing: its aura, flames and dash blasts are spectral light blue too. The Aura Scrolls keep their
+  yellow / orange.
+
 ## v3.9.3 – Armor Shine (new ★★★ Knight skill, owner's design) – js/armorshine.js
 - Your armor flashes: every enemy within 4.5 tiles (288 px) of you is BLINDED. A blinded enemy can't see you and
   forgets where you were: it wanders around and doesn't attack until it can see again.

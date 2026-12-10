@@ -181,6 +181,10 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## v3.10.4 tech: hover allies
+- ALLY_TYPES[x].hover (Aura Dragon): with no target the goal is a point behind the owner (opposite their aim) with a
+  slow bob, and speed scales down near the goal (min ×0.08 idle, ×0.45 near a target). allies.js.
+
 ## v3.9.3 tech: blind (js/armorshine.js)
 - `e.blindUntil` (scene time): EnemyManager.findNearestAlive is wrapped to return null for a blinded enemy, so it
   takes the "nobody to chase" path (ENEMY_AI.idle). The skill also sets e.seen = false so it doesn't walk to your
