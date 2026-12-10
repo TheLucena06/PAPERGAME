@@ -511,20 +511,25 @@ class GameScene extends Phaser.Scene {
     this.necroInit();
     this.setupPickups();
     this.setupChess();                           // the Chess Board fight (chess.js)
+    this.setupRope();                            // Rope Robe knots (roperobe.js)
     this.setupBoulder();                         // the rolling Boulder (boulder.js)
     this.setupBerserker();                       // Earthsplitter rock lines (berserker.js)
     this.setupCupid();                           // Lovestruck, Cupid's Flight trails (cupid.js)
     this.setupMiner();                           // Mine Train, coal smudges (miner.js)
     this.setupGrave();                           // sections: the Necrotery graveyard (graveyard.js)
     this.setupChef();                            // the Royal Chef fight (chef.js)
+    this.setupMonkRobes();                       // Spirit Burst + Counter (monkrobes.js)
     this.setupTown();
     this.setupIrradiated();                      // the Irradiated: gas clouds, poison (irradiated.js)
     this.setupShine();                           // Armor Shine: flash + blinded enemies (armorshine.js)
+    this.setupDeflect();                         // Deflecting Scroll (deflect.js)
     this.setupKnight();
     this.setupGuards();                          // Castle guards: spear, desert, captain (castleguard.js)
     this.setupCatacomb();                        // Bone Throwers, Rat, Wind Monk, catacomb rooms (catacombs.js)                          // Buckler guard, Brigade restrain, gargoyle tells (knightgear.js)                            // Castle path: market town carts, prison guards (castletown.js)
+    this.setupMartial4();                        // 4th Martial Arts Scroll: charge ring, punch flashes (martial4.js)
     this.setupCastle();                          // The Castle's looks (highpeak.js)
     this.setupBerserker4();                      // ★★★★ Berserker gear: fire trail, quakes (berserker4.js)
+    this.setupAuraSphere();                      // 4th Aura Scroll sphere (aurasphere.js)
     this.setupHunter();                          // traps, hawks, marks (hunter.js)                         // potions on the floor (pickups.js)                            // darkness, torches, burning floors, the Dead Titan (lighting.js, necrotery.js, titan.js)
     this.setupCrumble();                         // crumbling floors, holes, the rope climb (crumble.js)
     this.setupMonkScrolls();                     // Aura Dashing blasts, paper sheets (monkscrolls.js)
@@ -1019,10 +1024,13 @@ class GameScene extends Phaser.Scene {
     this.monkScrollsRoom(room);
     this.incenseRoom(room);
     this.chessRoom(room);
+    this.martial4Room(room);
     this.graveRoom(room);
     this.townRoom(room);
+    this.monkRobesRoom(room);
     this.castleRoom(room);
     this.berserker4Room(room);
+    this.auraSphereRoom(room);
     this.catacombRoom(room);
     this.crumbleRoom(room);
     this.hunterRoom();
@@ -1320,6 +1328,7 @@ class GameScene extends Phaser.Scene {
     this.necroView(dt);
     if (this.mode === 'play') this.updatePickups();
     this.updateHunter(dt);
+    this.updateMonkRobes(dt);
     this.updateBoulder(dt);
     this.updateChess(dt);
     this.updateMonkScrolls(dt);
@@ -1333,12 +1342,16 @@ class GameScene extends Phaser.Scene {
     this.updateTown(dt);
     this.updateIrradiated(dt);
     this.updateShine(dt);
+    this.updateDeflect(dt);
     this.updateKnight(dt);
     this.updateGuards(dt);
+    this.updateRope(dt);
     this.updateCatacomb(dt);
     this.updateCrumble(dt);
+    this.updateMartial4(dt);
     this.updateCastle(dt);
     this.updateBerserker4(dt);
+    this.updateAuraSphere(dt);
     this.lighting.update(dt);
     this.hud.drawBoss(dt);
     this.hud.updatePanel(this.players, this.team, this.level, this.elapsedMs);
@@ -1481,14 +1494,17 @@ class GameScene extends Phaser.Scene {
   onPlayerHit(p, res, attacker) {
     this.knightHitCheck(p, res, attacker);            // Buckler: dash into an attack = reflect (res is 'none' then)
     if (res === 'none' || res === 'parry') return;
+    res = this.knotDodgeCheck(p, res, attacker);      // Rope Robe: knotted enemies miss you more often
+    this.knotHitCheck(p, res, attacker);              // Rope Robe: whoever hits you gets a knot
     this.ribTrapCheck(p, res, attacker);              // Titan Ribcage armor
     this.thornsCheck(p, res, attacker);               // Thorn Armor
     this.hexCheck(p, res, attacker);                  // gargoyles hex you
     this.townHitCheck(p, res, attacker);              // Brigade Guards shove + restrain
-    if (res === 'dodge') this.hud.floatText(p.sprite.x, p.sprite.y - 26, 'Dodge', '#1565c0');
-    // Amulet Robe: whoever hits you gets stunned, shorter for tanky enemies
+    if (res === 'dodge') { this.hud.floatText(p.sprite.x, p.sprite.y - 26, 'Dodge', '#1565c0'); MonkRobes.onDodge(this, p); }   // Focus Robe: -4 s on skills
+    // Amulet Robe: whoever hits you gets stunned, shorter for tanky enemies (stunOnHit > 1 = longer: Focus Robe)
     if (p.stats.stunOnHit > 0 && attacker && attacker.active && attacker.isEnemy) {
-      const ms = Math.max(150, Math.min(1000, 800 * 35 / attacker.maxHp));
+      const k = Math.max(1, p.stats.stunOnHit);
+      const ms = Math.max(150 * k, Math.min(1000 * k, 800 * k * 35 / attacker.maxHp));
       this.enemies.stun(attacker, ms);
     }
   }
@@ -1666,6 +1682,7 @@ class GameScene extends Phaser.Scene {
     const player = pSprite.player;
     if (!bullet.active || !player || !player.alive) return;
     if (player.isDashing()) return; // dash goes through bullets
+    if (this.deflectAbsorb(player, bullet)) return;   // Deflecting Scroll: caught, no damage
     const res = player.takeHit(bullet.damage, bullet.x, bullet.y);
     const owner = bullet.owner;
     if (bullet.burnMs > 0 && (res === 'hit' || res === 'block')) player.applyBurn(bullet.burnMs, bullet.burnTick);
@@ -1724,14 +1741,17 @@ class GameScene extends Phaser.Scene {
 
 Object.assign(GameScene.prototype, CastleMixin);   // highpeak.js
 Object.assign(GameScene.prototype, Berserker4Mixin);   // berserker4.js
+Object.assign(GameScene.prototype, AuraSphereMixin);   // aurasphere.js
 Object.assign(GameScene.prototype, ChefMixin);   // chef.js
 Object.assign(GameScene.prototype, ChessMixin);   // chess.js
+Object.assign(GameScene.prototype, Martial4Mixin);   // martial4.js
 
 /* ---------- Game Over ---------- */
 // merchant / treasure / shrine / themed rooms / arena / enemy bosses (specials.js)
 Object.assign(GameScene.prototype, RunRoomsMixin, NecroMixin, TitanMixin, PickupMixin, HunterMixin, BoulderMixin, BerserkerMixin, CupidMixin, MinerMixin, RussiMixin, GraveMixin, TownMixin, KnightMixin, CatacombMixin, DebugRoomsMixin, StoryMixin);
 
 Object.assign(GameScene.prototype, DialogueMixin);   // dialogue.js
+Object.assign(GameScene.prototype, MonkRobeMixin);   // monkrobes.js
 
 class GameOverScene extends Phaser.Scene {
   constructor() { super('GameOverScene'); }
@@ -1827,5 +1847,7 @@ Object.assign(GameScene.prototype, MonkScrollMixin);   // monkscrolls.js
 Object.assign(GameScene.prototype, IncenseMixin);   // incense.js
 
 Object.assign(GameScene.prototype, GuardMixin);   // castleguard.js
+Object.assign(GameScene.prototype, RopeMixin);   // roperobe.js
 Object.assign(GameScene.prototype, IrradMixin);   // irradiated.js
 Object.assign(GameScene.prototype, ShineMixin);   // armorshine.js
+Object.assign(GameScene.prototype, DeflectMixin);   // deflect.js

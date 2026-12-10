@@ -19,23 +19,23 @@ const Arcane3bTextures = {
       g.fillStyle(0x263238, 1); g.fillCircle(8, 8, 2); g.fillCircle(14, 8, 2); g.fillRect(9, 12, 4, 1);
       g.lineStyle(2, 0xeceff1, 1); g.lineBetween(4, 15, 18, 15);
     });
-    // fire dragon: flame-tongue horns and mane, red outside, white-hot inside
+    // spectral aura dragon: pale light-blue spirit, see-through, wisps trailing back (was a fire dragon)
     W('dragon_head', 32, 26, (g) => {
-      g.fillStyle(0xff3d00, 0.30); g.fillEllipse(15, 13, 32, 26);
-      g.fillStyle(0xd84315, 1);                                    // flame mane licking backward
+      g.fillStyle(0x80d8ff, 0.22); g.fillEllipse(15, 13, 32, 26);
+      g.fillStyle(0x4fc3f7, 0.75);                                 // wispy mane drifting backward
       g.fillTriangle(10, 4, 0, 0, 6, 9); g.fillTriangle(10, 22, 0, 26, 6, 17); g.fillTriangle(8, 13, 0, 13, 6, 10);
-      g.fillStyle(0xff6d00, 1); g.fillTriangle(32, 13, 7, 3, 7, 23);
-      g.fillStyle(0xffab00, 1); g.fillTriangle(27, 13, 10, 7, 10, 19);
-      g.fillStyle(0xfff3e0, 1); g.fillTriangle(22, 13, 12, 10, 12, 16);
-      g.fillStyle(0xffff8d, 1); g.fillCircle(18, 8, 2.2); g.fillCircle(18, 18, 2.2);
-      g.fillStyle(0xbf360c, 1); g.fillCircle(18.6, 8, 1); g.fillCircle(18.6, 18, 1);
+      g.fillStyle(0x81d4fa, 0.85); g.fillTriangle(32, 13, 7, 3, 7, 23);
+      g.fillStyle(0xb3e5fc, 0.9); g.fillTriangle(27, 13, 10, 7, 10, 19);
+      g.fillStyle(0xe1f5fe, 0.95); g.fillTriangle(22, 13, 12, 10, 12, 16);
+      g.fillStyle(0xffffff, 1); g.fillCircle(18, 8, 2.2); g.fillCircle(18, 18, 2.2);
+      g.fillStyle(0x0277bd, 1); g.fillCircle(18.6, 8, 1); g.fillCircle(18.6, 18, 1);
     });
     W('dragon_body', 22, 22, (g) => {
-      g.fillStyle(0xff3d00, 0.30); g.fillCircle(11, 11, 11);
-      g.fillStyle(0xd84315, 1); g.fillTriangle(11, 4, 0, 2, 7, 11); g.fillTriangle(11, 18, 0, 20, 7, 11);   // flames trailing
-      g.fillStyle(0xff6d00, 1); g.fillCircle(12, 11, 6);
-      g.fillStyle(0xffab00, 1); g.fillCircle(13, 11, 3.6);
-      g.fillStyle(0xfff3e0, 1); g.fillCircle(13.5, 11, 1.6);
+      g.fillStyle(0x80d8ff, 0.22); g.fillCircle(11, 11, 11);
+      g.fillStyle(0x4fc3f7, 0.7); g.fillTriangle(11, 4, 0, 2, 7, 11); g.fillTriangle(11, 18, 0, 20, 7, 11);   // wisps trailing
+      g.fillStyle(0x81d4fa, 0.8); g.fillCircle(12, 11, 6);
+      g.fillStyle(0xb3e5fc, 0.9); g.fillCircle(13, 11, 3.6);
+      g.fillStyle(0xe1f5fe, 1); g.fillCircle(13.5, 11, 1.6);
     });
   }
 };
@@ -50,7 +50,7 @@ Object.assign(ALLY_TYPES, {
   },
   auraDragon: {
     tex: 'dragon_head', tailTex: 'dragon_body', scale: 1.3,
-    hp: 9999, speed: 540, turn: 11, size: 30, segments: 3, spacing: 14,
+    hp: 9999, speed: 280, turn: 6, size: 30, segments: 3, spacing: 14, hover: true,   // way slower (was 540 / 11); hovers by you when idle
     biteDamage: 30, biteCdMs: 300, biteKnockback: 220, ignite: { ms: 2000, tick: 3 },
     lifeMs: 5000, lifePerSub: { sub: 'Monk', ms: 1000 }, max: 1, seekRange: 900, invulnMs: 99999
   }
@@ -243,8 +243,8 @@ Object.assign(SKILL_TYPES, {
   },
   /* Monk mega */
   auraDragon: {
-    name: 'Aura Dragon', short: 'DRGN', kind: 'summon', mega: true, megaColor: 0xffb300, class: 'melee', sub: 'Monk', price: 140, postBoss: POST_BOSS_2,
-    desc: 'MEGA SPELL (all 100 mana). Your aura\ntakes the shape of a fire dragon that\nhunts for 5 s, +1 s per Monk item you\nhave equipped (30 per bite + a small\nburn, can\'t be hurt).', manaCost: 100, cooldownMs: 26000, ally: 'auraDragon', count: 1
+    name: 'Aura Dragon', short: 'DRGN', kind: 'summon', mega: true, megaColor: 0x4fc3f7, class: 'melee', sub: 'Monk', price: 140, postBoss: POST_BOSS_2,
+    desc: 'MEGA SPELL (all 100 mana). Your aura\ntakes the shape of a spectral dragon that\nhunts for 5 s, +1 s per Monk item you\nhave equipped (30 per bite + a small\nburn, can\'t be hurt).', manaCost: 100, cooldownMs: 26000, ally: 'auraDragon', count: 1
   }
 });
 // summon skills are mega too sometimes

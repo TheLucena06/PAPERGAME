@@ -185,6 +185,41 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - scene.incenses[{ x, y, def, owner, until }]. IncenseMixin: players inside get p.inIncense = def (Stats.build wrapped:
   +dodge / +crit; recalcStats only when it changes); enemies inside get enemies.slow(e, 250, pct) every frame
   (slowMul also slows their attack timers).
+## v3.10.7 tech: ★★★★ Monk robes
+- armor.manaOnPunch: WeaponSystem.meleeArc is wrapped (ctx.hitEnemy swapped for the call to see if anything got hit).
+- armor.spiritBurst: MonkRobeMixin.updateMonkRobes counts every drop of p.mana (p.lastManaSeen) and bursts per 100.
+- armor.counter: onDodge sets p.counterUntil; the meleeArc wrapper sets critChance 1 for that call, stuns what it hit.
+- armor.dodgeCdMs: main.js onPlayerHit → MonkRobes.onDodge on 'dodge'. stats.stunOnHit above 1 multiplies the
+  stun-on-hit time (Focus Robe 1.6).
+## v3.10.6 tech: Deflecting Scroll
+- p.deflect = { until, stored[], ready }. main.js onEnemyBulletHitsPlayer → this.deflectAbsorb(player, bullet) before
+  takeHit; every other projectile is caught by deflectCatchOthers each frame (hazards 'lob'/'bomb', chefKnives /
+  chefPlatters / chefHooks with a one-frame lookahead, the Captain's e.cSword via its hitCd). After `until` → ready; the next attack press (rising edge) → deflectRelease
+  (player bullets with texture 'reflect', marked reflected).
+## v3.10.5 tech: Bamboo Staff
+- Any melee def with `interrupts: true` gets MonkScrolls.interrupt on hit (like type 'fist'). Held look: hud style 'bamboo'.
+
+## v3.10.4 tech: hover allies
+- ALLY_TYPES[x].hover (Aura Dragon): with no target the goal is a point behind the owner (opposite their aim) with a
+  slow bob, and speed scales down near the goal (min ×0.08 idle, ×0.45 near a target). allies.js.
+## v3.10.3 tech: Monk interrupt
+- WeaponSystem.meleeArc → MonkScrolls.interrupt for weapons with type 'fist': enemy state matching
+  MonkScrolls.CHARGE_UP (windup / cast / summon / charge / *Wind / *Tell) → enemies.stun(e, 200) (drops the attack) +
+  attackCdMs ≥ 700. Bosses, boss parts and mini-bosses are skipped.
+## v3.10.2 tech: 4th Aura Scroll (js/aurasphere.js, id auraScroll4)
+- Weapon kind 'auraSphere': w.sphere = { x, y, holdMs, tickMs, owner } while attack is held (also in
+  scene.auraSpheres for drawing); AuraSphere.target = mouse world point (controller.pointer.positionToCamera) for
+  mouse players, else player + aim × padDist. Release or out of mana (sphere.manaPerSec) → AuraSphere.pop.
+## v3.10.1 tech: barrage (js/martial4.js)
+- A melee def with `barrage` takes Martial4.update instead of WEAPON_BEHAVIORS.melee (wrapped): w.holdMs counts the
+  hold; each punch is a WeaponSystem.meleeArc with the def; on release after barrage.finisherMs, meleeArc with the
+  finisher (stunMs goes through ctx.stunEnemy). Visuals: Martial4Mixin.
+## v3.10 tech: knots (js/roperobe.js)
+- Knot.add(scene, e, knotDef): e.knots, e.knotUntil, e.knotCdMul (EnemyManager.update: attackCdMs ticks × it),
+  e.knotSpdMul (e.spd × it); damage = e.dmgMul scaled in place (undone by Knot.clear). RopeMixin.updateRope clears
+  expired knots and draws them.
+- onPlayerHit: knotDodgeCheck runs first (the extra dodge vs a knotted attacker: Player.takeHit is wrapped to save
+  hp/burn before the hit, so a "dodge" gives them back), then knotHitCheck adds a knot. The stun = stats.stunOnHit.
 
 ## v3.9.3 tech: blind (js/armorshine.js)
 - `e.blindUntil` (scene time): EnemyManager.findNearestAlive is wrapped to return null for a blinded enemy, so it

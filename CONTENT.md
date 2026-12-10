@@ -25,6 +25,63 @@
   +15% dodge and +10% crit chance. Enemies inside move AND attack 35% slower (easier to land punches). One incense
   per player (a new one replaces the old). Bosses' body parts aren't slowed.
 - 30 mana, 14 s cooldown, 80 coins. Crit +10% is the owner's; everything else PLACEHOLDER.
+## v3.10.7 – Spiritual Robe + Focus Robe (new ★★★★ Monk armors, owner's designs) – js/monkrobes.js
+- Spiritual Robe: def 20%, +40 max mana, +80% mana regen, skill cooldowns -25%. Every punch that lands with a Monk weapon
+  gives 3 mana back (not the Aura Scrolls: they spend mana).
+- Focus Robe: def 15%, +15% speed, dodge 35%, +35% attack speed. Enemies that hit you are stunned like with the Amulet / Rope
+  Robe, but 60% longer. Every dodge takes 4 s off both skill cooldowns ("-4s").
+- SPIRIT BURST (Spiritual Robe, owner's pick): every 100 mana you spend, any way (spells, aura shots, the 4th Aura
+  Scroll's drain...), releases a pulse around you: 40 damage, 150 px, big push (PLACEHOLDER). Little cyan flames
+  around you fill up toward the next one.
+- COUNTER (Focus Robe, owner's pick): after a dodge, your next melee hit (within 4 s) is a sure crit (x2) and stuns
+  for 1 s ("Counter!"; PLACEHOLDER times). A teal glint circles you while it's ready.
+- 200 coins each; every number but the 4 s is a PLACEHOLDER.
+## v3.10.6 – Deflecting Scroll (new ★★ Monk skill, owner's design) – js/deflect.js
+- For 5 s you CATCH every enemy projectile that reaches you, with no damage: shots of every kind (burning ones
+  don't burn), Bomber / Mechanical Bomber bombs (in the air or on the floor next to you), the Chef crew's knives,
+  platters and hooks, and the Captain's thrown sword (it still flies back to him, it just can't cut you). A paper seal spins
+  around you; the caught shots circle you. When the 5 s are up, your next attack throws them all back into the
+  enemies (shared out among the nearest, x1.5 damage each, PLACEHOLDER). Caught nothing = nothing happens.
+- 50 mana, 18 s cooldown (owner). Up to 30 shots, 80 coins (PLACEHOLDERS).
+## v3.10.5 – Bamboo Staff (new ★ Monk weapon, owner's design)
+- A long bamboo pole: 18 per hit, up to 2 enemies, medium reach (92 px; fists reach 46-62), 420 ms. Like the Monk's
+  punches, hitting an enemy that is winding up / telegraphing an attack cancels it (0.2 s stun, 0.7 s before it may
+  attack again; not bosses). 40 coins. All numbers PLACEHOLDERS ("medium range, mediocre damage").
+
+## v3.10.4 – Aura Dragon + Aura Dashing: spectral light blue, calmer dragon (owner)
+- Aura Dragon: now a pale light-blue spectral dragon (was fiery orange), and WAY slower: 280 speed (was 540), turns
+  about half as fast. When there's nothing to hunt it hovers behind your shoulder, drifting gently up and down and
+  looking where you look (it used to circle you at full speed). It also eases off near enemies instead of looping
+  around them. Same bites (30 + the small burn), same duration. Mega-spell flash: light blue.
+- Scroll of Aura Dashing: its aura, flames and dash blasts are spectral light blue too. The Aura Scrolls keep their
+  yellow / orange.
+## v3.10.3 – Monk close-range pass (owner)
+- Monk punches CANCEL charge-ups: hitting a regular enemy with a Monk fist weapon while it winds up / telegraphs / casts
+  an attack stuns it 0.2 s (the attack is lost) and it can't attack again for 0.7 s ("Interrupted"). Not bosses or
+  mini-bosses (PLACEHOLDER times).
+- Aura Scrolls nerfed (they were melee + free ranged damage): punches -25% (1st 24 → 18, 2nd 28 → 21, 3rd 32 → 24),
+  mana per aura shot +40% (5 → 7, 6 → 8, 7 → 10). The shots themselves are unchanged. (PLACEHOLDER amounts.)
+- Scroll of Failed Anger Management fixed: swings 26 → 36 (★★★ level, like the 3rd Martial Arts Scroll) and its
+  paper sheets now fall ONTO the enemy you hit (0-28 px instead of 45-95 px away, where they mostly missed).
+## v3.10.2 – 4th Aura Scroll (new ★★★★ Monk weapon, owner's design) – js/aurasphere.js
+- Hold attack: an aura sphere floats where you aim (the mouse cursor; gamepad / phone: 170 px along your aim) and
+  hits every enemy it touches (8 every 0.2 s). Let go: it POPS, an area hit that grows the longer you held: from
+  20 damage / 60 px to 130 / 140 px at 3 s (a ring on the sphere fills up; full = it glows). It grows while charging.
+- It lives on mana: 15 mana a second while held; out of mana = it pops. ★★★★, 200 coins; all numbers but the tier
+  PLACEHOLDERS. Swapping weapons or leaving the room drops the sphere without a pop.
+## v3.10.1 – 4th Martial Arts Scroll (new Monk weapon, owner's design) – js/martial4.js
+- Hold attack: a barrage of very quick close-range punches (12 each, one every 80 ms = 150 per second before attack
+  speed, up to 3 enemies, reach 54). A ring around you fills while you keep it up.
+- Kept it up for 2.5 s (the ring glows)? Let go: a kick in front of you (120, up to 6 enemies, huge knockback,
+  stun 1.6 s). Let go earlier: nothing.
+- ★★★★, 200 coins; all numbers but the 2.5 s are PLACEHOLDERS.
+## v3.10 – Rope Robe (new ★★★ Monk armor, owner's design) – js/roperobe.js
+- Def 15%, dodge 20%, +20 max mana, +40% mana regen, +20% attack speed (Monk weapons: +40% and +30% damage).
+- Enemies that hit you get stunned (like the Amulet Robe) and KNOTTED: a stack, up to 6, lasting 40 s (each new knot
+  refreshes it). Per knot (PLACEHOLDER values; at 6 knots in brackets): the enemy attacks slower (attack cooldowns
+  tick 12% slower per knot [x0.58]), deals 5% less damage [-30%], moves 3% slower [-18%], and you dodge ITS hits 4%
+  more often [+24%, on top of your dodge]. Knots show as a rope around the enemy + one little knot each.
+- 140 coins (PLACEHOLDER). Not on bosses' body parts.
 
 ## v3.9.3 – Armor Shine (new ★★★ Knight skill, owner's design) – js/armorshine.js
 - Your armor flashes: every enemy within 4.5 tiles (288 px) of you is BLINDED. A blinded enemy can't see you and

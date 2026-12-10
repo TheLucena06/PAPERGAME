@@ -95,20 +95,20 @@ const WEAPON_TYPES = {
   auraScroll1: {
     name: '1st Aura Scroll', short: 'AUR1', kind: 'melee', class: 'melee', sub: 'Monk', type: 'fist',
     price: 40, minLevel: 3,
-    desc: 'Punches (24, up to 2 enemies). Each punch\nalso costs 5 mana and launches an aura fist\n(18 dmg, pierces 3). No mana = plain punches.',
-    damage: 24, range: 46, arcDeg: 90, cooldownMs: 380, maxTargets: 2,
+    desc: 'Light punches (18, up to 2 enemies). Each\npunch also costs 7 mana and launches an aura\nfist (18 dmg, pierces 3). No mana = punches.',
+    damage: 18, range: 46, arcDeg: 90, cooldownMs: 380, maxTargets: 2,
     knockback: 140, knockbackMs: 80, swingFxMs: 90,
-    auraShot: { manaCost: 5, damage: 18, speed: 430, lifetimeMs: 420, pierce: 3, texture: 'aurafist' },
+    auraShot: { manaCost: 7, damage: 18, speed: 430, lifetimeMs: 420, pierce: 3, texture: 'aurafist' },
     spinKick: { damage: 40, range: 70, arcDeg: 270, knockback: 520, knockbackMs: 200, stunMs: 1000, cooldownMs: 2000, doubleTapMs: 280 },
     visual: { style: 'fist', color: 0xfff59d, outline: 0xf57f17, swing: 0xffee58, aura: 0xffd54f }
   },
   auraScroll2: {
     name: '2nd Aura Scroll', short: 'AUR2', kind: 'melee', class: 'melee', sub: 'Monk', type: 'fist',
     price: 85, postBoss: POST_BOSS_1,
-    desc: 'Punches (28). Each punch also costs 6 mana\nand launches a homing aura sphere (24 dmg).\nDouble-tap: spin kick.',
-    damage: 28, range: 50, arcDeg: 90, cooldownMs: 380, maxTargets: 2,
+    desc: 'Light punches (21). Each punch also costs\n8 mana and launches a homing aura sphere\n(24 dmg). Double-tap: spin kick.',
+    damage: 21, range: 50, arcDeg: 90, cooldownMs: 380, maxTargets: 2,
     knockback: 150, knockbackMs: 80, swingFxMs: 90,
-    auraShot: { manaCost: 6, damage: 24, speed: 340, lifetimeMs: 1300, pierce: 0, homing: 5.5, texture: 'auraorb' },
+    auraShot: { manaCost: 8, damage: 24, speed: 340, lifetimeMs: 1300, pierce: 0, homing: 5.5, texture: 'auraorb' },
     spinKick: { damage: 50, range: 75, arcDeg: 270, knockback: 540, knockbackMs: 200, stunMs: 1000, cooldownMs: 1900, doubleTapMs: 280 },
     visual: { style: 'fist', color: 0xfff9c4, outline: 0xff6f00, swing: 0xffca28, aura: 0xffa000 }
   },
@@ -242,10 +242,10 @@ const WEAPON_TYPES = {
   auraScroll3: {
     name: '3rd Aura Scroll', short: 'AUR3', kind: 'melee', class: 'melee', sub: 'Monk', type: 'fist',
     price: 135, postBoss: POST_BOSS_2,
-    desc: 'Punches (32). Each punch also costs 7 mana\nand launches TWO homing aura spheres\n(26 each, pierce 1). Double-tap: spin kick.',
-    damage: 32, range: 54, arcDeg: 95, cooldownMs: 380, maxTargets: 2,
+    desc: 'Light punches (24). Each punch also costs\n10 mana and launches TWO homing aura\nspheres (26 each, pierce 1). Double-tap:\nspin kick.',
+    damage: 24, range: 54, arcDeg: 95, cooldownMs: 380, maxTargets: 2,
     knockback: 160, knockbackMs: 80, swingFxMs: 90,
-    auraShot: { manaCost: 7, damage: 26, speed: 360, lifetimeMs: 1400, pierce: 1, homing: 6, count: 2, spreadDeg: 26, texture: 'auraorb' },
+    auraShot: { manaCost: 10, damage: 26, speed: 360, lifetimeMs: 1400, pierce: 1, homing: 6, count: 2, spreadDeg: 26, texture: 'auraorb' },
     spinKick: { damage: 60, range: 80, arcDeg: 270, knockback: 560, knockbackMs: 200, stunMs: 1100, cooldownMs: 1800, doubleTapMs: 280 },
     visual: { style: 'fist', color: 0xfffde7, outline: 0xe65100, swing: 0xffd740, aura: 0xff6d00 }
   },
@@ -806,6 +806,7 @@ const WeaponSystem = {
       if (h.hex && e.active) GearFx.hex(ctx.enemies, e, h.hex, p);                  // Gargoyle Claw: every hit hexes
       if (h.wallStun && e.active && ctx.enemies.wallStun) ctx.enemies.wallStun(e, (h.knockbackMs || 140) + 60, h.wallStun);   // knocked into a wall = stunned
       if (h.paperSheets && typeof MonkScrolls !== 'undefined') MonkScrolls.sheets(ctx, e, p, h.paperSheets);         // Scroll of Failed Anger Management
+      if (wd && (wd.type === 'fist' || wd.interrupts) && e.active && typeof MonkScrolls !== 'undefined') MonkScrolls.interrupt(ctx, e, p);  // Monk punches (+ Bamboo Staff) cancel charge-ups
       // Hunter Knife: chance to Injure (bleed + slow)
       if (h.injure && e.active && !e.isBossPart && Math.random() < h.injure.chance) {
         const inj = h.injure;

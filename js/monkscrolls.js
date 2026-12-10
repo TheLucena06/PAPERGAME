@@ -19,20 +19,30 @@ SKILL_TYPES.auraDashing = {
 
 SKILL_BEHAVIORS.auraDashing = function (p, d, ctx) {
   p.auraDash = { until: ctx.scene.time.now + d.durationMs, def: d };
-  ctx.fx(p.sprite.x, p.sprite.y, 50, 0xffb74d, 260);
+  ctx.fx(p.sprite.x, p.sprite.y, 50, 0x4fc3f7, 260);   // spectral light blue (owner)
   return true;
 };
 
 WEAPON_TYPES.angerScroll = {
   name: 'Scroll of Failed Anger Management', short: 'ANGR', kind: 'melee', class: 'melee', sub: 'Monk', type: 'scroll',
   price: 140, postBoss: POST_BOSS_2, blueprint: 'angerScroll',                                     // price: PLACEHOLDER
-  desc: 'A paper scroll, swung in anger (26).\nEvery hit sends 2 paper sheets flying:\nthey flutter down and hit whatever\nthey land on (12 each).',
+  desc: 'A paper scroll, swung in anger (36).\nEvery hit throws 2 paper sheets up: they\nflutter down onto the enemy (12 each,\nalso hitting anyone next to it).',
   // all numbers PLACEHOLDER
-  damage: 26, range: 66, arcDeg: 120, cooldownMs: 400, maxTargets: 3, knockback: 200, knockbackMs: 100, swingFxMs: 120,
-  paperSheets: { count: 2, damage: 12, radius: 30, flyMs: 650, minDist: 45, maxDist: 95, max: 24 },
+  damage: 36, range: 66, arcDeg: 120, cooldownMs: 400, maxTargets: 3, knockback: 200, knockbackMs: 100, swingFxMs: 120,
+  paperSheets: { count: 2, damage: 12, radius: 30, flyMs: 650, minDist: 0, maxDist: 28, max: 24 },   // land on / right next to the enemy
   visual: { style: 'scrollClub', color: 0xfff8e1, shade: 0xd7ccc8, ink: 0x5d4037, ribbon: 0xc62828, swing: 0xffe0b2 }
 };
 BLUEPRINT_TYPES.angerScroll = { name: 'Scroll of Failed Anger Management', from: ['champion', 'mimic', 'boss'] };
+
+// Bamboo Staff (★ Monk weapon, owner's design, Dec 2026): medium reach, mediocre damage, and it cancels enemy
+// charge-ups like the Monk's punches (`interrupts`). Numbers: PLACEHOLDER.
+WEAPON_TYPES.bambooStaff = {
+  name: 'Bamboo Staff', short: 'BMBO', kind: 'melee', class: 'melee', sub: 'Monk', type: 'staff', price: 40,      // price: PLACEHOLDER
+  desc: 'A long bamboo pole (18, up to 2 enemies,\nmedium reach). Hitting an enemy that is\nwinding up an attack cancels it.',
+  damage: 18, range: 92, arcDeg: 70, cooldownMs: 420, maxTargets: 2, knockback: 170, knockbackMs: 110, swingFxMs: 140,
+  interrupts: true,
+  visual: { style: 'bamboo', length: 54, color: 0x9ccc65, dark: 0x558b2f, node: 0x33691e, swing: 0xc5e1a5 }
+};
 
 const MonkScrolls = {
   // a melee hit with a paperSheets weapon: sheets pop off the enemy and flutter down around it
@@ -45,6 +55,16 @@ const MonkScrolls = {
       if (sc.rooms.solidAt(tx, ty)) { tx = e.x + Math.cos(a) * 20; ty = e.y + Math.sin(a) * 20; }
       list.push({ x0: e.x, y0: e.y, x1: tx, y1: ty, born: sc.time.now, ps: ps, owner: p, landed: false, rot: Math.random() * 6, spin: (Math.random() < 0.5 ? -1 : 1) * (4 + Math.random() * 4) });
     }
+  },
+  // Monk punches cancel charge-up attacks (windups, tells, casts) of regular enemies: a short stun cancels the attack,
+  // and it can't start again right away (PLACEHOLDER: 0.2 s stun, 0.7 s before it may attack again)
+  CHARGE_UP: /^(windup|cast|summon|charge)$|Wind$|[Tt]ell$/,
+  interrupt(ctx, e, p) {
+    if (!e.state || !this.CHARGE_UP.test(e.state) || e.isBossPart || (e.def && (e.def.boss || e.def.bossPart || e.def.miniBoss))) return;
+    ctx.enemies.stun(e, 200);
+    e.attackCdMs = Math.max(e.attackCdMs || 0, 700);
+    const sc = ctx.scene;
+    if (sc.hud && sc.hud.floatText) sc.hud.floatText(e.x, e.y - ((e.def && e.def.size) || 20) / 2 - 12, 'Interrupted', '#ef6c00');
   },
   blast(p, d, ctx) {
     const b = d.blast, x = p.sprite.x, y = p.sprite.y, list = ctx.enemies.targets(), dmg = Math.round(b.damage * p.stats.damageMul);
@@ -88,10 +108,10 @@ const MonkScrollMixin = {
       p.wasDashing = dashing;
       if (p.auraDash && p.alive !== false) {                     // the aura while it lasts (flickers in the last 2 s)
         const left = p.auraDash.until - now, a = left < 2000 ? 0.5 + 0.5 * Math.sin(now / 60) : 1;
-        top.lineStyle(2, 0xffb74d, 0.55 * a); top.strokeCircle(p.sprite.x, p.sprite.y, 20 + 2 * Math.sin(now / 120));
+        top.lineStyle(2, 0x4fc3f7, 0.6 * a); top.strokeCircle(p.sprite.x, p.sprite.y, 20 + 2 * Math.sin(now / 120));
         for (let k = 0; k < 4; k++) {
           const ang = now / 300 + k * Math.PI / 2, fx = p.sprite.x + Math.cos(ang) * 20, fy = p.sprite.y + Math.sin(ang) * 20;
-          top.fillStyle(0xffcc80, 0.8 * a); top.fillTriangle(fx - 3, fy + 2, fx + 3, fy + 2, fx, fy - 7);
+          top.fillStyle(0xb3e5fc, 0.8 * a); top.fillTriangle(fx - 3, fy + 2, fx + 3, fy + 2, fx, fy - 7);
         }
       }
     }
@@ -101,12 +121,12 @@ const MonkScrollMixin = {
       const b = B[i], t = (now - b.born) / 380;
       if (t >= 1) { B.splice(i, 1); continue; }
       const rr = b.r * (0.3 + 0.7 * t);
-      g.fillStyle(0xffb74d, 0.22 * (1 - t)); g.fillCircle(b.x, b.y, rr);
-      top.lineStyle(5, 0xffa726, 0.85 * (1 - t)); top.strokeCircle(b.x, b.y, rr);
-      top.lineStyle(2, 0xfff3e0, 0.9 * (1 - t)); top.strokeCircle(b.x, b.y, rr * 0.8);
+      g.fillStyle(0x80d8ff, 0.22 * (1 - t)); g.fillCircle(b.x, b.y, rr);
+      top.lineStyle(5, 0x4fc3f7, 0.85 * (1 - t)); top.strokeCircle(b.x, b.y, rr);
+      top.lineStyle(2, 0xe1f5fe, 0.9 * (1 - t)); top.strokeCircle(b.x, b.y, rr * 0.8);
       for (let k = 0; k < 8; k++) {
         const ang = k * Math.PI / 4 + 0.2, r0 = rr * 0.55, r1 = rr * 1.05;
-        top.lineStyle(2, 0xffcc80, 0.8 * (1 - t));
+        top.lineStyle(2, 0xb3e5fc, 0.8 * (1 - t));
         top.lineBetween(b.x + Math.cos(ang) * r0, b.y + Math.sin(ang) * r0, b.x + Math.cos(ang) * r1, b.y + Math.sin(ang) * r1);
       }
     }
