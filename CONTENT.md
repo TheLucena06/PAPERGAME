@@ -25,6 +25,11 @@
   gives 3 mana back (not the Aura Scrolls: they spend mana).
 - Focus Robe: def 15%, +15% speed, dodge 35%, +35% attack speed. Enemies that hit you are stunned like with the Amulet / Rope
   Robe, but 60% longer. Every dodge takes 4 s off both skill cooldowns ("-4s").
+- SPIRIT BURST (Spiritual Robe, owner's pick): every 100 mana you spend, any way (spells, aura shots, the 4th Aura
+  Scroll's drain...), releases a pulse around you: 40 damage, 150 px, big push (PLACEHOLDER). Little cyan flames
+  around you fill up toward the next one.
+- COUNTER (Focus Robe, owner's pick): after a dodge, your next melee hit (within 4 s) is a sure crit (x2) and stuns
+  for 1 s ("Counter!"; PLACEHOLDER times). A teal glint circles you while it's ready.
 - 200 coins each; every number but the 4 s is a PLACEHOLDER.
 
 ## v3.9.3 – Armor Shine (new ★★★ Knight skill, owner's design) – js/armorshine.js

@@ -517,6 +517,7 @@ class GameScene extends Phaser.Scene {
     this.setupMiner();                           // Mine Train, coal smudges (miner.js)
     this.setupGrave();                           // sections: the Necrotery graveyard (graveyard.js)
     this.setupChef();                            // the Royal Chef fight (chef.js)
+    this.setupMonkRobes();                       // Spirit Burst + Counter (monkrobes.js)
     this.setupTown();
     this.setupIrradiated();                      // the Irradiated: gas clouds, poison (irradiated.js)
     this.setupShine();                           // Armor Shine: flash + blinded enemies (armorshine.js)
@@ -1019,6 +1020,7 @@ class GameScene extends Phaser.Scene {
     this.chessRoom(room);
     this.graveRoom(room);
     this.townRoom(room);
+    this.monkRobesRoom(room);
     this.castleRoom(room);
     this.berserker4Room(room);
     this.catacombRoom(room);
@@ -1318,6 +1320,7 @@ class GameScene extends Phaser.Scene {
     this.necroView(dt);
     if (this.mode === 'play') this.updatePickups();
     this.updateHunter(dt);
+    this.updateMonkRobes(dt);
     this.updateBoulder(dt);
     this.updateChess(dt);
     this.updateMonkScrolls(dt);
@@ -1730,6 +1733,7 @@ Object.assign(GameScene.prototype, ChessMixin);   // chess.js
 Object.assign(GameScene.prototype, RunRoomsMixin, NecroMixin, TitanMixin, PickupMixin, HunterMixin, BoulderMixin, BerserkerMixin, CupidMixin, MinerMixin, RussiMixin, GraveMixin, TownMixin, KnightMixin, CatacombMixin, DebugRoomsMixin, StoryMixin);
 
 Object.assign(GameScene.prototype, DialogueMixin);   // dialogue.js
+Object.assign(GameScene.prototype, MonkRobeMixin);   // monkrobes.js
 
 class GameOverScene extends Phaser.Scene {
   constructor() { super('GameOverScene'); }
