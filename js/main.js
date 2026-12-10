@@ -518,6 +518,7 @@ class GameScene extends Phaser.Scene {
     this.setupMiner();                           // Mine Train, coal smudges (miner.js)
     this.setupGrave();                           // sections: the Necrotery graveyard (graveyard.js)
     this.setupChef();                            // the Royal Chef fight (chef.js)
+    this.setupMonkRobes();                       // Spirit Burst + Counter (monkrobes.js)
     this.setupTown();
     this.setupIrradiated();                      // the Irradiated: gas clouds, poison (irradiated.js)
     this.setupShine();                           // Armor Shine: flash + blinded enemies (armorshine.js)
@@ -1024,6 +1025,7 @@ class GameScene extends Phaser.Scene {
     this.martial4Room(room);
     this.graveRoom(room);
     this.townRoom(room);
+    this.monkRobesRoom(room);
     this.castleRoom(room);
     this.berserker4Room(room);
     this.auraSphereRoom(room);
@@ -1324,6 +1326,7 @@ class GameScene extends Phaser.Scene {
     this.necroView(dt);
     if (this.mode === 'play') this.updatePickups();
     this.updateHunter(dt);
+    this.updateMonkRobes(dt);
     this.updateBoulder(dt);
     this.updateChess(dt);
     this.updateMonkScrolls(dt);
@@ -1494,10 +1497,11 @@ class GameScene extends Phaser.Scene {
     this.thornsCheck(p, res, attacker);               // Thorn Armor
     this.hexCheck(p, res, attacker);                  // gargoyles hex you
     this.townHitCheck(p, res, attacker);              // Brigade Guards shove + restrain
-    if (res === 'dodge') this.hud.floatText(p.sprite.x, p.sprite.y - 26, 'Dodge', '#1565c0');
-    // Amulet Robe: whoever hits you gets stunned, shorter for tanky enemies
+    if (res === 'dodge') { this.hud.floatText(p.sprite.x, p.sprite.y - 26, 'Dodge', '#1565c0'); MonkRobes.onDodge(this, p); }   // Focus Robe: -4 s on skills
+    // Amulet Robe: whoever hits you gets stunned, shorter for tanky enemies (stunOnHit > 1 = longer: Focus Robe)
     if (p.stats.stunOnHit > 0 && attacker && attacker.active && attacker.isEnemy) {
-      const ms = Math.max(150, Math.min(1000, 800 * 35 / attacker.maxHp));
+      const k = Math.max(1, p.stats.stunOnHit);
+      const ms = Math.max(150 * k, Math.min(1000 * k, 800 * k * 35 / attacker.maxHp));
       this.enemies.stun(attacker, ms);
     }
   }
@@ -1744,6 +1748,7 @@ Object.assign(GameScene.prototype, Martial4Mixin);   // martial4.js
 Object.assign(GameScene.prototype, RunRoomsMixin, NecroMixin, TitanMixin, PickupMixin, HunterMixin, BoulderMixin, BerserkerMixin, CupidMixin, MinerMixin, RussiMixin, GraveMixin, TownMixin, KnightMixin, CatacombMixin, DebugRoomsMixin, StoryMixin);
 
 Object.assign(GameScene.prototype, DialogueMixin);   // dialogue.js
+Object.assign(GameScene.prototype, MonkRobeMixin);   // monkrobes.js
 
 class GameOverScene extends Phaser.Scene {
   constructor() { super('GameOverScene'); }

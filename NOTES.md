@@ -181,6 +181,12 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## v3.10.7 tech: ★★★★ Monk robes
+- armor.manaOnPunch: WeaponSystem.meleeArc is wrapped (ctx.hitEnemy swapped for the call to see if anything got hit).
+- armor.spiritBurst: MonkRobeMixin.updateMonkRobes counts every drop of p.mana (p.lastManaSeen) and bursts per 100.
+- armor.counter: onDodge sets p.counterUntil; the meleeArc wrapper sets critChance 1 for that call, stuns what it hit.
+- armor.dodgeCdMs: main.js onPlayerHit → MonkRobes.onDodge on 'dodge'. stats.stunOnHit above 1 multiplies the
+  stun-on-hit time (Focus Robe 1.6).
 ## v3.10.6 tech: Deflecting Scroll
 - p.deflect = { until, stored[], ready }. main.js onEnemyBulletHitsPlayer → this.deflectAbsorb(player, bullet) before
   takeHit; every other projectile is caught by deflectCatchOthers each frame (hazards 'lob'/'bomb', chefKnives /

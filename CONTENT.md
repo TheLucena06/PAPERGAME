@@ -20,6 +20,17 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.10.7 – Spiritual Robe + Focus Robe (new ★★★★ Monk armors, owner's designs) – js/monkrobes.js
+- Spiritual Robe: def 20%, +40 max mana, +80% mana regen, skill cooldowns -25%. Every punch that lands with a Monk weapon
+  gives 3 mana back (not the Aura Scrolls: they spend mana).
+- Focus Robe: def 15%, +15% speed, dodge 35%, +35% attack speed. Enemies that hit you are stunned like with the Amulet / Rope
+  Robe, but 60% longer. Every dodge takes 4 s off both skill cooldowns ("-4s").
+- SPIRIT BURST (Spiritual Robe, owner's pick): every 100 mana you spend, any way (spells, aura shots, the 4th Aura
+  Scroll's drain...), releases a pulse around you: 40 damage, 150 px, big push (PLACEHOLDER). Little cyan flames
+  around you fill up toward the next one.
+- COUNTER (Focus Robe, owner's pick): after a dodge, your next melee hit (within 4 s) is a sure crit (x2) and stuns
+  for 1 s ("Counter!"; PLACEHOLDER times). A teal glint circles you while it's ready.
+- 200 coins each; every number but the 4 s is a PLACEHOLDER.
 ## v3.10.6 – Deflecting Scroll (new ★★ Monk skill, owner's design) – js/deflect.js
 - For 5 s you CATCH every enemy projectile that reaches you, with no damage: shots of every kind (burning ones
   don't burn), Bomber / Mechanical Bomber bombs (in the air or on the floor next to you), the Chef crew's knives,
