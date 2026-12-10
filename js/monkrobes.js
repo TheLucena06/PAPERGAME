@@ -9,14 +9,14 @@
 Object.assign(ARMOR_TYPES, {
   spiritualRobe: {
     name: 'Spiritual Robe', short: 'SPRT', class: 'melee', sub: 'Monk', price: 200, postBoss: POST_BOSS_3,   // price: PLACEHOLDER
-    desc: '+40 max mana, +80% mana regen, skill\ncooldowns -25%. Every punch that lands\nwith a Monk weapon gives back 3 mana\n(not the Aura Scrolls).',
-    mods: { maxMana: 40, manaRegenMul: 0.80, skillCooldownMul: -0.25 },                                   // PLACEHOLDER
+    desc: 'Def 20%, +40 max mana, +80% mana regen,\nskill cooldowns -25%. Every punch that\nlands with a Monk weapon gives back\n3 mana (not the Aura Scrolls).',
+    mods: { defense: 0.20, maxMana: 40, manaRegenMul: 0.80, skillCooldownMul: -0.25 },                                   // PLACEHOLDER
     manaOnPunch: 3                                                                                         // PLACEHOLDER
   },
   focusRobe: {
     name: 'Focus Robe', short: 'FOCS', class: 'melee', sub: 'Monk', price: 200, postBoss: POST_BOSS_3,      // price: PLACEHOLDER
-    desc: '+15% speed, dodge 35%, +35% attack speed.\nEnemies that hit you are stunned, 60%\nlonger than with other robes. Every dodge\ntakes 4 s off your skill cooldowns.',
-    mods: { moveSpeedMul: 0.15, dodgeChance: 0.35, attackSpeedMul: 0.35, stunOnHit: 1.6 },               // PLACEHOLDER (but the stun + 4 s)
+    desc: 'Def 15%, +15% speed, dodge 35%, +35% atk\nspeed. Enemies that hit you are stunned,\n60% longer than with other robes. Every\ndodge takes 4 s off your skill cooldowns.',
+    mods: { defense: 0.15, moveSpeedMul: 0.15, dodgeChance: 0.35, attackSpeedMul: 0.35, stunOnHit: 1.6 },               // PLACEHOLDER (but the stun + 4 s)
     dodgeCdMs: 4000                                                                                        // owner
   }
 });
