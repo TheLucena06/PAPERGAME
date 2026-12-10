@@ -26,10 +26,10 @@ SKILL_BEHAVIORS.auraDashing = function (p, d, ctx) {
 WEAPON_TYPES.angerScroll = {
   name: 'Scroll of Failed Anger Management', short: 'ANGR', kind: 'melee', class: 'melee', sub: 'Monk', type: 'scroll',
   price: 140, postBoss: POST_BOSS_2, blueprint: 'angerScroll',                                     // price: PLACEHOLDER
-  desc: 'A paper scroll, swung in anger (26).\nEvery hit sends 2 paper sheets flying:\nthey flutter down and hit whatever\nthey land on (12 each).',
+  desc: 'A paper scroll, swung in anger (36).\nEvery hit throws 2 paper sheets up: they\nflutter down onto the enemy (12 each,\nalso hitting anyone next to it).',
   // all numbers PLACEHOLDER
-  damage: 26, range: 66, arcDeg: 120, cooldownMs: 400, maxTargets: 3, knockback: 200, knockbackMs: 100, swingFxMs: 120,
-  paperSheets: { count: 2, damage: 12, radius: 30, flyMs: 650, minDist: 45, maxDist: 95, max: 24 },
+  damage: 36, range: 66, arcDeg: 120, cooldownMs: 400, maxTargets: 3, knockback: 200, knockbackMs: 100, swingFxMs: 120,
+  paperSheets: { count: 2, damage: 12, radius: 30, flyMs: 650, minDist: 0, maxDist: 28, max: 24 },   // land on / right next to the enemy
   visual: { style: 'scrollClub', color: 0xfff8e1, shade: 0xd7ccc8, ink: 0x5d4037, ribbon: 0xc62828, swing: 0xffe0b2 }
 };
 BLUEPRINT_TYPES.angerScroll = { name: 'Scroll of Failed Anger Management', from: ['champion', 'mimic', 'boss'] };
@@ -45,6 +45,16 @@ const MonkScrolls = {
       if (sc.rooms.solidAt(tx, ty)) { tx = e.x + Math.cos(a) * 20; ty = e.y + Math.sin(a) * 20; }
       list.push({ x0: e.x, y0: e.y, x1: tx, y1: ty, born: sc.time.now, ps: ps, owner: p, landed: false, rot: Math.random() * 6, spin: (Math.random() < 0.5 ? -1 : 1) * (4 + Math.random() * 4) });
     }
+  },
+  // Monk punches cancel charge-up attacks (windups, tells, casts) of regular enemies: a short stun cancels the attack,
+  // and it can't start again right away (PLACEHOLDER: 0.2 s stun, 0.7 s before it may attack again)
+  CHARGE_UP: /^(windup|cast|summon|charge)$|Wind$|[Tt]ell$/,
+  interrupt(ctx, e, p) {
+    if (!e.state || !this.CHARGE_UP.test(e.state) || e.isBossPart || (e.def && (e.def.boss || e.def.bossPart || e.def.miniBoss))) return;
+    ctx.enemies.stun(e, 200);
+    e.attackCdMs = Math.max(e.attackCdMs || 0, 700);
+    const sc = ctx.scene;
+    if (sc.hud && sc.hud.floatText) sc.hud.floatText(e.x, e.y - ((e.def && e.def.size) || 20) / 2 - 12, 'Interrupted', '#ef6c00');
   },
   blast(p, d, ctx) {
     const b = d.blast, x = p.sprite.x, y = p.sprite.y, list = ctx.enemies.targets(), dmg = Math.round(b.damage * p.stats.damageMul);

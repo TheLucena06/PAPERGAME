@@ -20,6 +20,14 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.10.3 – Monk close-range pass (owner)
+- Monk punches CANCEL charge-ups: hitting a regular enemy with a Monk fist weapon while it winds up / telegraphs / casts
+  an attack stuns it 0.2 s (the attack is lost) and it can't attack again for 0.7 s ("Interrupted"). Not bosses or
+  mini-bosses (PLACEHOLDER times).
+- Aura Scrolls nerfed (they were melee + free ranged damage): punches -25% (1st 24 → 18, 2nd 28 → 21, 3rd 32 → 24),
+  mana per aura shot +40% (5 → 7, 6 → 8, 7 → 10). The shots themselves are unchanged. (PLACEHOLDER amounts.)
+- Scroll of Failed Anger Management fixed: swings 26 → 36 (★★★ level, like the 3rd Martial Arts Scroll) and its
+  paper sheets now fall ONTO the enemy you hit (0-28 px instead of 45-95 px away, where they mostly missed).
 ## v3.10.2 – 4th Aura Scroll (new ★★★★ Monk weapon, owner's design) – js/aurasphere.js
 - Hold attack: an aura sphere floats where you aim (the mouse cursor; gamepad / phone: 170 px along your aim) and
   hits every enemy it touches (8 every 0.2 s). Let go: it POPS, an area hit that grows the longer you held: from
