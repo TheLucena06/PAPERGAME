@@ -181,6 +181,11 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## v3.10.8 tech: Incense
+- scene.incenses[{ x, y, def, owner, until }]. IncenseMixin: players inside get p.inIncense = def (Stats.build wrapped:
+  +dodge / +crit; recalcStats only when it changes); enemies inside get enemies.slow(e, 250, pct) every frame
+  (slowMul also slows their attack timers).
+
 ## v3.9.3 tech: blind (js/armorshine.js)
 - `e.blindUntil` (scene time): EnemyManager.findNearestAlive is wrapped to return null for a blinded enemy, so it
   takes the "nobody to chase" path (ENEMY_AI.idle). The skill also sets e.seen = false so it doesn't walk to your

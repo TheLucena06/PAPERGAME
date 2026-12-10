@@ -20,6 +20,12 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.10.8 – Incense (new ★★ Monk skill, owner's design) – js/incense.js
+- Light an incense stick where you stand: a circle of smoke (190 px, about 3 tiles) for 8 s. While you're inside:
+  +15% dodge and +10% crit chance. Enemies inside move AND attack 35% slower (easier to land punches). One incense
+  per player (a new one replaces the old). Bosses' body parts aren't slowed.
+- 30 mana, 14 s cooldown, 80 coins. Crit +10% is the owner's; everything else PLACEHOLDER.
+
 ## v3.9.3 – Armor Shine (new ★★★ Knight skill, owner's design) – js/armorshine.js
 - Your armor flashes: every enemy within 4.5 tiles (288 px) of you is BLINDED. A blinded enemy can't see you and
   forgets where you were: it wanders around and doesn't attack until it can see again.
