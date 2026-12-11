@@ -181,6 +181,11 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - v3c.2: playtest balance (Hurricane, mimic, early swords, Wave/worms, money ×0.8). See CONTENT.md.
 - Phase 3c (mobile): BUILT. Touch controls, layout editor, magnifier, PWA files, HOSTING.md. Next: Phase 4.
 
+## v3.11 tech: Monk ★★★★ skills (js/monkskills4.js)
+- Cardiac: p.cardiac = { until, def }; a WeaponSystem.meleeArc wrapper sets e.heartMark = { at, dmg, owner } on what a
+  Monk (non-aura) swing hit; MonkSkill4Mixin detonates it (ctx.hitEnemy). Karma: p.karma; EnemyManager.die wrapper
+  heals (p.heal(percent)) every player with karma running.
+
 ## v3.10.8 tech: Incense
 - scene.incenses[{ x, y, def, owner, until }]. IncenseMixin: players inside get p.inIncense = def (Stats.build wrapped:
   +dodge / +crit; recalcStats only when it changes); enemies inside get enemies.slow(e, 250, pct) every frame
