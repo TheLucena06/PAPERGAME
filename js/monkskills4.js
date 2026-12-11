@@ -7,14 +7,14 @@
 
 Object.assign(SKILL_TYPES, {
   cardiacStrike: {
-    name: 'Cardiac Strike Scroll', short: 'CRDC', kind: 'cardiacStrike', class: 'melee', sub: 'Monk', price: 200, postBoss: POST_BOSS_3,   // price: PLACEHOLDER
-    desc: 'For 5 s, every close-range Monk hit (not\nAura Scrolls) marks the enemy\'s heart:\n2.5 s later it stops: 90 damage. One mark\nper enemy at a time.',
+    name: 'Cardiac Strike: Single Volume', short: 'CRDC', kind: 'cardiacStrike', class: 'melee', sub: 'Monk', price: 200, postBoss: POST_BOSS_3,   // price: PLACEHOLDER
+    desc: 'For 5 s, every close-range Monk hit (not\nAura Combat) marks the enemy\'s heart:\n2.5 s later it stops: 90 damage. One mark\nper enemy at a time.',
     manaCost: 50, cooldownMs: 18000,              // PLACEHOLDER
     durationMs: 5000,                             // owner
     markMs: 2500, damage: 90                      // PLACEHOLDER ("heavy damage after a few seconds")
   },
   karmaScroll: {
-    name: 'Karma Scroll', short: 'KRMA', kind: 'karma', class: 'melee', sub: 'Monk', price: 200, postBoss: POST_BOSS_3,               // price: PLACEHOLDER
+    name: 'Karma: Single Volume', short: 'KRMA', kind: 'karma', class: 'melee', sub: 'Monk', price: 200, postBoss: POST_BOSS_3,               // price: PLACEHOLDER
     desc: 'For 7 s, every enemy that dies heals you\n7.5% of your max HP.',
     manaCost: 40, cooldownMs: 22000,              // PLACEHOLDER
     durationMs: 7000, healPct: 7.5                // owner

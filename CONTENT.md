@@ -20,11 +20,11 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
-## v3.11 – Cardiac Strike Scroll + Karma Scroll (new ★★★★ Monk skills, owner's designs) – js/monkskills4.js
-- Cardiac Strike Scroll: for 5 s, every close-range Monk hit (any Monk weapon but the Aura Scrolls) marks the enemy's
+## v3.11 – Cardiac Strike: Single Volume + Karma: Single Volume (new ★★★★ Monk skills, owner's designs) – js/monkskills4.js
+- Cardiac Strike: Single Volume: for 5 s, every close-range Monk hit (any Monk weapon but the Aura Scrolls) marks the enemy's
   heart. The heart beats faster and faster and 2.5 s later it stops: 90 damage ("Cardiac arrest!"). One mark per
   enemy at a time. 50 mana, 18 s cooldown, 200 coins (PLACEHOLDERS but the 5 s).
-- Karma Scroll: for 7 s, every enemy that dies (anyone's kill) heals you 7.5% of your max HP; a golden spark flies
+- Karma: Single Volume: for 7 s, every enemy that dies (anyone's kill) heals you 7.5% of your max HP; a golden spark flies
   from it into you. 40 mana, 22 s cooldown, 200 coins (PLACEHOLDERS but the 7 s and 7.5%).
 
 ## v3.10.8 – Incense (new ★★ Monk skill, owner's design) – js/incense.js
