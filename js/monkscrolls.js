@@ -10,7 +10,7 @@
    The sheets come from one line in WeaponSystem.meleeArc (h.paperSheets). */
 
 SKILL_TYPES.auraDashing = {
-  name: 'Scroll of Aura Dashing', short: 'ADSH', kind: 'auraDashing', class: 'melee', sub: 'Monk', price: 140, postBoss: POST_BOSS_2,   // price: PLACEHOLDER
+  name: 'Aura Dash: Single Volume', short: 'ADSH', kind: 'auraDashing', class: 'melee', sub: 'Monk', price: 140, postBoss: POST_BOSS_2,   // price: PLACEHOLDER
   desc: 'For 20 s, every dash costs 10 mana and\nblasts off: a burst of aura around you\n(16) that knocks back every enemy near\nyou. No mana left: a normal dash.',
   manaCost: 30, cooldownMs: 30000,                // PLACEHOLDER (cooldown counts from the cast)
   durationMs: 20000, dashMana: 10,                // owner
@@ -24,7 +24,7 @@ SKILL_BEHAVIORS.auraDashing = function (p, d, ctx) {
 };
 
 WEAPON_TYPES.angerScroll = {
-  name: 'Scroll of Failed Anger Management', short: 'ANGR', kind: 'melee', class: 'melee', sub: 'Monk', type: 'scroll',
+  name: 'Failed Anger Management: Vol. 1', short: 'ANGR', kind: 'melee', class: 'melee', sub: 'Monk', type: 'scroll',
   price: 140, postBoss: POST_BOSS_2, blueprint: 'angerScroll',                                     // price: PLACEHOLDER
   desc: 'A paper scroll, swung in anger (36).\nEvery hit throws 2 paper sheets up: they\nflutter down onto the enemy (12 each,\nalso hitting anyone next to it).',
   // all numbers PLACEHOLDER
@@ -32,7 +32,7 @@ WEAPON_TYPES.angerScroll = {
   paperSheets: { count: 2, damage: 12, radius: 30, flyMs: 650, minDist: 0, maxDist: 28, max: 24 },   // land on / right next to the enemy
   visual: { style: 'scrollClub', color: 0xfff8e1, shade: 0xd7ccc8, ink: 0x5d4037, ribbon: 0xc62828, swing: 0xffe0b2 }
 };
-BLUEPRINT_TYPES.angerScroll = { name: 'Scroll of Failed Anger Management', from: ['champion', 'mimic', 'boss'] };
+BLUEPRINT_TYPES.angerScroll = { name: 'Failed Anger Management: Vol. 1', from: ['champion', 'mimic', 'boss'] };
 
 // Bamboo Staff (★ Monk weapon, owner's design, Dec 2026): medium reach, mediocre damage, and it cancels enemy
 // charge-ups like the Monk's punches (`interrupts`). Numbers: PLACEHOLDER.

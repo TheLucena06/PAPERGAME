@@ -9,7 +9,7 @@
 Object.assign(ARMOR_TYPES, {
   spiritualRobe: {
     name: 'Spiritual Robe', short: 'SPRT', class: 'melee', sub: 'Monk', price: 200, postBoss: POST_BOSS_3,   // price: PLACEHOLDER
-    desc: 'Def 20%, +40 mana, +80% regen, skill\ncooldowns -25%. Monk punches that land\ngive back 3 mana (not Aura Scrolls).\nSPIRIT BURST: every 100 mana you spend\nblasts the enemies around you (40).',
+    desc: 'Def 20%, +40 mana, +80% regen, skill\ncooldowns -25%. Monk punches that land\ngive back 3 mana (not Aura Combat).\nSPIRIT BURST: every 100 mana you spend\nblasts the enemies around you (40).',
     mods: { defense: 0.20, maxMana: 40, manaRegenMul: 0.80, skillCooldownMul: -0.25 },                                   // PLACEHOLDER
     manaOnPunch: 3,                                                                                        // PLACEHOLDER
     spiritBurst: { every: 100, radius: 150, damage: 40, knockback: 480, knockbackMs: 200 }                  // every 100: owner; rest PLACEHOLDER

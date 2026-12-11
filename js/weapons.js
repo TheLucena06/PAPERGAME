@@ -74,7 +74,7 @@ const WEAPON_TYPES = {
 
   /* ================= MELEE · MONK ================= */
   martialScroll1: {
-    name: '1st Martial Arts Scroll', short: 'MAS1', kind: 'melee', class: 'melee', sub: 'Monk', type: 'fist',
+    name: 'Martial Arts, Vol. 1', short: 'MAS1', kind: 'melee', class: 'melee', sub: 'Monk', type: 'fist',
     price: 30, minLevel: 1,
     desc: 'Punches (24) hit up to 2 enemies at\nvery close range. Double-tap: spin kick\n(270°, 40 dmg, stun 1 s, big knockback).',
     damage: 24, range: 46, arcDeg: 90, cooldownMs: 380, maxTargets: 2,
@@ -83,7 +83,7 @@ const WEAPON_TYPES = {
     visual: { style: 'fist', color: 0xffcc80, outline: 0xe65100, swing: 0xffb74d }
   },
   martialScroll2: {
-    name: '2nd Martial Arts Scroll', short: 'MAS2', kind: 'melee', class: 'melee', sub: 'Monk', type: 'fist',
+    name: 'Martial Arts, Vol. 2', short: 'MAS2', kind: 'melee', class: 'melee', sub: 'Monk', type: 'fist',
     price: 80, postBoss: POST_BOSS_1,
     desc: 'Stronger, longer punches (30). The longer\nyou keep hitting the same enemy, the harder\nyou hit (up to +80%). Double-tap: spin kick.',
     damage: 30, range: 58, arcDeg: 95, cooldownMs: 360, maxTargets: 2,
@@ -93,7 +93,7 @@ const WEAPON_TYPES = {
     visual: { style: 'fist', color: 0xffe0b2, outline: 0xbf360c, swing: 0xff9800, wrap: 0xd32f2f }
   },
   auraScroll1: {
-    name: '1st Aura Scroll', short: 'AUR1', kind: 'melee', class: 'melee', sub: 'Monk', type: 'fist',
+    name: 'Aura Combat, Vol. 1', short: 'AUR1', kind: 'melee', class: 'melee', sub: 'Monk', type: 'fist',
     price: 40, minLevel: 3,
     desc: 'Light punches (18, up to 2 enemies). Each\npunch also costs 7 mana and launches an aura\nfist (18 dmg, pierces 3). No mana = punches.',
     damage: 18, range: 46, arcDeg: 90, cooldownMs: 380, maxTargets: 2,
@@ -103,7 +103,7 @@ const WEAPON_TYPES = {
     visual: { style: 'fist', color: 0xfff59d, outline: 0xf57f17, swing: 0xffee58, aura: 0xffd54f }
   },
   auraScroll2: {
-    name: '2nd Aura Scroll', short: 'AUR2', kind: 'melee', class: 'melee', sub: 'Monk', type: 'fist',
+    name: 'Aura Combat, Vol. 2', short: 'AUR2', kind: 'melee', class: 'melee', sub: 'Monk', type: 'fist',
     price: 85, postBoss: POST_BOSS_1,
     desc: 'Light punches (21). Each punch also costs\n8 mana and launches a homing aura sphere\n(24 dmg). Double-tap: spin kick.',
     damage: 21, range: 50, arcDeg: 90, cooldownMs: 380, maxTargets: 2,
@@ -229,7 +229,7 @@ const WEAPON_TYPES = {
   },
   // ---- Monk ----
   martialScroll3: {
-    name: '3rd Martial Arts Scroll', short: 'MAS3', kind: 'melee', class: 'melee', sub: 'Monk', type: 'fist',
+    name: 'Martial Arts, Vol. 3', short: 'MAS3', kind: 'melee', class: 'melee', sub: 'Monk', type: 'fist',
     price: 130, postBoss: POST_BOSS_2,
     desc: 'Punches (36) hit up to 3 enemies. Keep\nhitting the same enemy: up to +120%.\nDouble-tap: spin kick (75) + a ring of\n8 aura fists.',
     damage: 36, range: 62, arcDeg: 100, cooldownMs: 340, maxTargets: 3,
@@ -240,7 +240,7 @@ const WEAPON_TYPES = {
     visual: { style: 'fist', color: 0xffccbc, outline: 0x4e342e, swing: 0xff7043, wrap: 0x212121 }
   },
   auraScroll3: {
-    name: '3rd Aura Scroll', short: 'AUR3', kind: 'melee', class: 'melee', sub: 'Monk', type: 'fist',
+    name: 'Aura Combat, Vol. 3', short: 'AUR3', kind: 'melee', class: 'melee', sub: 'Monk', type: 'fist',
     price: 135, postBoss: POST_BOSS_2,
     desc: 'Light punches (24). Each punch also costs\n10 mana and launches TWO homing aura\nspheres (26 each, pierce 1). Double-tap:\nspin kick.',
     damage: 24, range: 54, arcDeg: 95, cooldownMs: 380, maxTargets: 2,

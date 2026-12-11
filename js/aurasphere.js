@@ -7,7 +7,7 @@
    Weapon kind 'auraSphere'. Sphere + pops drawn by AuraSphereMixin. */
 
 WEAPON_TYPES.auraScroll4 = {
-  name: '4th Aura Scroll', short: 'AUR4', kind: 'auraSphere', class: 'melee', sub: 'Monk', type: 'fist',
+  name: 'Aura Combat, Vol. 4', short: 'AUR4', kind: 'auraSphere', class: 'melee', sub: 'Monk', type: 'fist',
   price: 200, postBoss: POST_BOSS_3,                                                                // ★★★★ (owner); price: PLACEHOLDER
   desc: 'Hold attack: an aura sphere floats where\nyou aim, hurting what it touches (8 every\n0.2 s). Drains 15 mana a second. Let go\n(or run out of mana): it pops, an area hit\nthat grows the longer you held (20-130,\nfull after 3 s).',
   // all numbers PLACEHOLDER

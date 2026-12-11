@@ -5,7 +5,7 @@
    main.js onEnemyBulletHitsPlayer asks deflectAbsorb() first. Release + visuals: DeflectMixin. */
 
 SKILL_TYPES.deflectScroll = {
-  name: 'Deflecting Scroll', short: 'DFLC', kind: 'deflect', class: 'melee', sub: 'Monk', price: 80, postBoss: POST_BOSS_1,   // price: PLACEHOLDER
+  name: 'Deflection: Single Volume', short: 'DFLC', kind: 'deflect', class: 'melee', sub: 'Monk', price: 80, postBoss: POST_BOSS_1,   // price: PLACEHOLDER
   desc: 'For 5 s you catch every enemy projectile\nthat reaches you (shots, bombs, knives...):\nno damage. Then your next attack throws\nthem all back into the enemies (x1.5).',
   manaCost: 50, cooldownMs: 18000, durationMs: 5000,          // owner
   maxStored: 30, releaseMul: 1.5, releaseSpeed: 660            // PLACEHOLDER (x1.5 like a parry reflect)
