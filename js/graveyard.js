@@ -36,9 +36,9 @@ Object.assign(ENEMY_TYPES, {
   gargoyle: {
     name: 'Gargoyle', ai: 'gargoyle',
     cost: 3, minLevel: 1, postBoss: 2, weight: 0, coins: [2, 3],          // weight 0: graveyard fights + the Demonic Gargoyle bring them
-    maxHp: 40, speed: 150, speedVariance: 0.1, size: 24, color: 0x78909c, mass: 1,
+    maxHp: 40, speed: 135, speedVariance: 0.1, size: 24, color: 0x78909c, mass: 1,   // -10% (owner): was 150
     contactDamage: 7, dashDamage: 11, hitKnockback: 140, hitKnockbackMs: 70, contactPushback: 220, contactPushbackMs: 150,
-    burstSpeed: 440, cycleMs: 760, burstFrac: 0.42, tellFrac: 0.28, turnBurst: 2.6, turnCruise: 6,
+    burstSpeed: 396, cycleMs: 760, burstFrac: 0.42, tellFrac: 0.28, turnBurst: 2.6, turnCruise: 6,
     hexOnHit: { ms: 4000 }, eyeColor: 0xff1744
   },
   demonGargoyle: {

@@ -44,7 +44,7 @@ const WEAPON_TYPES = {
     name: 'Longsword', short: 'LSWD', kind: 'melee', class: 'melee', sub: 'Knight', type: 'sword',
     price: 40, minLevel: 2,
     desc: 'Slower, but longer reach, a wider\narc and harder hits.\nParry: attack while dashing.',
-    damage: 42, range: 102, arcDeg: 150, cooldownMs: 550,
+    damage: 42, range: 102, arcDeg: 150, cooldownMs: 650,   // was 550 (owner: slower)
     knockback: 320, knockbackMs: 130, swingFxMs: 150,
     dashParry: true, parryDamageMul: 2, reflectDamageMul: 1.5, reflectSpeed: 620,
     visual: { style: 'blade', length: 34, width: 5, color: 0xcfd8dc, guard: 0x5d4037, swing: 0xeceff1 }
@@ -77,7 +77,7 @@ const WEAPON_TYPES = {
     name: '1st Martial Arts Scroll', short: 'MAS1', kind: 'melee', class: 'melee', sub: 'Monk', type: 'fist',
     price: 30, minLevel: 1,
     desc: 'Punches (24) hit up to 2 enemies at\nvery close range. Double-tap: spin kick\n(270°, 40 dmg, stun 1 s, big knockback).',
-    damage: 24, range: 46, arcDeg: 90, cooldownMs: 380, maxTargets: 2,
+    damage: 24, range: 52, arcDeg: 90, cooldownMs: 380, maxTargets: 2,   // range was 46 (owner: slightly bigger)
     knockback: 140, knockbackMs: 80, swingFxMs: 90,
     spinKick: { damage: 40, range: 70, arcDeg: 270, knockback: 520, knockbackMs: 200, stunMs: 1000, cooldownMs: 2000, doubleTapMs: 280 },
     visual: { style: 'fist', color: 0xffcc80, outline: 0xe65100, swing: 0xffb74d }
