@@ -20,6 +20,13 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.11.1 – Monk names regularized (owner) – a library of volumes
+- Numbered books are a series: 1st-4th Martial Arts Scroll → Martial Arts, Vol. 1-4; 1st-4th Aura Scroll → Aura
+  Combat, Vol. 1-4. Scroll of Failed Anger Management → Failed Anger Management: Vol. 1 (a Vol. 2 is planned).
+- One-off books: Scroll of Aura Dashing → Aura Dash: Single Volume; Deflecting Scroll → Deflection: Single Volume.
+- Garments: Monk = Robe, Archer = Cloak (Training Archer Robes → Training Archer Cloak).
+- Same items, same numbers, same ids (saves keep them). Portuguese names: see the text sheet.
+
 ## v3.10.8 – Incense (new ★★ Monk skill, owner's design) – js/incense.js
 - Light an incense stick where you stand: a circle of smoke (190 px, about 3 tiles) for 8 s. While you're inside:
   +15% dodge and +10% crit chance. Enemies inside move AND attack 35% slower (easier to land punches). One incense
