@@ -28,7 +28,7 @@ STAGE_TYPES.royalCastle = {
   boss: 'royalChef',                          // set for every level by CastleGen.assign: the wing's boss
   themes: ['servingRush'],                    // replaced by the wing's own ending room
   champions: ['spearGuard', 'maceGuard', 'brigadeGuard'],
-  steps: ['level', 'boss'],
+  steps: ['level'],                           // the boss room is in the level (exits.js)
   difficulty: { hp: 1.4, dmg: 1.3, count: 1.2 }   // PLACEHOLDER: same as the Necrotery
 };
 

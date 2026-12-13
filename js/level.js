@@ -191,7 +191,7 @@ class RoomManager {
         if (border) {
           this.grid[r * this.cols + c] = 1; // door gaps count as solid for enemy paths
           const dir = this.doorDirAt(c, r);
-          if (dir && room.doors[dir]) continue; // leave a gap
+          if (dir && (room.doors[dir] || (room.exitDirs && room.exitDirs[dir]))) continue; // leave a gap (doors + wall exits, exits.js)
           const w = this.blocks.create(c * T + T / 2, r * T + T / 2, 'wall');
           if (this.look && this.look.wall) w.setTint(this.look.wall);
         } else if ((layout[r - 1] || '').charAt(c - 1) === '#') {
@@ -226,7 +226,7 @@ class RoomManager {
     const T = this.T;
     for (let i = 0; i < 4; i++) {
       const dir = DIR_NAMES[i];
-      if (!this.room.doors[dir]) continue;
+      if (!this.room.doors[dir] && !(this.room.exitDirs && this.room.exitDirs[dir])) continue;   // wall exits stay shut until the room is cleared
       const tiles = this.doorTiles[dir];
       for (let k = 0; k < tiles.length; k++) {
         const d = this.doorBlocks.create(tiles[k][0] * T + T / 2, tiles[k][1] * T + T / 2, 'door');

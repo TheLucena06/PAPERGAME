@@ -370,22 +370,31 @@ const RunRoomsMixin = {
   },
 
   /* ---------- enemy bosses ---------- */
-  startEnemyBoss(id) {
+  // inRoom / viaDir (exits.js): the level's boss room, already built; the boss appears across the room from its door.
+  startEnemyBoss(id, inRoom, viaDir) {
     const def = ENEMY_TYPES[id];
-    const pct = (GAME_CONFIG.debug.bossArenaPct || 100) / 100;          // debug menu: boss arena size
-    const cols = Phaser.Math.Clamp(Math.round(def.boss.arena[0] * pct), 15, ROOM_MAX_COLS);
-    const rows = Phaser.Math.Clamp(Math.round(def.boss.arena[1] * pct), 10, ROOM_MAX_ROWS);
-    const inside = [];
-    for (let r = 0; r < rows - 2; r++) inside.push('.'.repeat(cols - 2));
-    const room = { gx: 0, gy: 0, doors: { up: false, down: false, left: false, right: false }, layout: 0, type: 'boss',
-                   cols: cols, rows: rows, layoutRows: inside, depth: 0, visited: true, cleared: false, fightStarted: true };
-    if (def.boss.setupRoom) def.boss.setupRoom(room);                      // e.g. the Royal Chef's kitchen (chef.js)
-    this.map = { level: this.level, rooms: [room], byKey: { '0,0': room }, start: room, exit: room, gridSize: 1 };
-    this.enterRoom(room, null);
-    // players start at the bottom, the boss at the top
-    for (let i = 0; i < this.players.length; i++) if (this.players[i].alive) this.players[i].sprite.body.reset(this.rooms.W / 2 + (i - 0.5) * 40 * (this.players.length - 1), this.rooms.H - 140);
+    let bx = this.rooms.W / 2, by = Math.max(170, this.rooms.H - 140 - 460);
+    if (!inRoom) {
+      const pct = (GAME_CONFIG.debug.bossArenaPct || 100) / 100;          // debug menu: boss arena size
+      const cols = Phaser.Math.Clamp(Math.round(def.boss.arena[0] * pct), 15, ROOM_MAX_COLS);
+      const rows = Phaser.Math.Clamp(Math.round(def.boss.arena[1] * pct), 10, ROOM_MAX_ROWS);
+      const inside = [];
+      for (let r = 0; r < rows - 2; r++) inside.push('.'.repeat(cols - 2));
+      const room = { gx: 0, gy: 0, doors: { up: false, down: false, left: false, right: false }, layout: 0, type: 'boss',
+                     cols: cols, rows: rows, layoutRows: inside, depth: 0, visited: true, cleared: false, fightStarted: true };
+      if (def.boss.setupRoom) def.boss.setupRoom(room);                      // e.g. the Royal Chef's kitchen (chef.js)
+      this.map = { level: this.level, rooms: [room], byKey: { '0,0': room }, start: room, exit: room, gridSize: 1 };
+      this.enterRoom(room, null);
+      // players start at the bottom, the boss at the top
+      for (let i = 0; i < this.players.length; i++) if (this.players[i].alive) this.players[i].sprite.body.reset(this.rooms.W / 2 + (i - 0.5) * 40 * (this.players.length - 1), this.rooms.H - 140);
+    } else {
+      const W = this.rooms.W, H = this.rooms.H;
+      if (viaDir === 'down') { bx = W / 2; by = Math.min(H - 170, 140 + 460); }
+      else if (viaDir === 'left') { bx = Math.max(170, W - 140 - 460); by = H / 2; }
+      else if (viaDir === 'right') { bx = Math.min(W - 170, 140 + 460); by = H / 2; }
+    }
     this.camSnap = true;
-    const e = this.enemies.spawn(id, this.rooms.W / 2, Math.max(170, this.rooms.H - 140 - 460));   // on screen from the start
+    const e = this.enemies.spawn(id, bx, by);   // on screen from the start
     if (!e) return;
     e.maxHp = Math.round(e.maxHp * (1 + 0.6 * (this.players.length - 1)));
     e.hp = e.maxHp;

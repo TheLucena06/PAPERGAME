@@ -727,6 +727,7 @@ class Hud {
       g.fillStyle(color, 1);
       g.fillRect(x, y, cw, ch);
       if (r.type === 'exit') { g.fillStyle(r.theme ? 0xc62828 : 0x37474f, 1); g.fillRect(x + cw / 2 - 2, y + ch / 2 - 2, 4, 4); }
+      if (r.type === 'boss') { g.fillStyle(r.cleared ? 0x8d6e63 : 0xb71c1c, 1); g.fillCircle(x + cw / 2, y + ch / 2, 3.5); }   // the boss room (exits.js)
       const ic = r.type === 'merchant' ? 0xffc107 : (r.type === 'treasure' ? (r.chestOpened ? 0x8d6e63 : 0xff9800) : (r.type === 'shrine' ? 0x7e57c2 : 0));
       if (ic) { g.fillStyle(ic, 1); g.fillCircle(x + cw / 2, y + ch / 2, 3); }
     }
