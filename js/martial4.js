@@ -7,7 +7,7 @@
    The charge ring + punch flashes: Martial4Mixin. */
 
 WEAPON_TYPES.martialScroll4 = {
-  name: '4th Martial Arts Scroll', short: 'MAS4', kind: 'melee', class: 'melee', sub: 'Monk', type: 'fist',
+  name: 'Martial Arts, Vol. 4', short: 'MAS4', kind: 'melee', class: 'melee', sub: 'Monk', type: 'fist',
   price: 200, postBoss: POST_BOSS_3,                                                                // tier + price: PLACEHOLDER
   desc: 'Hold attack: a barrage of very quick\npunches (12 each, up to 3 enemies, very\nclose). Held for 2.5 s? Let go for a\nkick: 120, huge knockback, stun 1.6 s.',
   // all numbers PLACEHOLDER (3rd Martial Arts Scroll: 36 every 340 ms)

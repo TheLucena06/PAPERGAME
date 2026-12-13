@@ -104,7 +104,7 @@ const ARMOR_TYPES = {
   },
   /* ---- Precision · Archer ---- */
   archerRobes: {
-    name: 'Training Archer Robes', short: 'TARB', class: 'precision', sub: 'Archer', price: 40, minLevel: 2,
+    name: 'Training Archer Cloak', short: 'TARB', class: 'precision', sub: 'Archer', price: 40, minLevel: 2,
     desc: 'Defense 12%. Bows and crossbows load 25%\nfaster. Precision weapons +15% damage.',
     mods: { defense: 0.12, chargeSpeedMul: 0.25 }, classMods: [{ class: 'precision', mods: { damageMul: 0.15 } }]
   },
