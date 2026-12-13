@@ -84,8 +84,8 @@ ships as a playable zip. Content details with numbers: CONTENT.md.
 - [x] Shop rooms: the wandering merchant's room is a guaranteed shop in every level, Deltarune-style screen
       (Buy / Sell / Equip / Talk / Exit, keeper on the right), 6 targeted items, one section per player. (part 3, js/shoproom.js)
 - [ ] Shop: the real merchant lines (Talk / buy / sell...), the final 6-item split, maybe Pencil Case upgrades for more items.
-- [ ] Sewer revamp: medieval brick (brown / green, greyer in level 2), water channels you can't walk on (planks and
-      bridges), bats that fly over the water; Sewers -> Necrotery: you come out of a pipe in the graveyard. (part 4)
+- [x] Sewer revamp: medieval brick (brown / green, greyer in level 2), water channels you can't walk on (planks and
+      bridges), bats that fly over the water; Sewers -> Necrotery: you come out of a pipe in the graveyard. (part 4, js/sewers.js)
 - [ ] Sewer Depths: a barred giant pipe in the Sewers' level 1 (opens after beating the main route) -> the Sewer Depths
       (dark blue, overgrown) instead of level 2. Its own boss later (placeholder: King Inkblot). (part 5)
 - Later: more bosses / champions inside levels to break up the loop (the arena champions have no place to show up now).

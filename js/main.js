@@ -510,6 +510,7 @@ class GameScene extends Phaser.Scene {
     this.setupSpecials();
     this.setupExits();                           // wall exits + the boss room in the level (exits.js)
     this.setupPedestals();                       // boss loot on pedestals (pedestals.js)
+    this.setupSewers();                          // water channels, bats, the pipe into the Necrotery (sewers.js)
     this.necroInit();
     this.setupPickups();
     this.setupChess();                           // the Chess Board fight (chess.js)
@@ -678,6 +679,8 @@ class GameScene extends Phaser.Scene {
     const look = (this.rooms && this.rooms.look) || STAGE_TYPES.notebook.look;
     g.fillStyle(look.bg, 1); g.fillRect(0, 0, W, H);
     if (look.style === 'sewer') {
+      this.drawSewerFloor(g, W, H, look);                                     // medieval sewer: stones, water channels (sewers.js)
+    } else if (look.style === 'sewer-old') {
       g.lineStyle(1, look.line, 0.7);
       for (let y = 0; y < H; y += 32) g.lineBetween(0, y, W, y);
       for (let y = 0, row = 0; y < H; y += 32, row++) for (let x = (row % 2) * 32; x < W; x += 64) g.lineBetween(x, y, x, y + 32);
@@ -971,6 +974,7 @@ class GameScene extends Phaser.Scene {
     if (this.run) this.catacombAssign(this.map, st);                // small catacomb rooms + the Bone Catacomb (catacombs.js)
     if (this.run) this.castleAssign(this.map, st);                  // The Castle: halls + the kitchen / armory wing (highpeak.js)
     if (this.run) this.exitsLevel(this.map, st);                    // the wall exit, or the boss room (exits.js)
+    if (this.run) this.sewerAssign(this.map, st);                   // sewer water channels / the Necrotery's arrival pipe (sewers.js)
     if (this.merchantHere === 'deliver') {               // he waits for you: his room is on the map from the start
       const mr = this.map.rooms.find((r) => r.type === 'merchant');
       if (mr) mr.revealed = true;
@@ -1019,6 +1023,7 @@ class GameScene extends Phaser.Scene {
       if (this.players[i].alive) this.players[i].sprite.body.reset(x, y);
     }
     this.enterSpecialRoom(room);
+    this.sewerRoom(room);                        // water is solid, brick walls, the arrival pipe (sewers.js)
 
     if (room.type === 'boss' || room.type === 'test') {
       // boss arena / test room: no doors, nothing spawns on its own
@@ -1372,6 +1377,8 @@ class GameScene extends Phaser.Scene {
     this.updateAuraSphere(dt);
     this.updateExits(dt);
     this.updatePedestals(dt);
+    this.updateSewers(dt);
+    this.sewerView();
     this.lighting.update(dt);
     this.hud.drawBoss(dt);
     this.hud.updatePanel(this.players, this.team, this.level, this.elapsedMs);
@@ -1875,6 +1882,7 @@ Object.assign(GameScene.prototype, CrumbleMixin);   // crumble.js
 Object.assign(GameScene.prototype, ExitsMixin);   // exits.js
 Object.assign(GameScene.prototype, PedestalMixin);   // pedestals.js
 Object.assign(GameScene.prototype, ShopRoomMixin);   // shoproom.js
+Object.assign(GameScene.prototype, SewerMixin);   // sewers.js
 Object.assign(GameScene.prototype, MonkScrollMixin);   // monkscrolls.js
 Object.assign(GameScene.prototype, IncenseMixin);   // incense.js
 

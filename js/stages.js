@@ -30,7 +30,7 @@ const STAGE_TYPES = {
   },
   sewer: {
     name: 'The Ink Sewers', tagline: 'Wet, dark, and full of things that split.',
-    look: { style: 'sewer', bg: 0xcfd8dc, line: 0xa7b6bd, accent: 0x455a64, wall: 0x8fa3ad, block: 0x9fb2ba, door: 0x607d8b, puddles: true },
+    look: { style: 'sewer', bg: 0x9e9478, line: 0x6f6650, accent: 0x4d5a2c, wall: 0xd9c7a4, block: 0xd9c7a4, door: 0x5d4037, puddles: true },   // v3.12: medieval sewer (sewers.js draws it)
     enemies: ['inkdrop', 'inkblob', 'bigInkblob', 'smallWorm', 'gale', 'leech', 'shooter', 'gnome'],
     boss: 'kingInkblot',
     themes: ['flood', 'leechNest', 'whirlpool'],

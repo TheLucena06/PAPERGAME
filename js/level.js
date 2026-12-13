@@ -282,11 +282,13 @@ class RoomManager {
     return i < 0 || this.grid[i] === 1;
   }
 
-  hasLineOfSight(x1, y1, x2, y2) {
+  // overWater (sewers.js): sewer water doesn't block the view (flying bats, shots).
+  hasLineOfSight(x1, y1, x2, y2, overWater) {
     const dx = x2 - x1, dy = y2 - y1;
     const steps = Math.ceil(Math.sqrt(dx * dx + dy * dy) / 16);
     for (let i = 1; i < steps; i++) {
-      if (this.solidAt(x1 + dx * i / steps, y1 + dy * i / steps)) return false;
+      const x = x1 + dx * i / steps, y = y1 + dy * i / steps;
+      if (this.solidAt(x, y) && !(overWater && this.water && this.water[this.tileIndex(x, y)])) return false;
     }
     return true;
   }
