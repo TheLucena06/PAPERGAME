@@ -20,6 +20,18 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.12 – Run revamp, part 4: the Sewers rebuilt (owner's references) – js/sewers.js
+- A medieval sewer: brick walls and flagstone walkways in brown / green with moss (level 1); level 2 turns greyer,
+  on the way into the Necrotery. Stone pillars instead of plain blocks.
+- WATER CHANNELS: 75% of the fight rooms (and half of the first rooms) have a 2-tile-wide channel across the room
+  (along the top, the bottom, the left or the right side). You can't walk or dash on the water; shots fly over it,
+  walking enemies go around it. Plank bridges cross it: always in front of a door on that side, plus 1 more.
+  Grates in the walls pour water into the channels.
+- NEW ENEMY, the BAT (Ink Sewers, after the Bookworm): flies over the water, buzzes around you like Isaac's flies (a
+  bit faster and smarter: it circles you when close), then hovers, flashes red (0.42 s) and darts at you.
+  PLACEHOLDER numbers: 14 HP, speed 185, touch 5, dart 9 (470 px/s for 0.3 s, every 2 s), cost 1, weight 2.2, coins 1-2.
+- Sewers -> Necrotery: the Necrotery's first room is a graveyard, and you climb out of a big sewer pipe in its wall.
+
 ## v3.12 – Run revamp, part 3: the shop is a room (owner's design) – js/shoproom.js
 - Every level has ONE SHOP ROOM (a dead end, gold dot on the minimap): the wandering merchant behind his market stall.
   Walk up to him: his shop screen opens. Left: Buy / Sell / Equip / Talk / Exit; right: the merchant (his sprite,

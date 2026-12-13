@@ -486,7 +486,7 @@ const NecroMixin = {
     const R = this.rooms, T = R.T, cols = R.cols, rows = R.rows, out = [];
     const lit = room.type === 'start' || room.type === 'boss' || room.type === 'arena' || room.type === 'merchant' || room.type === 'treasure' || room.type === 'shrine' || room.type === 'test';
     const solid = (c, r) => c < 0 || r < 0 || c >= cols || r >= rows || R.grid[r * cols + c] === 1;
-    const gap = (c, r) => { const d = R.doorDirAt(c, r); return !!(d && (room.doors[d] || (room.exits && room.exits.some((x) => x.dir === d)))); };
+    const gap = (c, r) => { const d = R.doorDirAt(c, r); return !!(d && (room.doors[d] || room.pipeArrival === d || (room.exits && room.exits.some((x) => x.dir === d)))); };
     const cand = [];
     for (let r = 0; r < rows - 1; r++) for (let c = 0; c < cols; c++) {
       if (!solid(c, r) || gap(c, r)) continue;

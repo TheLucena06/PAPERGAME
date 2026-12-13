@@ -480,6 +480,19 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - ShopScreen nodes: menu buttons (owner = player) + offer / reroll rows (buy view) or sell rows + 'page' (sell view).
   Solo: a details panel under the list; co-op: the speech box reads out the last-moving player's item.
 
+## v3.12 tech: the Sewers (js/sewers.js)
+- Layout chars: '~' water, '=' bridge (floor). SewerGen.assign (startLevel -> sewerAssign, AFTER exitsLevel so exits get
+  bridges too) gives 15x10 rooms a channel; SewerGen.connected() checks every floor tile + every door's inside tile.
+- sewerRoom(room) (enterRoom, after players are placed): water tiles -> rooms.grid = 1 (walkers path around, nothing
+  spawns there) + rooms.water[i] = 1 + an invisible static body in rooms.waterBlocks (players and enemies collide with it,
+  except def.ghost / def.flying). Shots only overlap blocks / doorBlocks, so they fly over the water.
+  rooms.hasLineOfSight(x1, y1, x2, y2, overWater): overWater = true ignores water (bats).
+- Sewer look: walls -> 'sw_wall_a' / 'sw_wall_b', blocks -> 'sw_block', tinted by SEWER_RULES.palettes[level in stage].
+  drawSewerFloor (main.js drawFloor) draws stones, moss, water, curbs and planks. updateSewers animates falling water.
+- Bat: ENEMY_TYPES.bat (flying), ENEMY_AI.bat, texture through a FoeTextures.make wrapper; sewerView flaps / flashes it.
+- Necrotery arrival: sewerAssign makes map.start a graveyard (Graveyard.layout) with room.pipeArrival = a free wall;
+  sewerRoom draws the pipe and, on the first visit, puts the players in front of it.
+
 ## Save data (js/save.js)
 - localStorage key 'papergame.save.v1': { version 1, kits: {id: true}, bestiary: {id: {seen, kills}}, stats: {runs, bestLevel} }. Works on file:// (Chrome/Edge) but only in that browser on that PC → main menu has Export save (downloads papergame-save.json) / Import save (file picker). All offline.
 - Writes: right away for new kits / new bestiary pages; kill counts every ~2 s, on room clear, boss, game over, and when the tab is closed/hidden. Test Dungeon never records anything.
