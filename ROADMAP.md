@@ -81,8 +81,9 @@ ships as a playable zip. Content details with numbers: CONTENT.md.
 - [x] 2 levels per biome, no arena; the level ends at a door in a wall with its name; the boss room is in the level
       and its exits replace "Choose your path" (the Notebook's: lit doors + pencil arrows). (part 1, js/exits.js)
 - [x] Boss loot on pedestals in the boss room: 1 free pick out of 2, a 3rd pedestal for a no-hit kill. (part 2, js/pedestals.js)
-- [ ] Shop rooms: the wandering merchant's room is a guaranteed shop in every level, Deltarune-style screen
-      (Buy / Sell / Equip / Talk / Exit, keeper on the right), 6 targeted items, one section per player. (part 3)
+- [x] Shop rooms: the wandering merchant's room is a guaranteed shop in every level, Deltarune-style screen
+      (Buy / Sell / Equip / Talk / Exit, keeper on the right), 6 targeted items, one section per player. (part 3, js/shoproom.js)
+- [ ] Shop: the real merchant lines (Talk / buy / sell...), the final 6-item split, maybe Pencil Case upgrades for more items.
 - [ ] Sewer revamp: medieval brick (brown / green, greyer in level 2), water channels you can't walk on (planks and
       bridges), bats that fly over the water; Sewers -> Necrotery: you come out of a pipe in the graveyard. (part 4)
 - [ ] Sewer Depths: a barred giant pipe in the Sewers' level 1 (opens after beating the main route) -> the Sewer Depths

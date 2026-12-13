@@ -52,6 +52,9 @@ async def main(path, kit_weapon, mobile):
                     const at={up:[W/2,4], down:[W/2,H-4], left:[4,mr*T], right:[W-4,mr*T]}[e.dir];
                     P.sprite.body.reset(at[0], at[1]); return;
                   }
+                  // visit the level's shop room once (shoproom.js)
+                  const shopR = s.map.rooms.find(r=>r.type==='merchant' && !r.shopStock && r!==s.room);
+                  if (shopR && (s.room.cleared || s.room.type==='start')) { shopR.visited=true; s.enterRoom(shopR,'left'); s.openShopRoom(shopR); return; }
                   // go to the next room that isn't cleared yet (exit, then the boss room last)
                   if (s.room.cleared || s.room.type==='start') {
                     const rs=s.map.rooms.filter(r=>!r.cleared && r!==s.room && r.type!=='exit' && r.type!=='boss');

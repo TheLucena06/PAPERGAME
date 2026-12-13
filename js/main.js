@@ -964,7 +964,7 @@ class GameScene extends Phaser.Scene {
     const st = this.run ? this.stage() : STAGE_TYPES.notebook;
     const roomCount = Math.min(lv.roomsMax + (st.roomsBonus || 0), lv.roomsBase + Math.floor((n - 1) / lv.extraRoomEvery) + (st.roomsBonus || 0));
     const theme = st.themes[Math.floor(Math.random() * st.themes.length)];
-    this.map = LevelGenerator.generate(n, roomCount, lv.gridSize, { specials: true, theme: theme, merchant: this.merchantHere === 'sell' || this.merchantHere === 'deliver' });
+    this.map = LevelGenerator.generate(n, roomCount, lv.gridSize, { specials: true, theme: theme, merchant: this.merchantHere === 'sell' || this.merchantHere === 'deliver' || this.merchantHere === 'shop' });
     if (st.look && st.look.dark) NecroRooms.shape(this.map);        // halls, galleries, crypts
     if (this.run) this.assignSections(this.map, st);                // graveyard rooms etc. (graveyard.js)
     if (this.run) this.townAssign(this.map, st);                    // town / prison rooms + the brawl room (castletown.js)
@@ -1403,6 +1403,15 @@ class GameScene extends Phaser.Scene {
   openShop(opts) {
     opts = opts || {};
     this.coins.collectAll(this.team);
+    if (!opts.bossLoot) {                              // v3.12: the merchant's shop screen (shoproom.js); the old one is for test boss loot
+      this.shop = new ShopScreen(this, this.players, this.team, this.level, {
+        onInventory: () => this.openInventory('shop'),
+        onDone: () => { this.shop = null; this.menu = null; this.setMode('play'); if (opts.after && !this.testMode) opts.after(); }
+      }, { stock: opts.stock, rerolls: opts.rerolls, subtitle: opts.subtitle, freeReroll: Meta.rank('luckyDice') > 0 });
+      this.menu = this.shop;
+      this.setMode('shop');
+      return;
+    }
     this.shop = new ShopMenu(this, this.players, this.team, this.level, {
       onInventory: () => this.openInventory('shop'),
       onDone: () => {
@@ -1865,6 +1874,7 @@ if (typeof Phaser === 'undefined') {
 Object.assign(GameScene.prototype, CrumbleMixin);   // crumble.js
 Object.assign(GameScene.prototype, ExitsMixin);   // exits.js
 Object.assign(GameScene.prototype, PedestalMixin);   // pedestals.js
+Object.assign(GameScene.prototype, ShopRoomMixin);   // shoproom.js
 Object.assign(GameScene.prototype, MonkScrollMixin);   // monkscrolls.js
 Object.assign(GameScene.prototype, IncenseMixin);   // incense.js
 
