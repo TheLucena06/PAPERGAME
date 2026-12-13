@@ -72,7 +72,8 @@ const RunRoomsMixin = {
     this.mprop.setVisible(false);
     this.propArmed = true; this.mpropArmed = true;
     const cx = this.rooms.W / 2, cy = this.rooms.H / 2;
-    if (room.type === 'merchant' && this.merchantHere && this.merchantHere !== 'gone') this.showMerchant(cx, cy);
+    if (this.shopRoomEnter(room)) { /* v3.12: his room is the level's shop (shoproom.js) */ }
+    else if (room.type === 'merchant' && this.merchantHere && this.merchantHere !== 'gone') this.showMerchant(cx, cy);
     if (room.type === 'arena' && room.cleared && this.merchantHere && this.merchantHere !== 'gone') this.showMerchant(cx + 120, cy - 80);
     let tex = null;
     if (room.type === 'treasure' || room.rewardChest) tex = room.chestOpened ? 'chest_open' : 'chest';
@@ -96,6 +97,7 @@ const RunRoomsMixin = {
     this.merchantHere = null;
     const m = this.merchantData();
     if (!m) return;
+    if (!this.testMode) { this.merchantHere = 'shop'; return; }   // v3.12: he keeps every level's shop room (shoproom.js); no more orders
     const steps = this.runSteps(), step = this.run.step, kind = steps[step];
     if (kind === 'boss') return;
     let lastPre = 0;
@@ -121,6 +123,7 @@ const RunRoomsMixin = {
     this.hud.floatText(x, y - 46, this.merchantHere === 'deliver' ? 'Your order is here!' : 'Wandering Merchant', '#5d4037');
   },
   touchMerchant(p) {
+    if (this.merchantHere === 'shop') { this.openShopRoom(this.room); return; }   // shoproom.js
     const m = this.merchantData();
     if (this.merchantHere === 'deliver' && m.state === 'ordered') {
       for (let i = 0; i < m.order.length; i++) {

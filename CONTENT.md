@@ -20,6 +20,21 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.12 – Run revamp, part 3: the shop is a room (owner's design) – js/shoproom.js
+- Every level has ONE SHOP ROOM (a dead end, gold dot on the minimap): the wandering merchant behind his market stall.
+  Walk up to him: his shop screen opens. Left: Buy / Sell / Equip / Talk / Exit; right: the merchant (his sprite,
+  5x bigger) behind his counter, and a speech box where his words type out.
+- A smaller, TARGETED stock: 6 items per player instead of 11 for everyone (4 weapons, 3 armor, 2 skills, 2 items):
+  2 for your subclass, 1 for your class, 2 wildcards (each one is for your class at your Personalized Shop %),
+  1 item (potion, bomb...). Your subclass / class = what most of your gear is (weapons count double).
+  Items you're wearing are never offered. Reroll: 5 coins, +5 each time (in that room). The stock stays when you leave
+  the room and come back. PLACEHOLDER split (2 / 1 / 2 / 1): the owner asked for 6, the split is open.
+- Sell: your equipped gear (never your last weapon) and the shared inventory, for 30% (unchanged).
+  Equip: the inventory screen. Talk: the merchant's lines (PLACEHOLDER lines, the devs write the real ones). Exit / Esc.
+- Co-op: one section per player on the left (own menu, own 6 items, own cursor); the screen closes when both pick Exit.
+- No more shop screen after every level: levels end at the exit -> free buff. The wandering merchant's ORDERS are
+  gone (he's always the shopkeeper now). Supply Run (Pencil Case) and the debug shops use the new screen.
+
 ## v3.12 – Run revamp, part 2: boss loot on pedestals (owner's pick) – js/pedestals.js
 - When a boss dies, 2 of its own items (random, out of its loot list) rise on stone pedestals in its room.
   Each player takes ONE for FREE by walking onto it; when everyone has taken one, the rest sink away.

@@ -467,6 +467,19 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - pedestalsRoom(room) (from exitsRoom) rebuilds the name labels; updatePedestals draws (pedG, depth 4), shows the
   description (pedInfo) and gives the item with ShopLogic.give (empty slot, else the shared inventory).
 
+## v3.12 tech: shop rooms (js/shoproom.js)
+- specials.js planMerchant: runs set merchantHere = 'shop' (no more sell / deliver orders; MerchantMenu / openMerchant
+  are unused now) -> startLevel asks LevelGenerator for a merchant room every level. enterSpecialRoom ->
+  shopRoomEnter(room) draws the stall (shopStallG) and puts mprop (the merchant) at its middle; touchMerchant ->
+  openShopRoom(room): room.shopStock / room.shopRerolls (per player) are created once and kept.
+- GameScene.openShop(opts): ShopScreen (opts.stock / rerolls / subtitle / after) unless opts.bossLoot (Test Dungeon
+  boss hatch: the old ShopMenu). ShopScreen has the same hide / show / close / cb.onInventory / cb.onDone as ShopMenu,
+  and an `offers` getter (player 1's stock) for the bots.
+- ShopStock.generate(p, level, bossesBeaten): SHOP_ROOM.stock { sub, cls, wild, consumable }; never items p wears;
+  falls back to the class, any class, then the next items to unlock (ShopLogic.fillUp).
+- ShopScreen nodes: menu buttons (owner = player) + offer / reroll rows (buy view) or sell rows + 'page' (sell view).
+  Solo: a details panel under the list; co-op: the speech box reads out the last-moving player's item.
+
 ## Save data (js/save.js)
 - localStorage key 'papergame.save.v1': { version 1, kits: {id: true}, bestiary: {id: {seen, kills}}, stats: {runs, bestLevel} }. Works on file:// (Chrome/Edge) but only in that browser on that PC → main menu has Export save (downloads papergame-save.json) / Import save (file picker). All offline.
 - Writes: right away for new kits / new bestiary pages; kill counts every ~2 s, on room clear, boss, game over, and when the tab is closed/hidden. Test Dungeon never records anything.

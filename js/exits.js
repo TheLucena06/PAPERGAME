@@ -369,7 +369,7 @@ const ExitsMixin = {
     this.coins.collectAll(this.team);
     if (ex.kind === 'level') {
       if (ex.style === 'gate') this.hud.showBanner('Through the gate...');
-      this.openShop({ after: () => this.openBuffs(() => this.advanceRun()) });
+      this.openBuffs(() => this.advanceRun());               // (the shop is a room of the level now, shoproom.js)
     } else if (ex.kind === 'stage') {
       this.openBuffs(() => this.goStage(ex.to));             // (boss loot: on pedestals in the room, pedestals.js)
     } else {
