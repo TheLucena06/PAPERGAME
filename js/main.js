@@ -509,6 +509,7 @@ class GameScene extends Phaser.Scene {
     this.hud.world = { minor: this.minorWorms, hazards: this.hazards, chains: this.chains };
     this.setupSpecials();
     this.setupExits();                           // wall exits + the boss room in the level (exits.js)
+    this.setupPedestals();                       // boss loot on pedestals (pedestals.js)
     this.necroInit();
     this.setupPickups();
     this.setupChess();                           // the Chess Board fight (chess.js)
@@ -1370,6 +1371,7 @@ class GameScene extends Phaser.Scene {
     this.updateBerserker4(dt);
     this.updateAuraSphere(dt);
     this.updateExits(dt);
+    this.updatePedestals(dt);
     this.lighting.update(dt);
     this.hud.drawBoss(dt);
     this.hud.updatePanel(this.players, this.team, this.level, this.elapsedMs);
@@ -1862,6 +1864,7 @@ if (typeof Phaser === 'undefined') {
 
 Object.assign(GameScene.prototype, CrumbleMixin);   // crumble.js
 Object.assign(GameScene.prototype, ExitsMixin);   // exits.js
+Object.assign(GameScene.prototype, PedestalMixin);   // pedestals.js
 Object.assign(GameScene.prototype, MonkScrollMixin);   // monkscrolls.js
 Object.assign(GameScene.prototype, IncenseMixin);   // incense.js
 

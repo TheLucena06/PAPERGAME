@@ -20,6 +20,16 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.12 – Run revamp, part 2: boss loot on pedestals (owner's pick) – js/pedestals.js
+- When a boss dies, 2 of its own items (random, out of its loot list) rise on stone pedestals in its room.
+  Each player takes ONE for FREE by walking onto it; when everyone has taken one, the rest sink away.
+  (Before: every boss item was offered in a boss loot shop, for its price.)
+- SKILL PAYS: a NO-HIT kill (no player hit, blocked hits and leech / curse damage count too) adds a 3rd pedestal.
+  The Bookworm has 4 items of its own; bosses with only 2 (King Inkblot, the Warden, the Dead Titan) put an item of the
+  newest unlocked tier on the 3rd pedestal instead (gold ring). The Castle bosses have no loot (the run ends there).
+- Walk near a pedestal to read the item. An item can be taken once it has risen (0.9 s), and not by standing on its
+  spot when it rose (step off first). The boss loot shop is gone: boss exits go straight to the free buff.
+
 ## v3.12 – Run revamp, part 1: wall exits, the boss room in the level (owner's design) – js/exits.js
 - Every biome is 2 levels. The 60 s survival / champion ARENA between them is gone (the timed brawls inside the Town
   and the Prison stay). The arena paid shavings (SHAVINGS_EARN.arena) + a reward chest: those are gone with it.

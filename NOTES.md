@@ -459,6 +459,14 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
   near it. Labels are Text objects rebuilt by drawExits() on every room change.
 - Bots: tools/bots/runbot.py walks out through exits (the path's biome after a boss).
 
+## v3.12 tech: boss pedestals (js/pedestals.js)
+- PEDESTAL_RULES (picks 2, noHitBonus 1, ...). Player.prototype.takeHit / dotHit are wrapped: p.hitsTaken counts
+  'hit' / 'block' results and dot damage. exitsRoom -> pedestalsBossStart(room) zeroes it when the fight starts;
+  exitsBossDefeated -> pedestalsBossDefeated(room) builds room.pedestals [{cat, id, bonus, x, y, ms, state, blocked}]
+  from ShopLogic.bossLoot(currentBossId) (+ a newest-tier item when the boss has too few). room.pedPicked[playerIdx].
+- pedestalsRoom(room) (from exitsRoom) rebuilds the name labels; updatePedestals draws (pedG, depth 4), shows the
+  description (pedInfo) and gives the item with ShopLogic.give (empty slot, else the shared inventory).
+
 ## Save data (js/save.js)
 - localStorage key 'papergame.save.v1': { version 1, kits: {id: true}, bestiary: {id: {seen, kills}}, stats: {runs, bestLevel} }. Works on file:// (Chrome/Edge) but only in that browser on that PC → main menu has Export save (downloads papergame-save.json) / Import save (file picker). All offline.
 - Writes: right away for new kits / new bestiary pages; kill counts every ~2 s, on room clear, boss, game over, and when the tab is closed/hidden. Test Dungeon never records anything.

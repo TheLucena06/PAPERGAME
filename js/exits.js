@@ -172,9 +172,10 @@ const ExitsMixin = {
   // After the room is built: draw its exits; walking into a boss room starts the fight (and locks it).
   exitsRoom(room, viaDir) {
     this.drawExits(room);
+    this.pedestalsRoom(room);                                 // boss loot left on its pedestals (pedestals.js)
     if (room.type === 'boss' && room.bossId && !room.fightStarted && !this.testMode) {
       room.fightStarted = true;
-      room.bossHit = false;
+      this.pedestalsBossStart(room);
       this.rooms.closeDoors();
       this.startBoss(room.bossId, room, viaDir);
     }
@@ -183,6 +184,7 @@ const ExitsMixin = {
   exitsBossDefeated() {
     this.rooms.openDoors();
     this.drawExits(this.room);
+    this.pedestalsBossDefeated(this.room);                    // its loot rises on pedestals (pedestals.js)
     const ex = this.room.exits || [];
     if (ex.length > 1) this.hud.floatText(this.rooms.W / 2, this.rooms.H / 2 - 90, 'Choose your way', '#5d4037');
   },
@@ -369,11 +371,9 @@ const ExitsMixin = {
       if (ex.style === 'gate') this.hud.showBanner('Through the gate...');
       this.openShop({ after: () => this.openBuffs(() => this.advanceRun()) });
     } else if (ex.kind === 'stage') {
-      this.openShop({ bossLoot: this.currentBossId, subtitle: this.bossName(this.currentBossId) + ' defeated · boss loot',
-                      after: () => this.openBuffs(() => this.goStage(ex.to)) });
+      this.openBuffs(() => this.goStage(ex.to));             // (boss loot: on pedestals in the room, pedestals.js)
     } else {
-      this.openShop({ bossLoot: this.currentBossId, subtitle: this.bossName(this.currentBossId) + ' defeated · boss loot',
-                      after: () => this.winRun() });
+      this.winRun();
     }
     return true;
   },
