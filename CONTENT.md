@@ -26,6 +26,17 @@
 - One-off books: Scroll of Aura Dashing → Aura Dash: Single Volume; Deflecting Scroll → Deflection: Single Volume.
 - Garments: Monk = Robe, Archer = Cloak (Training Archer Robes → Training Archer Cloak).
 - Same items, same numbers, same ids (saves keep them). Portuguese names: see the text sheet.
+## v3.11 – Cardiac Strike: Single Volume + Karma: Single Volume (new ★★★★ Monk skills, owner's designs) – js/monkskills4.js
+- Cardiac Strike: Single Volume: for 5 s, every close-range Monk hit (any Monk weapon but the Aura Scrolls) marks the enemy's
+  heart. The heart beats faster and faster and 2.5 s later it stops: 90 damage ("Cardiac arrest!"). One mark per
+  enemy at a time. 50 mana, 18 s cooldown, 200 coins (PLACEHOLDERS but the 5 s).
+- Karma: Single Volume: for 7 s, every enemy that dies (anyone's kill) heals you 7.5% of your max HP; a golden spark flies
+  from it into you. 40 mana, 22 s cooldown, 200 coins (PLACEHOLDERS but the 7 s and 7.5%).
+## v3.10.9 – balance (owner)
+- Longsword: slower, 550 → 650 ms per swing (PLACEHOLDER amount).
+- 1st Martial Arts Scroll: slightly longer reach, 46 → 52 px (PLACEHOLDER amount).
+- Gargoyles (graveyard enemy, not the Demonic Gargoyle): 10% slower, so you can outrun them: walk 150 → 135,
+  dive 440 → 396.
 
 ## v3.10.8 – Incense (new ★★ Monk skill, owner's design) – js/incense.js
 - Light an incense stick where you stand: a circle of smoke (190 px, about 3 tiles) for 8 s. While you're inside:
