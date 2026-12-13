@@ -167,8 +167,9 @@ function runStageIndex(id) {
     const opts = RUN_PLAN.stages[i];
     for (let k = 0; k < opts.length; k++) {
       if (opts[k] === id) return i;
-      const lv = STAGE_TYPES[opts[k]].levels;
+      const lv = STAGE_TYPES[opts[k]].levels, alt = STAGE_TYPES[opts[k]].altLevels;
       if (lv && lv.indexOf(id) !== -1) return i;
+      if (alt && alt.indexOf(id) !== -1) return i;                    // the Sewer Depths (sewers.js)
     }
   }
   return -1;

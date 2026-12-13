@@ -227,6 +227,7 @@ const ExitsMixin = {
       const x0 = s.x - w / 2, y0 = s.y - h / 2;
       const isOpen = open && !e.locked;
       if (e.style === 'lit') this.drawLitExit(g, e, s, x0, y0, w, h, isOpen);
+      else if (e.style === 'pipe') this.drawPipeExit(g, e, s, isOpen, wide);
       else if (e.style === 'gate') this.drawGateExit(g, e, s, x0, y0, w, h, isOpen, wide);
       else this.drawDoorExit(g, e, s, x0, y0, w, h, isOpen, wide, look);
       // its name, written next to it
@@ -238,6 +239,7 @@ const ExitsMixin = {
         fontSize: pencil ? '20px' : '15px', color: pencil ? '#4a4e52' : '#fdf6e3', fontStyle: pencil ? 'italic' : 'bold',
         stroke: pencil ? '#f3ead8' : '#3e2f25', strokeThickness: pencil ? 2 : 4 }).setOrigin(0.5).setDepth(83);
       if (!isOpen && !pencil) t.setAlpha(0.55);
+      if (e.locked) t.setText('(barred)').setAlpha(0.7);
       if (pencil) t.setVisible(isOpen).setAngle(e.dir === 'left' ? -4 : 4);
       e.text = t;
       this.exitTexts.push(t);
@@ -294,6 +296,28 @@ const ExitsMixin = {
       g.fillRect(xb, y0, 6, h);
       for (let y = y0 + 8; y < y0 + h - 4; y += 14) g.fillTriangle(xb + (s.nx > 0 ? 6 : 0), y - 3, xb + (s.nx > 0 ? 6 : 0), y + 3, xb + (s.nx > 0 ? 14 : -8), y);
     }
+  },
+
+  // A huge sewer pipe in the wall (the way down to the Sewer Depths). Locked: bars and a padlock.
+  drawPipeExit(g, e, s, isOpen, wide) {
+    const T = this.rooms.T, r = wide ? T * 1.45 : T * 1.05;
+    g.fillStyle(0x3e3a33, 1); g.fillCircle(s.x, s.y, r + 12);
+    g.fillStyle(0x7d776c, 1); g.fillCircle(s.x, s.y, r + 4);
+    g.fillStyle(isOpen ? 0x0b0f14 : 0x14120f, 1); g.fillCircle(s.x, s.y, r - 6);
+    g.lineStyle(4, 0x5c574e, 1); g.strokeCircle(s.x, s.y, r + 4);
+    for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5; g.fillStyle(0x9e978a, 1); g.fillCircle(s.x + Math.cos(a) * (r + 7), s.y + Math.sin(a) * (r + 7), 3.5); }
+    if (isOpen) {                                             // blue light from far below, a trickle of water
+      g.fillStyle(0x1f4f5c, 0.9); g.fillCircle(s.x - s.nx * 8, s.y - s.ny * 8, r * 0.55);
+      g.fillStyle(0x4fb3bf, 0.35); g.fillCircle(s.x - s.nx * 12, s.y - s.ny * 12, r * 0.3);
+      return;
+    }
+    g.lineStyle(6, 0x546e7a, 1);                              // bars
+    for (let k = -2; k <= 2; k++) {
+      if (wide) g.lineBetween(s.x + k * r * 0.36, s.y - r + 8, s.x + k * r * 0.36, s.y + r - 8);
+      else g.lineBetween(s.x - r + 8, s.y + k * r * 0.36, s.x + r - 8, s.y + k * r * 0.36);
+    }
+    g.fillStyle(0xffca28, 1); g.fillRect(s.x + s.nx * r * 0.6 - 8, s.y + s.ny * r * 0.6 - 6, 16, 13);   // padlock
+    g.lineStyle(3, 0xffca28, 1); g.beginPath(); g.arc(s.x + s.nx * r * 0.6, s.y + s.ny * r * 0.6 - 6, 5, Math.PI, 0); g.strokePath();
   },
 
   // The Notebook's boss room: a lit doorway, a pencil frame, a pencil arrow pointing at it (lights in updateExits).
@@ -367,7 +391,9 @@ const ExitsMixin = {
     this.exitPrompt.setVisible(false);
     this.collectAllBlueprints();
     this.coins.collectAll(this.team);
-    if (ex.kind === 'level') {
+    if (ex.kind === 'alt') {                                  // the pipe: the stage's next level is another place (sewers.js)
+      this.openBuffs(() => { this.run.alt = { step: this.run.step + 1, id: ex.to }; this.advanceRun(); });
+    } else if (ex.kind === 'level') {
       if (ex.style === 'gate') this.hud.showBanner('Through the gate...');
       this.openBuffs(() => this.advanceRun());               // (the shop is a room of the level now, shoproom.js)
     } else if (ex.kind === 'stage') {
@@ -382,7 +408,7 @@ const ExitsMixin = {
   goStage(id) {
     this.merchantStepEnd();
     this.run.path.push(this.run.stageId);
-    this.run.stageNum++; this.run.stageId = id; this.run.step = 0;
+    this.run.stageNum++; this.run.stageId = id; this.run.step = 0; this.run.alt = null;
     this.applyStage();
     this.menu = null; this.setMode('play');
     this.runStep();

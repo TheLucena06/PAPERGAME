@@ -201,7 +201,7 @@ class Lighting {
     const cam = sc.cameras.main, cx = cam.scrollX, cy = cam.scrollY, vw = cam.width, vh = cam.height;
     const rt = this.rt, k = this.scale, batch = this.batch;
     rt.clear();
-    rt.fill(S.darkColor, S.alpha[b]);
+    rt.fill(this.darkColor || S.darkColor, S.alpha[b] * (this.alphaMul || 1));   // (the Sewer Depths: lighter, blue, sewers.js)
     batch.length = 0;
     const L = (x, y, r) => {
       r *= rm;

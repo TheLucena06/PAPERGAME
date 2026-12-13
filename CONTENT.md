@@ -20,6 +20,17 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.12 – Run revamp, part 5: the Sewer Depths (placeholder level) – js/sewers.js
+- The Sewers' level 1 has a HUGE PIPE in the wall of a dead-end room, next to the normal exit ("Continue in the Ink
+  Sewers"). It's BARRED (padlock) until you have beaten the main route once (won a run); then it's open, with
+  "Go to the Sewer Depths" written by it. Walk in -> free buff -> the Sewer Depths, INSTEAD of the Sewers' level 2.
+- The Sewer Depths: a dark (lighter than the Necrotery), blue, overgrown sewer: vines and moss on the walls, glowing
+  water, glowing mushrooms that light the dark, wall torches like the Necrotery. Water channels + bridges like the Sewers.
+- PLACEHOLDERS until the owner designs them: the Sewers' enemies, and King Inkblot as its boss (its own boss comes
+  later). Its boss room leads to the Necrotery like the Sewers' (you arrive out of the pipe in the graveyard).
+- Debug menu: "Sewer Depths pipe open" (open it without winning a run); "The Sewer Depths" is a start section and a
+  Test Dungeon section.
+
 ## v3.12 – Run revamp, part 4: the Sewers rebuilt (owner's references) – js/sewers.js
 - A medieval sewer: brick walls and flagstone walkways in brown / green with moss (level 1); level 2 turns greyer,
   on the way into the Necrotery. Stone pillars instead of plain blocks.
