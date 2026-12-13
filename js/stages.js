@@ -1,7 +1,7 @@
 /* stages.js
    The shape of a run (Dead Cells style), all data:
    - RUN_PLAN.stages: one list of stage choices per stage. Stage 1 is fixed;
-     after each boss the players pick one of the next stage's options.
+     after each boss its room has one exit door per option (exits.js).
    - RUN_PLAN.steps: what happens inside every stage, in order.
    - STAGE_TYPES: each stage's look, enemies, boss, themed final rooms and
      arena champions.
@@ -16,7 +16,7 @@ const RUN_PLAN = {
     ['sewer', 'castle']
     // more stages come in later phases
   ],
-  steps: ['level', 'arena', 'level', 'boss']
+  steps: ['level', 'level']          // v3.12: 2 levels per biome, no arena; the boss room is in the 2nd level (exits.js)
 };
 
 const STAGE_TYPES = {

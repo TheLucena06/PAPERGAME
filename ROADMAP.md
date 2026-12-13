@@ -77,6 +77,18 @@ ships as a playable zip. Content details with numbers: CONTENT.md.
   → quick shop → the Warden (new "Jailer" look). Sewer path unchanged.
 - Ideas for later: town NPCs / shopkeepers fleeing, a cart you can ride, prisoners you can free for a reward.
 
+## v3.12 – Run revamp (owner's design, Dec 2026)
+- [x] 2 levels per biome, no arena; the level ends at a door in a wall with its name; the boss room is in the level
+      and its exits replace "Choose your path" (the Notebook's: lit doors + pencil arrows). (part 1, js/exits.js)
+- [ ] Boss loot on pedestals in the boss room: 1 free pick out of 2, a 3rd pedestal for a no-hit kill. (part 2)
+- [ ] Shop rooms: the wandering merchant's room is a guaranteed shop in every level, Deltarune-style screen
+      (Buy / Sell / Equip / Talk / Exit, keeper on the right), 6 targeted items, one section per player. (part 3)
+- [ ] Sewer revamp: medieval brick (brown / green, greyer in level 2), water channels you can't walk on (planks and
+      bridges), bats that fly over the water; Sewers -> Necrotery: you come out of a pipe in the graveyard. (part 4)
+- [ ] Sewer Depths: a barred giant pipe in the Sewers' level 1 (opens after beating the main route) -> the Sewer Depths
+      (dark blue, overgrown) instead of level 2. Its own boss later (placeholder: King Inkblot). (part 5)
+- Later: more bosses / champions inside levels to break up the loop (the arena champions have no place to show up now).
+
 ## Phase 4 – Melee: Paladin, Heavy, Samurai, more shields, late-game sword projectiles.
 - Heavy is MERGED into Berserker (owner, Alpha 3.2). Berserker = big, slow, hits hard; only axes get the low-HP boost.
 - Started early: Tower Shield (Berserker). Raise to block 60% (walk slower), hold 0.7 s and let go to slam it into

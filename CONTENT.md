@@ -20,6 +20,24 @@
 - Minecart: 30 mana, 9 s cd. Ride 1.4 s, 22 dmg + big knockback, bounces twice, smashes blocks, invulnerable.
   (Nerfed in v2.1: the kit was far too strong, mining gave 6–12 coins per block.)
 
+## v3.12 – Run revamp, part 1: wall exits, the boss room in the level (owner's design) – js/exits.js
+- Every biome is 2 levels. The 60 s survival / champion ARENA between them is gone (the timed brawls inside the Town
+  and the Prison stay). The arena paid shavings (SHAVINGS_EARN.arena) + a reward chest: those are gone with it.
+- No more hatch: a level ends at a DOOR IN A WALL of its last room, with its name written next to it
+  ("Continue in the Notebook", "Continue in the Ink Sewers", "Go to the Prison": the Town's is a gate). It opens when
+  the last room is cleared; walk through it -> shop -> free buff -> next level (same as the hatch did).
+  Level shavings are now paid when the last room is cleared (same amount).
+- The BOSS ROOM is part of the biome's 2nd level: one more room on the map, next to the last room (red frame and a
+  skull over its door, a red dot on the minimap). Its door locks while the boss is alive; the boss appears across
+  the room from the door. You can walk back into the level after the kill.
+- After the boss, the boss room's EXITS open, one per next biome: the old "Choose your path" screen is gone.
+  The Notebook's boss room (tutorial) gets two lit doorways with pencil writing and a pencil arrow:
+  "Go to the Ink Sewers" / "Go to the Town". The other bosses: one door ("Go to the Necrotery", "Go to the Castle"),
+  the last boss: "Finish the run". Walk through -> boss loot shop -> free buff -> next biome (for now: part 2 puts
+  the boss loot on pedestals in the room).
+- The quick shop right before the boss is gone (part 3 puts a shop room in every level).
+- Debug: "Boss now" starts the biome's 2nd level and walks you into its boss room.
+
 ## v3.11.1 – Monk names regularized (owner) – a library of volumes
 - Numbered books are a series: 1st-4th Martial Arts Scroll → Martial Arts, Vol. 1-4; 1st-4th Aura Scroll → Aura
   Combat, Vol. 1-4. Scroll of Failed Anger Management → Failed Anger Management: Vol. 1 (a Vol. 2 is planned).

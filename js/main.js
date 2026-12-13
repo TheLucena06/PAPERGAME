@@ -508,6 +508,7 @@ class GameScene extends Phaser.Scene {
     this.hud = new Hud(this, cfg);
     this.hud.world = { minor: this.minorWorms, hazards: this.hazards, chains: this.chains };
     this.setupSpecials();
+    this.setupExits();                           // wall exits + the boss room in the level (exits.js)
     this.necroInit();
     this.setupPickups();
     this.setupChess();                           // the Chess Board fight (chess.js)
@@ -581,7 +582,10 @@ class GameScene extends Phaser.Scene {
     if (dbg && dbg.bossesBeaten) this.bossesBeaten = dbg.bossesBeaten;   // debug: see later shop tiers
     this.enemies.bossesBeaten = this.bossesBeaten;
     this.applyStage();
-    if (dbg && dbg.bossNow) { this.run.step = this.runSteps().indexOf('boss'); this.applyStage(); this.level = Math.max(1, this.run.levelNum); }
+    if (dbg && dbg.bossNow) {                    // the boss room is in the stage's last level (exits.js): start that level, then walk in
+      const last = this.runSteps().length - 1;
+      this.run.levelNum += last - this.run.step; this.run.step = last; this.applyStage();
+    }
     if (dbg && dbg.startInShop && !dbg.bossNow) {
       this.level = Math.max(1, n - 1);
       this.run.levelNum = n - 1;
@@ -594,6 +598,7 @@ class GameScene extends Phaser.Scene {
       return;
     }
     this.runStep();
+    if (dbg && dbg.bossNow && this.map && this.map.bossRoom) this.enterRoom(this.map.bossRoom, this.map.bossDir);
   }
 
   stage() {
@@ -617,7 +622,7 @@ class GameScene extends Phaser.Scene {
     this.applyStage();                           // a stage's levels can look different (Castle: town, then prison)
     this.planMerchant();
     if (step === 'level') { this.run.levelNum++; this.startLevel(this.run.levelNum); }
-    else if (step === 'arena') this.startArena();
+    else if (step === 'arena') this.startArena();                 // (no stage has an arena step any more: exits.js)
     else if (step === 'boss') this.startBoss(this.stage().boss);
   }
 
@@ -964,6 +969,7 @@ class GameScene extends Phaser.Scene {
     if (this.run) this.townAssign(this.map, st);                    // town / prison rooms + the brawl room (castletown.js)
     if (this.run) this.catacombAssign(this.map, st);                // small catacomb rooms + the Bone Catacomb (catacombs.js)
     if (this.run) this.castleAssign(this.map, st);                  // The Castle: halls + the kitchen / armory wing (highpeak.js)
+    if (this.run) this.exitsLevel(this.map, st);                    // the wall exit, or the boss room (exits.js)
     if (this.merchantHere === 'deliver') {               // he waits for you: his room is on the map from the start
       const mr = this.map.rooms.find((r) => r.type === 'merchant');
       if (mr) mr.revealed = true;
@@ -996,6 +1002,7 @@ class GameScene extends Phaser.Scene {
 
     this.room = room;
     room.visited = true;
+    this.exitsPrepare(room);                     // a boss room takes its arena's size (exits.js)
     this.sectionLook(room);                      // a section (graveyard) has its own look
     this.rooms.buildRoom(room);
     this.applyRoomSize();
@@ -1017,8 +1024,8 @@ class GameScene extends Phaser.Scene {
     } else if (!room.cleared) {
       this.rooms.closeDoors();
       this.startRoomFight(room);
-    } else if (room.type === 'exit') {
-      this.rooms.showHatch();
+    } else if (room.type === 'exit' && !(room.exits && room.exits.length) && (!this.run || this.testMode)) {
+      this.rooms.showHatch();                    // (Test Dungeon / old style only: runs leave through a wall exit, exits.js)
     }
 
     this.necroRoom(room);
@@ -1036,6 +1043,7 @@ class GameScene extends Phaser.Scene {
     this.catacombRoom(room);
     this.crumbleRoom(room);
     this.hunterRoom();
+    this.exitsRoom(room, viaDir);                // wall exits; walking into the boss room starts the fight (exits.js)
     this.transitionLockMs = 250;
     this.hud.drawMinimap(this.map, room);
     if (this.lighting.active) this.cameras.main.fadeIn(220, 5, 3, 11);
@@ -1127,17 +1135,21 @@ class GameScene extends Phaser.Scene {
 
   // Worm bosses live in BOSS_TYPES (BossManager); the others are big enemies
   // with ai of their own (ENEMY_TYPES with boss: {...}).
-  startBoss(bossId) {
+  // inRoom (exits.js): the level's boss room, already built (the players walked in through viaDir).
+  // Without it (Test Dungeon / debug), the boss gets a room of its own.
+  startBoss(bossId, inRoom, viaDir) {
     bossId = this.russiBossId(bossId || (this.run ? this.stage().boss : 'bookworm'));
     this.currentBossId = bossId;
     this.level = Math.max(1, this.run ? this.run.levelNum : this.level);
     this.enemies.setLevel(this.level, GAME_CONFIG.levels);
-    if (!BOSS_TYPES[bossId]) { this.startEnemyBoss(bossId); return; }
+    if (!BOSS_TYPES[bossId]) { this.startEnemyBoss(bossId, inRoom, viaDir); return; }
     const def = BOSS_TYPES[bossId];
-    const room = { gx: 0, gy: 0, doors: { up: false, down: false, left: false, right: false },
-                   layout: 0, type: 'boss', depth: 0, visited: true, cleared: false, fightStarted: true };
-    this.map = { level: this.level, rooms: [room], byKey: { '0,0': room }, start: room, exit: room, gridSize: 1 };
-    this.enterRoom(room, null);
+    if (!inRoom) {
+      const room = { gx: 0, gy: 0, doors: { up: false, down: false, left: false, right: false },
+                     layout: 0, type: 'boss', depth: 0, visited: true, cleared: false, fightStarted: true };
+      this.map = { level: this.level, rooms: [room], byKey: { '0,0': room }, start: room, exit: room, gridSize: 1 };
+      this.enterRoom(room, null);
+    }
     this.boss.start(bossId, this.level, this.players.length, this.enemies.hpMul, this.enemies.dmgMul, {
       getPlayers: () => this.players,
       getAllies: () => this.allies.alive,
@@ -1178,7 +1190,7 @@ class GameScene extends Phaser.Scene {
       p.heal(50);
       if (p.hp > before) this.hud.floatText(p.sprite.x, p.sprite.y - 30, '+' + (p.hp - before) + ' HP', '#2e7d32');
     }
-    this.rooms.showHatch();
+    if (this.room.bossId) this.exitsBossDefeated(); else this.rooms.showHatch();   // a boss room in the level: its exits open (exits.js)
     this.hud.drawMinimap(this.map, this.room);
   }
 
@@ -1206,7 +1218,8 @@ class GameScene extends Phaser.Scene {
       if (p.hp > before) this.hud.floatText(p.sprite.x, p.sprite.y - 30, '+' + (p.hp - before) + ' HP', '#2e7d32');
     }
     this.rollRoomPotion(room);
-    if (room.type === 'exit') this.rooms.showHatch();
+    if (room.type === 'exit') { if (room.exits && room.exits.length) this.drawExits(room); else if (!this.run || this.testMode) this.rooms.showHatch(); }
+    if (room.type === 'exit' && this.run && !this.testMode) this.earnShavings(SHAVINGS_EARN.level);   // (was paid at the hatch)
     if (room.type === 'arena') { this.arenaReward(room); this.rooms.showHatch(); this.earnShavings(SHAVINGS_EARN.arena); }
     if (room.brawl) this.brawlReward(room);
     this.hud.drawMinimap(this.map, room);
@@ -1239,6 +1252,7 @@ class GameScene extends Phaser.Scene {
         const next = LevelGenerator.neighbor(this.map, this.room, dir);
         if (next) { this.enterRoom(next, dir); return; }
       }
+      if (dir && this.room.exitDirs && this.room.exitDirs[dir] && this.takeExit(dir)) return;   // a wall exit (exits.js)
     }
   }
 
@@ -1355,6 +1369,7 @@ class GameScene extends Phaser.Scene {
     this.updateCastle(dt);
     this.updateBerserker4(dt);
     this.updateAuraSphere(dt);
+    this.updateExits(dt);
     this.lighting.update(dt);
     this.hud.drawBoss(dt);
     this.hud.updatePanel(this.players, this.team, this.level, this.elapsedMs);
@@ -1846,6 +1861,7 @@ if (typeof Phaser === 'undefined') {
 }
 
 Object.assign(GameScene.prototype, CrumbleMixin);   // crumble.js
+Object.assign(GameScene.prototype, ExitsMixin);   // exits.js
 Object.assign(GameScene.prototype, MonkScrollMixin);   // monkscrolls.js
 Object.assign(GameScene.prototype, IncenseMixin);   // incense.js
 

@@ -437,6 +437,28 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - New weapon features: execute, bleedBonus (melee), heavyWave, spinKick.ring, auraShot.count/spreadDeg,
   fullFan (bows), injure + flyTexture (throws). WeaponSystem.fan() = n shots spread over an angle.
 
+## v3.12 tech: wall exits + boss room in the level (js/exits.js)
+- RUN_PLAN.steps = ['level', 'level'] (Castle: same, royalCastle: ['level']). No 'arena' / 'boss' steps any more
+  (runStep still knows them; startArena / the hatch are only used by the Test Dungeon now).
+- room.exits = [{ dir, kind: 'level' | 'stage' | 'win', to, label, style: 'door' | 'gate' | 'lit', locked }] and
+  room.exitDirs[dir] = true: RoomManager.buildRoom leaves a gap in that wall, closeDoors() shuts it like a door
+  (the room's fight / the boss), openDoors() opens it. clearExitApproach() empties the 2 tiles in front of it
+  (and drops townTiles / castleTiles props there).
+- startLevel -> exitsLevel(map, st) (after every *Assign): not the last level -> a 'level' exit on a free wall of
+  map.exit; last level -> attachBossRoom(): a 'boss' room (room.bossId) next to map.exit (up first; grows the grid
+  by 1 on every side if no cell is free), map.bossRoom / map.bossDir. Its exits: RUN_PLAN.stages[stageNum] (one door
+  each; 1 = the far wall, 2 = the side walls, 3 = all), or a 'win' exit after the last stage.
+- enterRoom -> exitsPrepare(room) BEFORE building (russiBossId + the enemy boss's arena size + setupRoom) and
+  exitsRoom(room, viaDir) after (draws exits; first visit of a boss room: closeDoors + startBoss(id, room, viaDir)).
+  startBoss / startEnemyBoss take (id, inRoom, viaDir): with inRoom they use that room (enemy bosses spawn across
+  from the door); without it (Test Dungeon / debug buttons) they still build a room of their own.
+- onBossDefeated: room.bossId -> exitsBossDefeated() (openDoors + redraw), else the old hatch.
+- checkTransitions: walking out through an exitDirs gap -> takeExit(dir): 'level' -> shop -> buffs -> advanceRun;
+  'stage' -> boss loot shop -> buffs -> goStage(id); 'win' -> boss loot shop -> winRun.
+- updateExits: lit doors' lights (exitTopG, depth 82, above the darkness) + the exit's name over the head of a player
+  near it. Labels are Text objects rebuilt by drawExits() on every room change.
+- Bots: tools/bots/runbot.py walks out through exits (the path's biome after a boss).
+
 ## Save data (js/save.js)
 - localStorage key 'papergame.save.v1': { version 1, kits: {id: true}, bestiary: {id: {seen, kills}}, stats: {runs, bestLevel} }. Works on file:// (Chrome/Edge) but only in that browser on that PC → main menu has Export save (downloads papergame-save.json) / Import save (file picker). All offline.
 - Writes: right away for new kits / new bestiary pages; kill counts every ~2 s, on room clear, boss, game over, and when the tab is closed/hidden. Test Dungeon never records anything.

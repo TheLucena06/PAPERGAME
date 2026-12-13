@@ -4,8 +4,8 @@ import pathlib
 INDEX_URL = (pathlib.Path(__file__).resolve().parents[2] / "index.html").as_uri()
 import asyncio, sys, json
 from playwright.async_api import async_playwright
-# Plays whole runs: clears every room (kills enemies), steps on the hatch, buys something in shops,
-# picks buffs and paths, kills bosses. Reports page errors, stuck rooms and the furthest point reached.
+# Plays whole runs: clears every room (kills enemies), walks out through wall exits (the path's biome after a boss),
+# buys something in shops, picks buffs, kills bosses. Reports page errors, stuck rooms and the furthest point reached.
 async def main(path, kit_weapon, mobile):
     async with async_playwright() as p:
         b = await p.chromium.launch(args=["--no-sandbox"])
@@ -26,10 +26,10 @@ async def main(path, kit_weapon, mobile):
             st = await E("""(()=>{ const s=game.scene.getScene('GameScene'); if(!s||!s.scene.isActive()) return {over:true, scenes: game.scene.getScenes(true).map(x=>x.scene.key)};
               window.s=s; window.P=s.players[0];
               return {mode:s.mode, stage: s.run && s.run.stageId, step: s.run && s.run.step, lvl: s.level, room: s.room && s.room.type, cleared: s.room && s.room.cleared,
-                      alive: s.enemies.countActive(), boss: s.boss.active, hatch: s.rooms.hatchActive, arena: !!s.arena, sub: s.stage().name, coins: s.team.coins} })()""")
+                      alive: s.enemies.countActive(), boss: s.boss.active, hatch: s.rooms.hatchActive, gx: s.room && s.room.gx, gy: s.room && s.room.gy, arena: !!s.arena, sub: s.stage().name, coins: s.team.coins} })()""")
             if st is None: await pg.wait_for_timeout(300); continue
             if st.get('over'): log.append(("scene", st)); break
-            key=(st['stage'],st['step'],st['room'],st['mode'],st['alive'],st['cleared'],st['hatch'])
+            key=(st['stage'],st['step'],st['room'],st['mode'],st['alive'],st['cleared'],st['hatch'],st.get('gx'),st.get('gy'))
             stuck = stuck+1 if key==last else 0; last=key
             if stuck>40: log.append(("STUCK", st)); break
             m=st['mode']
@@ -45,14 +45,21 @@ async def main(path, kit_weapon, mobile):
                   for (const bm of [s.boss, s.minorWorms]) for (const w of (bm.worms||[]).slice()) for (const g of w.segs.slice()) { g.surfaced=true; bm.damage(g, 1e7, P, 'melee'); }
                   if (s.arena && s.arena.kind==='survival') s.arena.msLeft = Math.min(s.arena.msLeft, 50);
                   if (s.rooms.hatchActive && s.room.cleared) { const h=s.rooms.hatch; P.sprite.body.reset(h.x, h.y); s.rooms.hatchArmed=true; s.onHatch(); return; }
-                  // go to the next room that isn't cleared yet (exit last)
-                  if (s.room.cleared || s.room.type==='start') {
-                    const rs=s.map.rooms.filter(r=>!r.cleared && r!==s.room && r.type!=='exit');
-                    const nx = rs.find(r=>r.type==='normal'||r.type==='arena') || rs[0] || s.map.rooms.find(r=>r.type==='exit' && r!==s.room) ;
-                    if (nx) { nx.visited=true; s.enterRoom(nx,'left'); }
-                    else if (s.room.type==='exit' && !s.rooms.hatchActive) { s.rooms.showHatch(); }
+                  // a cleared room with a wall exit (exits.js): walk out through it (the path's biome if there's a choice)
+                  const ex=(s.room.exits||[]).filter(x=>!x.locked);
+                  if (s.room.cleared && ex.length && s.transitionLockMs<=0) {
+                    const e=ex.find(x=>x.to==='%PATH%') || ex[0], T=s.rooms.T, W=s.rooms.W, H=s.rooms.H, mr=Math.floor(s.rooms.rows/2);
+                    const at={up:[W/2,4], down:[W/2,H-4], left:[4,mr*T], right:[W-4,mr*T]}[e.dir];
+                    P.sprite.body.reset(at[0], at[1]); return;
                   }
-                })()""")
+                  // go to the next room that isn't cleared yet (exit, then the boss room last)
+                  if (s.room.cleared || s.room.type==='start') {
+                    const rs=s.map.rooms.filter(r=>!r.cleared && r!==s.room && r.type!=='exit' && r.type!=='boss');
+                    const nx = rs.find(r=>r.type==='normal'||r.type==='arena') || rs[0] || s.map.rooms.find(r=>r.type==='exit' && r!==s.room && !r.cleared) || s.map.rooms.find(r=>r.type==='boss' && r!==s.room && !r.cleared);
+                    if (nx) { nx.visited=true; const b=nx.type==='boss' && s.map.bossDir; s.enterRoom(nx, b || 'left'); }
+                    else if (s.room.type==='exit' && !s.rooms.hatchActive && !ex.length) { s.rooms.showHatch(); }
+                  }
+                })()""".replace('%PATH%', path))
             else:
                 log.append(("mode?", m)); await E("s.menu && s.menu.close && s.menu.close(); s.setMode('play'); 0")
             await pg.wait_for_timeout(250)
