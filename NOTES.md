@@ -493,6 +493,16 @@ Removed: Leather Vest, Volley (replaced by the new Precision items).
 - Necrotery arrival: sewerAssign makes map.start a graveyard (Graveyard.layout) with room.pipeArrival = a free wall;
   sewerRoom draws the pipe and, on the first visit, puts the players in front of it.
 
+## v3.12 tech: the Sewer Depths (js/sewers.js + exits.js)
+- STAGE_TYPES.sewerDepths { subLevelOf: 'sewer', altOf: { stage, step: 1 } }; STAGE_TYPES.sewer.altLevels = ['sewerDepths']
+  (debugSections + runStageIndex know altLevels). run.alt = { step, id }: GameScene.stage() returns that stage for that
+  step (goStage clears it). startRun: dbg.startSection = an altOf stage starts at its step with run.alt set.
+- The pipe: sewerAssign (Sewers' level 1) adds an exit { kind: 'alt', to: 'sewerDepths', style: 'pipe', locked } to the
+  dead end with the fewest doors (deepest). locked = !sewerDepthsOpen() (Story ending 'main' or debug.depthsOpen):
+  a locked exit has no gap (no exitDirs). takeExit 'alt' -> buffs -> run.alt = { step + 1 } -> advanceRun.
+- Look 'depths' (dark: true): SEWER_RULES.palettes[2]; Lighting.alphaMul / darkColor (lighting.js fill) make the
+  darkness lighter and blue; drawOvergrowth (vines, moss, mushrooms) + updateSewers adds the mushrooms' lights.
+
 ## Save data (js/save.js)
 - localStorage key 'papergame.save.v1': { version 1, kits: {id: true}, bestiary: {id: {seen, kills}}, stats: {runs, bestLevel} }. Works on file:// (Chrome/Edge) but only in that browser on that PC → main menu has Export save (downloads papergame-save.json) / Import save (file picker). All offline.
 - Writes: right away for new kits / new bestiary pages; kill counts every ~2 s, on room clear, boss, game over, and when the tab is closed/hidden. Test Dungeon never records anything.

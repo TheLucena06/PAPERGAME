@@ -18,7 +18,7 @@ async def main(path, kit_weapon, mobile):
             except Exception as ex:
                 log.append(("evalerr", str(ex).split("\n")[0][:160])); return None
         log=[]
-        await E(f"GAME_CONFIG.debug.startSection=null; GAME_CONFIG.debug.testSection=null; GAME_CONFIG.debug.bossNow=false; game.scene.getScene('MainMenuScene').scene.start('GameScene',{{weapons:['{kit_weapon}']}}); 0")
+        await E(f"GAME_CONFIG.debug.startSection=null; GAME_CONFIG.debug.testSection=null; GAME_CONFIG.debug.bossNow=false; GAME_CONFIG.debug.depthsOpen={'true' if path=='sewerDepths' else 'false'}; game.scene.getScene('MainMenuScene').scene.start('GameScene',{{weapons:['{kit_weapon}']}}); 0")
         await pg.wait_for_timeout(1500)
         await E("window.s=game.scene.getScene('GameScene'); window.P=s.players[0]; GAME_CONFIG.debug.god=true; 0")
         last=None; stuck=0
@@ -47,8 +47,9 @@ async def main(path, kit_weapon, mobile):
                   if (s.rooms.hatchActive && s.room.cleared) { const h=s.rooms.hatch; P.sprite.body.reset(h.x, h.y); s.rooms.hatchArmed=true; s.onHatch(); return; }
                   // a cleared room with a wall exit (exits.js): walk out through it (the path's biome if there's a choice)
                   const ex=(s.room.exits||[]).filter(x=>!x.locked);
-                  if (s.room.cleared && ex.length && s.transitionLockMs<=0) {
-                    const e=ex.find(x=>x.to==='%PATH%') || ex[0], T=s.rooms.T, W=s.rooms.W, H=s.rooms.H, mr=Math.floor(s.rooms.rows/2);
+                  const e=ex.find(x=>x.to==='%PATH%') || ex.find(x=>x.kind!=='alt');   // the Sewer Depths pipe only on that path
+                  if (s.room.cleared && e && s.transitionLockMs<=0) {
+                    const T=s.rooms.T, W=s.rooms.W, H=s.rooms.H, mr=Math.floor(s.rooms.rows/2);
                     const at={up:[W/2,4], down:[W/2,H-4], left:[4,mr*T], right:[W-4,mr*T]}[e.dir];
                     P.sprite.body.reset(at[0], at[1]); return;
                   }
@@ -77,6 +78,6 @@ async def main(path, kit_weapon, mobile):
             print(" ", l)
         print("  errors:", list(dict.fromkeys(errs))[:8])
         await b.close()
-# usage: runbot.py <sewer|castle> <starting weapon id> [mobile]
+# usage: runbot.py <sewer|castle|sewerDepths> <starting weapon id> [mobile]
 args=sys.argv[1:]
 asyncio.run(main(args[0], args[1], len(args)>2))

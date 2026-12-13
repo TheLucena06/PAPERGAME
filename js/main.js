@@ -61,6 +61,7 @@ const GAME_CONFIG = {
     enemyHpPct: 100,         // tuning: enemy HP % (bosses too)
     enemyDmgPct: 100,        // tuning: enemy damage %
     bossArenaPct: 100,       // tuning: boss arena size % (smaller = harder)
+    depthsOpen: false,       // the Sewers' barred pipe to the Sewer Depths is open (normally: after beating the main route, sewers.js)
     postBossShopOnly: false  // true = shops only offer post-boss items (when any boss is beaten)
   },
   colors: {
@@ -580,6 +581,8 @@ class GameScene extends Phaser.Scene {
     let step = 0, seen = -1;
     for (let i = 0; i < steps.length; i++) if (steps[i] === 'level' && ++seen === within) { step = i; break; }
     this.run = { stageNum: stageIdx + 1, stageId: sid, step: step, levelNum: n - 1, path: [], reserved: [] };
+    const alt = dbg && dbg.startSection && STAGE_TYPES[dbg.startSection] && STAGE_TYPES[dbg.startSection].altOf;   // debug: start in the Sewer Depths
+    if (alt) { this.run.levelNum += alt.step - this.run.step; this.run.step = alt.step; this.run.alt = { step: alt.step, id: dbg.startSection }; }
     if (dbg && dbg.skippedBossesCount) this.bossesBeaten = stageIdx;
     if (dbg && dbg.bossesBeaten) this.bossesBeaten = dbg.bossesBeaten;   // debug: see later shop tiers
     this.enemies.bossesBeaten = this.bossesBeaten;
@@ -605,6 +608,7 @@ class GameScene extends Phaser.Scene {
 
   stage() {
     if (this.testMode) return STAGE_TYPES[this.testStage || 'notebook'];      // Test Dungeon: the section picked in its panel
+    if (this.run && this.run.alt && this.run.alt.step === this.run.step) return STAGE_TYPES[this.run.alt.id];   // the Sewer Depths (sewers.js)
     const st = STAGE_TYPES[this.run ? this.run.stageId : 'notebook'];
     return (st.levels && this.run) ? STAGE_TYPES[st.levels[Math.min(st.levels.length - 1, this.stageLevelIdx())]] : st;   // Castle: town, then prison
   }
@@ -678,7 +682,7 @@ class GameScene extends Phaser.Scene {
     g.clear();
     const look = (this.rooms && this.rooms.look) || STAGE_TYPES.notebook.look;
     g.fillStyle(look.bg, 1); g.fillRect(0, 0, W, H);
-    if (look.style === 'sewer') {
+    if (look.style === 'sewer' || look.style === 'depths') {
       this.drawSewerFloor(g, W, H, look);                                     // medieval sewer: stones, water channels (sewers.js)
     } else if (look.style === 'sewer-old') {
       g.lineStyle(1, look.line, 0.7);

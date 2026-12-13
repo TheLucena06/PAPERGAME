@@ -22,6 +22,8 @@ function debugSections() {
     const id = RUN_PLAN.stages[i][k], lv = STAGE_TYPES[id].levels;
     if (lv) for (let j = 0; j < lv.length; j++) out.push({ id: lv[j], idx: i, sub: j });   // Castle: Market Town, The Prison
     else out.push({ id: id, idx: i });
+    const alt = STAGE_TYPES[id].altLevels;                                                // the Sewer Depths
+    if (alt) for (let j = 0; j < alt.length; j++) out.push({ id: alt[j], idx: i, sub: STAGE_TYPES[alt[j]].altOf.step });
   }
   return out;
 }
@@ -110,6 +112,7 @@ class DebugMenu {
     num('Start coins', () => d.startCoins, (v) => { d.startCoins = v; }, 100, 0, 5000);
     tog('Start in shop', 'startInShop');
     tog('Boss fight right away', 'bossNow');
+    tog('Sewer Depths pipe open', 'depthsOpen', 'The barred pipe in the Sewers is open without beating the main route');
     tog('Count skipped bosses', 'skippedBossesCount', 'Start level 3+ = post-boss items and enemies unlocked');
     num('Bosses beaten (tiers)', () => d.bossesBeaten || 0, (v) => { d.bossesBeaten = v; }, 1, 0, 4);
     tog('Post-boss items only', 'postBossShopOnly');

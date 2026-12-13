@@ -16,9 +16,30 @@ const SEWER_RULES = {
   channelChance: 0.75,       // chance that a fight room has a water channel
   palettes: [                 // level 1, level 2 (greyer, near the Necrotery)
     { bg: 0x9e9478, stone: 0xa89f84, mortar: 0x6f6650, moss: 0x5f7a32, water: 0x4d5a2c, waterHi: 0x7f8f4a, brick: 0xa88f6c, plank: 0x8d6e4f },
-    { bg: 0x8f8d86, stone: 0x9b9890, mortar: 0x5f5d58, moss: 0x55663f, water: 0x45503a, waterHi: 0x707a5e, brick: 0x8f8b84, plank: 0x7d6a58 }
-  ]
+    { bg: 0x8f8d86, stone: 0x9b9890, mortar: 0x5f5d58, moss: 0x55663f, water: 0x45503a, waterHi: 0x707a5e, brick: 0x8f8b84, plank: 0x7d6a58 },
+    // the Sewer Depths: dark, blue, overgrown (glowing water, vines, glowing mushrooms)
+    { bg: 0x1d2a3f, stone: 0x34445e, mortar: 0x1c2638, moss: 0x2f7a5f, water: 0x17414d, waterHi: 0x5fd3dc, brick: 0x6c82ad, plank: 0x5a5466 }
+  ],
+  depths: {
+    unlock: 'main',            // Story ending needed to open the pipe ('main' = you beat the main route once)
+    darkAlpha: 0.78, darkColor: 0x061226,   // darker than the Sewers, lighter than the Necrotery
+    mushrooms: [3, 6]          // glowing mushrooms per room
+  }
 };
+
+/* ---------------- the Sewer Depths (placeholder level: the owner designs its enemies + boss later) ---------------- */
+STAGE_TYPES.sewerDepths = {
+  name: 'The Sewer Depths', tagline: 'Below the Sewers: dark, blue, overgrown.', subLevelOf: 'sewer',
+  altOf: { stage: 'sewer', step: 1 },        // instead of the Sewers' level 2 (through the pipe in level 1)
+  look: { style: 'depths', bg: 0x1d2a3f, line: 0x1c2638, accent: 0x5fd3dc, wall: 0x6c82ad, block: 0x6c82ad, door: 0x37474f, dark: true },
+  enemies: STAGE_TYPES.sewer.enemies,        // PLACEHOLDER: the Sewers' enemies
+  boss: 'kingInkblot',                       // PLACEHOLDER: the Depths will get their own boss
+  themes: STAGE_TYPES.sewer.themes,
+  champions: STAGE_TYPES.sewer.champions,
+  difficulty: STAGE_TYPES.sewer.difficulty
+};
+STAGE_TYPES.sewer.altLevels = ['sewerDepths'];
+function sewerDepthsOpen() { return !!GAME_CONFIG.debug.depthsOpen || Story.endingsCleared().indexOf(SEWER_RULES.depths.unlock) !== -1; }
 
 /* ---------------- the bat ---------------- */
 Object.assign(ENEMY_TYPES, {
@@ -215,11 +236,21 @@ const SewerMixin = {
   },
 
   sewerLevelIdx() { return this.run ? Math.min(1, this.stageLevelIdx()) : 0; },
-  sewerPalette() { return SEWER_RULES.palettes[this.sewerLevelIdx()]; },
+  sewerPalette() { return SEWER_RULES.palettes[(this.rooms.look && this.rooms.look.style === 'depths') ? 2 : this.sewerLevelIdx()]; },
 
   // After a level is generated (and its exits placed).
   sewerAssign(map, st) {
-    if (st.look && st.look.style === 'sewer') SewerGen.assign(map, this);
+    // the Sewers' level 1: a huge barred pipe in a dead end (open once the main route is beaten): the way to the Depths
+    if (st.look && st.look.style === 'sewer' && this.run.step === 0 && this.runSteps().length > 1) {
+      const doorsOf = (r) => DIR_NAMES.filter((d) => r.doors[d]).length;
+      const cand = map.rooms.filter((r) => r.type === 'normal' && !r.exits && (!r.cols || r.cols === 15)).sort((a, b) => doorsOf(a) - doorsOf(b) || b.depth - a.depth);
+      if (cand.length) {
+        const open = sewerDepthsOpen();
+        this.addExit(map, cand[0], { kind: 'alt', to: 'sewerDepths', label: 'Go to the Sewer Depths', style: 'pipe', locked: !open });
+        if (open) cand[0].revealedPipe = true;
+      }
+    }
+    if (st.look && (st.look.style === 'sewer' || st.look.style === 'depths')) SewerGen.assign(map, this);
     // coming out of the sewers into the Necrotery: the first room is a graveyard with a pipe in its wall
     const from = this.run && this.run.path[this.run.path.length - 1];
     if (st.look && st.look.style === 'necro' && this.run.step === 0 && (from === 'sewer' || from === 'sewerDepths')) {
@@ -251,7 +282,10 @@ const SewerMixin = {
       }
       R.flowKey = -1;
     }
-    if (look.style === 'sewer') {
+    this.lighting.alphaMul = look.style === 'depths' ? SEWER_RULES.depths.darkAlpha / 0.92 : 1;
+    this.lighting.darkColor = look.style === 'depths' ? SEWER_RULES.depths.darkColor : null;
+    this.sewerShrooms = null;
+    if (look.style === 'sewer' || look.style === 'depths') {
       const pal = this.sewerPalette();
       const list = R.blocks.getChildren();
       for (let i = 0; i < list.length; i++) {
@@ -260,6 +294,7 @@ const SewerMixin = {
         else if (b.texture.key === 'block') b.setTexture('sw_block').setTint(pal.brick);
       }
       this.drawSewerWalls(room, pal);
+      if (look.style === 'depths') this.drawOvergrowth(room);
     }
     if (room.pipeArrival) this.drawArrivalPipe(room);
   },
@@ -314,8 +349,42 @@ const SewerMixin = {
     }
   },
 
-  // Falling water out of the grates / the pipe (animated).
+  // The Depths: vines hanging from the walls, glowing mushrooms by the walls (they light up the dark).
+  drawOvergrowth(room) {
+    const R = this.rooms, T = R.T, g = this.sewerG, rnd = this.floorRandom(R.W, R.H + 3);
+    for (let x = T * 0.6; x < R.W - T * 0.6; x += 26 + rnd() * 40) {       // vines from the top wall
+      const len = 30 + rnd() * 70;
+      g.lineStyle(3, 0x1f5c48, 1); g.beginPath(); g.moveTo(x, T * 0.7);
+      for (let k = 1; k <= 4; k++) g.lineTo(x + Math.sin(k * 1.7 + x) * 5, T * 0.7 + len * k / 4);
+      g.strokePath();
+      for (let k = 1; k <= 4; k++) { g.fillStyle(k % 2 ? 0x2f7a5f : 0x3f9a74, 1); g.fillEllipse(x + Math.sin(k * 1.7 + x) * 5 + (k % 2 ? 5 : -5), T * 0.7 + len * k / 4, 9, 5); }
+    }
+    for (let y = T * 1.2; y < R.H - T; y += 50 + rnd() * 60) {             // moss down the side walls
+      for (const x of [T * 0.85, R.W - T * 0.85]) { g.fillStyle(0x2f7a5f, 0.85); g.fillEllipse(x, y, 14, 30 + rnd() * 30); }
+    }
+    const M = SEWER_RULES.depths.mushrooms, n = M[0] + Math.floor(rnd() * (M[1] - M[0] + 1));
+    this.sewerShrooms = [];
+    for (let k = 0, tries = 0; k < n && tries < 60; tries++) {
+      const c = 1 + Math.floor(rnd() * (R.cols - 2)), r = 1 + Math.floor(rnd() * (R.rows - 2));
+      if (R.grid[r * R.cols + c] === 1) continue;
+      const nearWall = c === 1 || r === 1 || c === R.cols - 2 || r === R.rows - 2;
+      if (!nearWall) continue;
+      const x = c * T + T / 2 + (rnd() - 0.5) * 30, y = r * T + T / 2 + (rnd() - 0.5) * 30;
+      for (let j = 0; j < 3; j++) {
+        const mx = x + (j - 1) * 9, my = y + (j % 2) * 6, s = 5 + j % 2 * 3;
+        g.fillStyle(0xd7f5f2, 1); g.fillRect(mx - 1.5, my, 3, 7);
+        g.fillStyle(0x5fd3dc, 1); g.fillEllipse(mx, my, s * 2, s * 1.2);
+        g.fillStyle(0xe0fbfc, 0.8); g.fillCircle(mx - 2, my - 1, 1.5);
+      }
+      this.sewerShrooms.push({ x: x, y: y });
+      k++;
+    }
+  },
+
+  // Falling water out of the grates / the pipe (animated). The Depths' mushrooms give light.
   updateSewers(dt) {
+    const sh = this.sewerShrooms;
+    if (sh && this.lighting.active) for (let i = 0; i < sh.length; i++) this.lighting.add(sh[i].x, sh[i].y, 70 + Math.sin(this.time.now / 500 + i) * 8);
     const f = this.sewerFalls;
     const g = this.sewerFxG;
     if (!f || !f.length) return;

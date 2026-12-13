@@ -13,8 +13,11 @@ Built:
 - [x] Necromancer: darkness, minions, kill bonuses, 2 mega spells
 - [x] Witch (potions, hexes, broom), orbs and tomes as main weapons
 - [x] Monk Aura Dragon (now a fire dragon)
-- [x] Special themed last rooms, mimic chest rooms, wandering merchant (reserve for next level, never behind a boss)
-- [x] Survival / mini-boss arena between bosses, camera on the player
+- [x] Special themed last rooms, mimic chest rooms, wandering merchant (v3.12: he keeps every level's shop room; his orders are gone)
+- [x] Survival / mini-boss arena between bosses, camera on the player (v3.12: REMOVED, owner: repetitive; 2 levels per biome now)
+- [x] v3.12 run revamp: exits are doors in the walls with names, the boss room is in the level and its exits are the path
+      choice (Sewers / Town), boss loot on pedestals (no-hit = a 3rd), shops are rooms (Deltarune-style screen, 6 targeted
+      items), medieval Sewers (water channels, bats), a barred pipe to the Sewer Depths (opens after a win)
 - [x] Pencil Case perma upgrades, knockoff PS2 controller setup, auto-aim kept
 - [x] Visually distinct stages with their own enemies and bosses (Notebook, Ink Sewers, Paper Castle, Necrotery)
 - [x] Castle path rebuilt: Market Town (shop carts, market brawl) → Prison (Mace + Brigade Guards, prison brawl) → Warden (new Jailer look)
