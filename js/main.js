@@ -520,6 +520,7 @@ class GameScene extends Phaser.Scene {
     this.setupChef();                            // the Royal Chef fight (chef.js)
     this.setupMonkRobes();                       // Spirit Burst + Counter (monkrobes.js)
     this.setupTown();
+    this.setupMonkSkills4();                     // Cardiac Strike marks, Karma (monkskills4.js)
     this.setupIrradiated();                      // the Irradiated: gas clouds, poison (irradiated.js)
     this.setupShine();                           // Armor Shine: flash + blinded enemies (armorshine.js)
     this.setupDeflect();                         // Deflecting Scroll (deflect.js)
@@ -1025,6 +1026,7 @@ class GameScene extends Phaser.Scene {
     this.incenseRoom(room);
     this.chessRoom(room);
     this.martial4Room(room);
+    this.monkSkills4Room(room);
     this.graveRoom(room);
     this.townRoom(room);
     this.monkRobesRoom(room);
@@ -1340,6 +1342,7 @@ class GameScene extends Phaser.Scene {
     this.updateGrave(dt);
     this.updateChef(dt);
     this.updateTown(dt);
+    this.updateMonkSkills4(dt);
     this.updateIrradiated(dt);
     this.updateShine(dt);
     this.updateDeflect(dt);
@@ -1849,5 +1852,6 @@ Object.assign(GameScene.prototype, IncenseMixin);   // incense.js
 Object.assign(GameScene.prototype, GuardMixin);   // castleguard.js
 Object.assign(GameScene.prototype, RopeMixin);   // roperobe.js
 Object.assign(GameScene.prototype, IrradMixin);   // irradiated.js
+Object.assign(GameScene.prototype, MonkSkill4Mixin);   // monkskills4.js
 Object.assign(GameScene.prototype, ShineMixin);   // armorshine.js
 Object.assign(GameScene.prototype, DeflectMixin);   // deflect.js
